@@ -58,11 +58,9 @@ live in `public/landing/`.
 ## Reference trees and git hygiene
 
 `public/{11,13,17}/` is read-only during application work because
-it contains assets used by the typed app, not just obsolete scripts. Preserved
-non-runtime sources and intermediates live in `mission-data/`; legacy Python
-processes live in `pipeline/` and are not yet a working replacement pipeline.
-Their manifests point back to the adjacent source repositories and exact source
-blobs. The other repositories' filtered commit graphs are retained under
+it contains the published indexes and assets used by the typed app.
+[AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) owns the non-runtime mission inputs in `mission-data/` and historical processing scripts in `legacy/`. Its manifests record original commits, paths, and blobs.
+The other repositories' filtered commit graphs are retained under
 namespaced `legacy/*` refs; do not delete those refs during cleanup. Read
 [07-repo-and-git-strategy.md](docs-plan/07-repo-and-git-strategy.md) for
 provenance and targeted restoration sources if drift is found.

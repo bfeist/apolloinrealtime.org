@@ -38,29 +38,8 @@ and `/{N}/MOCRviz/` are case-sensitive. Preserve photo identifiers, filenames,
 attribution, and source links. Do not add KeyCDN URLs or CDN-switching logic to
 the typed app.
 
-## Preserved processing material
+## Mission data processing
 
-Mission-specific raw inputs, working files, editorial sources, and historical
-intermediates are preserved under `mission-data/{11,13,17}/`. Legacy Python
-processes are separated under `pipeline/{11,13,17}/` with their original paths
-and branch-specific variants. The manifests in those two roots map each file to
-its original repository, branch snapshot, path, and Git blob.
+[AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) preserves mission-specific inputs, editorial decisions, branch variants, and historical processing scripts. Its source manifests identify each archived file by source commit, path, and blob.
 
-Apollo 17's 21,000-file `! Previous Steps` OCR/scratch tree remains in the
-adjacent legacy repository and is intentionally not duplicated. The retained
-archive prioritizes the mission CSVs and the other usable source material.
-
-These files are provenance snapshots, not runtime inputs and not a working
-replacement pipeline. The typed app continues to consume the unchanged files
-under `public/`. Embedded credentials found in the old scripts were replaced by
-an explicit redaction placeholder; no other pipeline repair was attempted.
-
-## Pipeline scope
-
-The replacement ingestion pipeline rebuild is separate from the current app.
-Existing CSVs remain the runtime input until a separately verified pipeline can
-regenerate equivalent output.
-
-Do not regenerate historical content or rewrite preserved snapshots as part
-of application work. A replacement pipeline needs its own verified input and
-output contract, with output compared against all three current missions.
+Publish verified runtime indexes and media references for the website. Compare regenerated data against the current mission files, including GET, channel identity, coverage, and existing URLs, before adopting a new export.

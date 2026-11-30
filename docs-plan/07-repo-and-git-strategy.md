@@ -1,8 +1,6 @@
 # 07 — Repository provenance and preservation
 
-AiRT2 contains the unified application, runtime content, planning and
-verification material, and preserved mission-processing sources. The original
-repositories remain adjacent to this checkout and are the provenance references:
+AiRT2 contains the unified website, published mission indexes and assets, and application tests. The adjacent source repositories provide historical web references.
 
 | Mission | Source repository         | Webroot                 |
 | ------- | ------------------------- | ----------------------- |
@@ -11,22 +9,11 @@ repositories remain adjacent to this checkout and are the provenance references:
 | 17      | `../Apollo17.org`         | `_Website/_webroot/17/` |
 | Landing | `../apolloinrealtime.org` | `_website/_webroot/`    |
 
-`public/{11,13,17}/` remains the read-only runtime asset/data tree for the typed
-app. Non-runtime source material is preserved under `mission-data/`, and the
-legacy Python processes are preserved under `pipeline/`. Canonical files come
-from each repository's latest pre-abandonment `master`; branch-only and changed
-versions live in `legacy-variants/<branch>/`. The two source manifests retain
-the exact commit, original path, and blob mapping. A future replacement pipeline
-must still define and verify a new contract before changing runtime data.
-Apollo 17's bulky `! Previous Steps` OCR/scratch tree remains available only in
-the adjacent source repository and is an intentional archive exclusion.
+The typed app reads published mission files from `public/{11,13,17}/`. [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) preserves the non-runtime source material in `mission-data/` and legacy processes in `legacy/`. Each archive includes a source manifest mapping paths and branch variants to the original commits and blobs. Apollo 17’s earlier OCR scratch tree is documented in the processing archive.
 
 The complete commit topology from each adjacent repository is retained in
 namespaced `legacy/{apollo11,apollo13,apollo17,landing}/` branch and tag refs.
-Those histories are filtered to the former AiRT2 application path set: commit
-metadata, parents, branches, and tags remain, while the newly restored source
-payload is represented in the working tree and manifests rather than rewritten
-back into every legacy commit. Each source repository's imported default-branch
+Those refs carry filtered web histories. The processing repository and the original mission repositories preserve the data provenance. Each source repository's imported default-branch
 tip is the second parent of its original import merge on `main`. Auxiliary
 branches are published as `legacy/<source>/<original-branch>`; for example, the
 919-commit Apollo 17 development line is `legacy/apollo17/develop`. Namespaced

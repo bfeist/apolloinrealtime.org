@@ -124,8 +124,7 @@ another. Future missions opt in only when real datasets are available.
 | `src/engines/`                         | Navigator and YouTube integration                                   |
 | `src/styles/`, component `*.module.css` | Global tokens, shared shell modules, and co-located feature styles |
 | `public/{11,13,17}/`                   | Read-only assets and data used by the typed app                     |
-| `mission-data/{11,13,17}/`             | Preserved non-runtime inputs, working data, and branch variants     |
-| `pipeline/{11,13,17}/`                 | Preserved legacy Python processes; not yet a supported toolchain    |
+| [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) | Raw mission data, processing tools, and archival scripts |
 | Adjacent Apollo repositories           | Original website and processing source; browser references          |
 | `tests/`                               | Unit, browser, and visual verification                              |
 

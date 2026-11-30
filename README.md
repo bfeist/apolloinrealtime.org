@@ -95,7 +95,5 @@ the [product and architecture contract](docs-plan/README.md), and the
 and visual checks cover the rendered application; use `npm run test:visual`
 for the screenshot suite without replacing unexplained failing snapshots.
 
-The original Apollo 11, Apollo 13, Apollo 17, and landing-page histories remain
-available under the namespaced `legacy/*` Git refs. Preserved source data and
-processing work live in `mission-data/` and `pipeline/`; runtime application code
-lives in `src/`.
+The website ships its published indexes and mission assets from `public/`.
+[AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) owns raw mission data and processing tools. The namespaced `legacy/*` Git refs preserve the original web histories.
