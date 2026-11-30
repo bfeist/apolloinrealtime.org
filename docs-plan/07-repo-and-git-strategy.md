@@ -9,7 +9,13 @@ AiRT2 contains the unified website, published mission indexes and assets, and ap
 | 17      | `../Apollo17.org`         | `_Website/_webroot/17/` |
 | Landing | `../apolloinrealtime.org` | `_website/_webroot/`    |
 
-The typed app reads published mission files from `public/{11,13,17}/`. [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) preserves the non-runtime source material in `mission-data/` and legacy processes in `legacy/`. Each archive includes a source manifest mapping paths and branch variants to the original commits and blobs. Apollo 17’s earlier OCR scratch tree is documented in the processing archive.
+The typed app reads published mission files from `public/{11,13,17}/`.
+In AIRT-data-processing, `MISSION_DATA/<number>/` holds the data for that
+mission and `legacy/<number>/` holds its historical scripts.
+For imported archives, `MISSION_DATA/<number>/SOURCE-MANIFEST.tsv` maps each
+destination to its original path, branch snapshot, commit, and blob.
+Apollo 17’s earlier OCR scratch tree is documented in the processing archive.
+[Mission data](https://github.com/bfeist/AIRT-data-processing/tree/main/MISSION_DATA)
 
 The complete commit topology from each adjacent repository is retained in
 namespaced `legacy/{apollo11,apollo13,apollo17,landing}/` branch and tag refs.

@@ -59,7 +59,10 @@ live in `public/landing/`.
 
 `public/{11,13,17}/` is read-only during application work because
 it contains the published indexes and assets used by the typed app.
-[AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) owns the non-runtime mission inputs in `mission-data/` and historical processing scripts in `legacy/`. Its manifests record original commits, paths, and blobs.
+The processing repository keeps each mission’s data under `MISSION_DATA/<number>/`
+and its historical scripts under `legacy/<number>/`. For imported archives,
+`MISSION_DATA/<number>/SOURCE-MANIFEST.tsv` records the original commits,
+paths, and blobs. [Mission data](https://github.com/bfeist/AIRT-data-processing/tree/main/MISSION_DATA)
 The other repositories' filtered commit graphs are retained under
 namespaced `legacy/*` refs; do not delete those refs during cleanup. Read
 [07-repo-and-git-strategy.md](docs-plan/07-repo-and-git-strategy.md) for
