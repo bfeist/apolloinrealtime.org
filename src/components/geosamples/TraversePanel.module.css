@@ -1,0 +1,300 @@
+.panel {
+  height: 100%;
+  position: relative;
+  container-type: inline-size;
+  background: #000;
+  color: #aaa;
+  font: 14px var(--airt-font-sans);
+  color-scheme: dark;
+}
+.panel .browse {
+  height: 100%;
+  min-height: 0;
+  padding: 0 10px 5px;
+  scrollbar-color: #555 #000;
+}
+.panel .browse :is(h2, h3, p, .frame) {
+  margin-inline: 0;
+}
+.tools {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #080a0e;
+  padding: 0 10px 4px;
+  border: 1px solid var(--airt-orange);
+  border-radius: 8px;
+}
+.tools .searchHead {
+  margin: 0 -10px var(--airt-sp-2);
+  padding-inline: 10px;
+}
+.searchHead h3 {
+  margin: 0;
+  font-weight: 400;
+  line-height: 24px;
+}
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: var(--airt-sp-2);
+}
+.status,
+.bag {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.filters input {
+  grid-column: 1 / -1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.filters select {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--airt-border);
+  border-radius: var(--airt-radius-sm);
+  padding: 5px;
+  background: var(--airt-bg-monitor);
+  color: #ccc;
+  font: 13px var(--airt-font-sans);
+}
+.status,
+.bag {
+  justify-content: space-between;
+  font: 12px/1.5 var(--airt-font-mono);
+  margin-top: 5px;
+}
+.panel button {
+  cursor: pointer;
+}
+.browse button:where(:not(.jump)),
+.time {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: #84b8d9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.panel :is(button, select):focus-visible {
+  outline: 1px solid #7bbfd8;
+  outline-offset: 1px;
+}
+.browse .time,
+.detail .time {
+  white-space: nowrap;
+  color: #aaa;
+  text-decoration: none;
+}
+.browse button:where(:not(.jump)):hover,
+.detail .time:hover {
+  color: white;
+  text-decoration: underline;
+}
+.browse .frame {
+  margin-top: 8px;
+}
+.index {
+  table-layout: fixed;
+  line-height: 1.5;
+}
+.index > :is(thead, tbody) > tr > :is(th, td):first-child {
+  width: 11ch;
+}
+.index > :is(thead, tbody) > tr > :is(th, td):nth-child(2) {
+  width: 21%;
+}
+.index > :is(thead, tbody) > tr > :is(th, td):nth-child(3) {
+  width: auto;
+}
+.index > tbody:nth-child(odd),
+.contents tbody tr:nth-child(even) {
+  background: #0a0a0a;
+}
+.index > tbody > tr:first-child:hover,
+.index tr.current,
+.contents tbody tr:hover {
+  background: #14242d;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.browse .jump {
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  padding: 0;
+}
+.jump:not(:hover, :active) {
+  background-color: #7bbfd8;
+}
+.browse .container {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.caret {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  margin-right: 4px;
+  font-size: 0.8em;
+}
+.container[aria-expanded="true"] .caret {
+  transform: rotate(90deg);
+}
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.numbers .number {
+  color: #aaa;
+  text-decoration: none;
+}
+.number {
+  white-space: nowrap;
+}
+.camera {
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 3px;
+  vertical-align: -0.16em;
+  color: #84b8d9;
+}
+.index > tbody > tr > td.contents:first-child {
+  width: auto;
+  padding: 0;
+  background: #000;
+  border-block: 1px solid #5e92a6;
+}
+.contents table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font: 12px/1.5 var(--airt-font-mono);
+}
+.contents table tr :is(th, td):nth-child(n) {
+  width: auto;
+  text-align: left;
+  color: #aaa;
+  font: inherit;
+  overflow-wrap: anywhere;
+  padding: 3px 7px;
+}
+.contents table tr :is(th, td):first-child {
+  width: 11ch;
+  text-align: right;
+}
+.contents table tr :is(th, td):nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+.contents td.description {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.contents table tr :is(th, td):last-child {
+  width: 11ch;
+  text-align: right;
+}
+.contents table thead th:nth-child(n) {
+  color: #84b8d9;
+  background: #0d1519;
+}
+.detail {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 5px;
+  background: black;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.navigation {
+  position: sticky;
+  top: -5px;
+  z-index: 1;
+  background: var(--airt-bg-monitor);
+  padding: 3px 5px;
+  border-bottom: 1px solid var(--airt-border);
+}
+.back {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--airt-orange);
+  color: var(--airt-accent-on);
+  font: 500 13px/16px var(--airt-font-sans);
+}
+.back svg {
+  width: 13px;
+  height: 13px;
+}
+.back:hover {
+  filter: brightness(1.1);
+}
+.detail .bag,
+.detail p {
+  margin: 8px 5px;
+}
+.detail table {
+  table-layout: fixed;
+}
+.detail img[hidden] {
+  display: none;
+}
+.detail a {
+  color: #84b8d9;
+}
+.panel footer {
+  border-top: 1px solid #4a4a4a;
+  padding-top: 7px;
+  font-size: 12px;
+}
+@container (max-width:600px) {
+  .filters select {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  .index {
+    font-size: 11px;
+  }
+  .index > :is(thead, tbody) > tr > :is(th, td):nth-child(2) {
+    width: max(25%, 14ch);
+  }
+  .index > :is(thead, tbody) > tr > :is(th, td):first-child {
+    width: 11ch;
+  }
+  .index > tbody > tr > td {
+    padding-block: 6px;
+  }
+  .browse .number {
+    padding-block: 3px;
+    font-size: 12px;
+  }
+  .contents table {
+    font-size: 11px;
+  }
+  .contents table tr :is(th, td):nth-child(n) {
+    padding: 4px 2px;
+  }
+  .contents table tr :is(th, td):first-child {
+    width: 9ch;
+  }
+  .contents table tr :is(th, td):last-child {
+    width: 8ch;
+  }
+}

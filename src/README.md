@@ -49,6 +49,19 @@ and literal transcript token. The geology overlay reuses the local sample photo,
 compendium, and paper indexes while fetching current specimen metadata from
 NASA's lunar sample API through TanStack Query.
 
+The Apollo 17 Astromaterial Samples tab lazy-loads `geosamples/TraversePanel`.
+`traverse.ts` groups all rows of `geoData.csv` by EVA, stop and container,
+including untimed returns. It joins by five-digit sample number to
+`public/17/indexes/geoSampleInventory.csv`, a snapshot of the [NASA Lunar Sample and Photo Catalog](https://curator.jsc.nasa.gov/lunar/samplecatalog/)
+mission search for Apollo 17 (December 2026). Run the adjacent processing
+repository's `scripts/samples/refresh_apollo17.py` to stage the inventory,
+photo indexes and bibliography together. See its `scripts/samples/README.md`
+for refresh and review commands. NASA lists 756 records, 26 without a mission bag link.
+Bag 570 adds 79530–79534. Bags 457 and 458 share a list, so count distinct
+numbers. Times identify mission references and can follow collection.
+Stop names follow mission milestones. The [LPI geology overview](https://www.lpi.usra.edu/lunar/missions/apollo/apollo_17/samples/)
+provides the context for the featured specimens.
+
 Source CSV row order is not guaranteed. Text adapters build chronological
 indexes and rebuild their matching time-ID maps; records with unusable
 timestamps are omitted from timed views. Telemetry is sorted before deriving

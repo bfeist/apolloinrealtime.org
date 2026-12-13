@@ -1,0 +1,762 @@
+sample|site|material|grams|firstPhoto
+70001|ALSEP|Core · Unsieved|29.78|s73-15051
+70002|ALSEP|Core · Unsieved|207.80|s73-15049
+70003|ALSEP|Core · Unsieved|237.80|s73-15046
+70004|ALSEP|Core · Unsieved|238.80|s73-15047
+70005|ALSEP|Core · Unsieved|240.70|s73-15042
+70006|ALSEP|Core · Unsieved|234.20|
+70007|ALSEP|Core · Unsieved|179.40|s72-56450
+70008|ALSEP|Core · Unsieved|255.80|s72-56450
+70009|ALSEP|Core · Unsieved|143.30|
+70010|LM|Soil · Unsieved|3.92|
+70011|LM|Soil · Unsieved|440.70|
+70012|LM|Core · Unsieved|485.00|
+70017|LM|Basalt · Ilmenite|2957.00|s73-15719
+70018|LM|Breccia · Fragmental|51.58|s73-15325
+70019|5|Breccia · Regolith|159.90|s73-15331
+70030|EVA-1|Soil · Unsieved|33.92|
+70035|SEP|Basalt · Ilmenite|5765.00|s72-56381
+70040||Breccia · Unclassified|2.49|s73-19365
+70050|EVA-3|Soil · Unsieved|573.40|
+70051|EVA-3|Soil · <1 mm|1438.00|
+70052|EVA-3|Soil · 1-2 mm|67.76|
+70053|EVA-3|Soil · 2-4 mm|86.93|
+70054|EVA-3|Soil · 4-10 mm|56.92|s73-23477
+70060||Soil · Unsieved|0.24|
+70061||Soil · <1 mm|60.80|
+70062||Soil · 1-2 mm|2.12|
+70063||Soil · 2-4 mm|1.24|
+70064||Soil · 4-10 mm|0.86|s73-21372
+70070||Soil · Unsieved|0.11|
+70075||Basalt · Ilmenite|5.64|s73-21768
+70130|ALSEP|Soil · Unsieved|12.18|
+70135|ALSEP|Basalt · Ilmenite|446.30|s72-56375
+70136|ALSEP|Basalt · Ilmenite|10.65|s73-17970
+70137|ALSEP|Basalt · Ilmenite|6.16|s73-17970
+70138|ALSEP|Basalt · Ilmenite|3.66|s73-17970
+70139|ALSEP|Basalt · Ilmenite|3.16|s73-17970
+70145|ALSEP|Basalt · Ilmenite|3.07|s73-17974
+70146|ALSEP|Basalt · Ilmenite|1.71|s73-17974
+70147|ALSEP|Basalt · Ilmenite|1.35|s73-17974
+70148|ALSEP|Basalt · Ilmenite|0.92|s73-17974
+70149|ALSEP|Basalt|0.95|
+70155|ALSEP|Basalt · Ilmenite|0.77|s73-17972
+70156|ALSEP|Basalt · Ilmenite|0.63|s73-17972
+70157|ALSEP|Basalt · Ilmenite|0.57|s73-17972
+70160|ALSEP|Soil · Unsieved|106.10|
+70161|ALSEP|Soil · <1 mm|197.70|70161,27_jsc01451-x1
+70162|ALSEP|Soil · 1-2 mm|5.14|
+70163|ALSEP|Soil · 2-4 mm|3.43|
+70164|ALSEP|Soil · 4-10 mm|1.66|s73-18710
+70165|ALSEP|Basalt · Ilmenite|2.14|s73-18156
+70170|ALSEP|Soil · Unsieved|42.31|
+70175|ALSEP|Breccia · Regolith|339.60|s73-15344
+70180|ALSEP|Soil · Unsieved|93.25|
+70181|ALSEP|Soil · <1 mm|157.10|70181,86_jsc01463-x1
+70182|ALSEP|Soil · 1-2 mm|4.63|
+70183|ALSEP|Soil · 2-4 mm|3.12|
+70184|ALSEP|Soil · 4-10 mm|1.68|
+70185|ALSEP|Basalt · Ilmenite|466.60|s73-15872
+70215|LM|Basalt · Ilmenite|8110.00|s73-15706
+70250|LM|Soil · Unsieved|24.99|
+70251|LM|Soil · <1 mm|31.98|
+70252|LM|Soil · 1-2 mm|0.90|
+70253|LM|Soil · 2-4 mm|0.87|
+70254|LM|Soil · 4-10 mm|1.14|
+70255|LM|Basalt · Ilmenite|277.20|s73-16042
+70256|LM|Breccia · Unclassified|2.16|
+70270|LM|Soil · Unsieved|70.46|
+70271|LM|Soil · <1 mm|116.10|
+70272|LM|Soil · 1-2 mm|2.97|
+70273|LM|Soil · 2-4 mm|1.46|
+70274|LM|Soil · 4-10 mm|2.33|s73-21383
+70275|LM|Basalt · Ilmenite|171.40|s73-16208
+70290|LM|Soil · Unsieved|56.36|
+70295|LM|Breccia · Regolith|361.20|s73-17189
+70310|LRV-12|Soil · Unsieved|6.82|
+70311|LRV-12|Soil · <1 mm|106.50|
+70312|LRV-12|Soil · 1-2 mm|4.20|
+70313|LRV-12|Soil · 2-4 mm|3.21|
+70314|LRV-12|Soil · 4-10 mm|5.25|s73-21376
+70315|LRV-12|Basalt · Ilmenite|148.60|s73-15449
+70320|LRV-12|Soil · Unsieved|78.24|
+70321|LRV-12|Soil · <1 mm|141.60|
+70322|LRV-12|Soil · 1-2 mm|5.42|
+70323|LRV-12|Soil · 2-4 mm|4.10|
+70324|LRV-12|Soil · 4-10 mm|4.00|s73-36242
+71010|EVA-1|Soil · Unsieved|32.84|
+71030|1A|Soil · Unsieved|36.28|
+71035|1A|Basalt · Ilmenite|144.80|s73-15668
+71036|1A|Basalt · Ilmenite|118.40|s73-15674
+71037|1A|Basalt · Ilmenite|14.39|s73-15689
+71040|1A|Soil · Unsieved|94.89|
+71041|1A|Soil · <1 mm|137.80|71041,24_jsc01475-x1
+71042|1A|Soil · 1-2 mm|7.21|
+71043|1A|Soil · 2-4 mm|6.19|
+71044|1A|Soil · 4-10 mm|12.84|s73-18716
+71045|1A|Basalt · Ilmenite|11.92|s73-17064
+71046|1A|Basalt · Ilmenite|3.04|s73-17070
+71047|1A|Basalt · Ilmenite|2.78|s73-17071
+71048|1A|Basalt · Ilmenite|2.46|s73-17069
+71049|1A|Basalt · Ilmenite|1.86|s73-17067
+71050|1A|Soil · Unsieved|4.00|
+71055|1A|Basalt · Ilmenite|669.60|s73-15313
+71060|1A|Soil · Unsieved|199.40|
+71061|1A|Soil · <1 mm|229.20|71061,37_jsc01484-x1
+71062|1A|Soil · 1-2 mm|20.74|
+71063|1A|Soil · 2-4 mm|22.79|
+71064|1A|Soil · 4-10 mm|34.35|
+71065|1A|Basalt · Ilmenite|28.83|s73-16931
+71066|1A|Basalt · Ilmenite|19.96|s73-17066
+71067|1A|Basalt · Ilmenite|4.25|s73-17079
+71068|1A|Basalt · Ilmenite|4.21|s73-17081
+71069|1A|Basalt · Ilmenite|4.06|s73-17080
+71075|1A|Basalt · Ilmenite|1.56|s73-17068
+71085|1A|Basalt · Ilmenite|3.40|s73-17076
+71086|1A|Basalt · Ilmenite|3.33|s73-17065
+71087|1A|Basalt · Ilmenite|2.20|s73-17078
+71088|1A|Basalt · Ilmenite|2.06|s73-17074
+71089|1A|Basalt · Ilmenite|1.73|s73-17077
+71095|1A|Basalt · Ilmenite|1.48|s73-17075
+71096|1A|Basalt · Ilmenite|1.37|s73-17073
+71097|1A|Basalt · Ilmenite|1.36|s73-17072
+71130|1A|Soil · Unsieved|49.51|
+71131|1A|Soil · <1 mm|86.40|71131,7_jsc01502-x1
+71132|1A|Soil · 1-2 mm|3.99|
+71133|1A|Soil · 2-4 mm|3.22|
+71134|1A|Soil · 4-10 mm|0.91|s73-19429
+71135|1A|Basalt · Ilmenite|36.85|s73-15686
+71136|1A|Basalt · Ilmenite|25.39|s73-16420
+71150|1A|Soil · Unsieved|1.57|
+71151|1A|Soil · <1 mm|57.60|
+71152|1A|Soil · 1-2 mm|2.60|
+71153|1A|Soil · 2-4 mm|2.36|
+71154|1A|Soil · 4-10 mm|1.37|s73-19424
+71155|1A|Basalt · Ilmenite|26.15|s73-15860
+71156|1A|Basalt · Ilmenite|5.42|s73-15862
+71157|1A|Basalt · Ilmenite|1.47|s73-15862
+71170|1A|Soil · Unsieved|16.38|
+71175|1A|Basalt · Ilmenite|207.80|s73-15725
+71500|1A|Soil · Unsieved|359.50|
+71501|1A|Soil · <1 mm|600.90|71501,83_jsc01505-x1
+71502|1A|Soil · 1-2 mm|22.68|
+71503|1A|Soil · 2-4 mm|17.58|
+71504|1A|Soil · 4-10 mm|13.13|s73-18610
+71505|1A|Basalt · Ilmenite|29.45|s73-15421
+71506|1A|Basalt · Ilmenite|12.11|s73-15421
+71507|1A|Basalt · Ilmenite|3.96|s73-15421
+71508|1A|Basalt · Ilmenite|3.42|s73-15415
+71509|1A|Basalt · Ilmenite|1.69|s73-15421
+71515|1A|Basalt · Ilmenite|1.64|s73-15421
+71520|1A|Soil · Unsieved|48.16|
+71525|1A|Basalt · Ilmenite|3.90|s73-16231
+71526|1A|Basalt · Ilmenite|12.91|s73-16232
+71527|1A|Basalt · Ilmenite|2.19|s73-16233
+71528|1A|Basalt · Ilmenite|11.25|s73-16230
+71529|1A|Basalt · Ilmenite|6.03|s73-16229
+71530|1A|Breccia · Unclassified|0.00|
+71535|1A|Basalt · Ilmenite|17.71|s73-16228
+71536|1A|Basalt · Ilmenite|5.32|s73-16227
+71537|1A|Basalt · Ilmenite|12.25|s73-16226
+71538|1A|Basalt · Ilmenite|8.04|s73-16224
+71539|1A|Basalt · Ilmenite|10.90|s73-16225
+71545|1A|Basalt · Ilmenite|17.26|s73-16223
+71546|1A|Basalt · Ilmenite|150.70|s73-16131
+71547|1A|Basalt · Ilmenite|12.54|s73-16222
+71548|1A|Basalt · Ilmenite|25.46|s73-16129
+71549|1A|Basalt · Ilmenite|7.90|s73-16221
+71555|1A|Basalt · Ilmenite|4.55|s73-16220
+71556|1A|Basalt · Ilmenite|29.14|s73-16234
+71557|1A|Basalt · Ilmenite|40.35|s73-16234
+71558|1A|Basalt · Ilmenite|15.81|s73-16219
+71559|1A|Basalt · Ilmenite|82.16|s73-16234
+71565|1A|Basalt · Ilmenite|24.09|s73-16218
+71566|1A|Basalt · Ilmenite|414.40|s73-16235
+71567|1A|Basalt · Ilmenite|146.00|s73-16235
+71568|1A|Basalt · Ilmenite|10.02|s73-16217
+71569|1A|Basalt · Ilmenite|289.60|s73-16583
+71575|1A|Basalt · Ilmenite|2.11|s73-16216
+71576|1A|Basalt · Ilmenite|23.54|s73-16215
+71577|1A|Basalt · Ilmenite|234.70|s73-16235
+71578|1A|Basalt · Ilmenite|353.90|s73-16235
+71579|1A|Basalt · Ilmenite|7.94|s73-16214
+71585|1A|Basalt · Ilmenite|13.86|s73-16137
+71586|1A|Basalt · Ilmenite|26.92|s73-16235
+71587|1A|Basalt · Ilmenite|41.27|s73-16235
+71588|1A|Basalt · Ilmenite|48.98|s73-16235
+71589|1A|Basalt · Ilmenite|6.86|s73-16138
+71595|1A|Basalt · Ilmenite|25.21|s73-16235
+71596|1A|Basalt · Ilmenite|61.05|s73-16235
+71597|1A|Basalt · Ilmenite|12.35|s73-16139
+72010|2|Soil · Unsieved|76.92|
+72130|2|Soil · Unsieved|79.91|
+72131|2|Soil · <1 mm|107.90|
+72132|2|Soil · 1-2 mm|8.53|
+72133|2|Soil · 2-4 mm|10.95|
+72134|2|Soil · 4-10 mm|13.18|s73-21700
+72135|2|Breccia · Fragmental|336.90|s73-16201
+72140|2|Soil · Unsieved|115.00|
+72141|2|Soil · <1 mm|225.90|72141,85_jsc01520-x1
+72142|2|Soil · 1-2 mm|5.32|
+72143|2|Soil · 2-4 mm|1.88|
+72144|2|Soil · 4-10 mm|2.73|s73-21807
+72145|2|Breccia · Regolith|1.25|s73-17867
+72150|2|Soil · Unsieved|53.29|72150,9003_jsc01529-x1
+72155|2|Basalt · Ilmenite|238.50|s73-16917
+72160|2|Soil · Unsieved|80.00|
+72161|2|Soil · <1 mm|162.50|
+72162|2|Soil · 1-2 mm|4.02|
+72163|2|Soil · 2-4 mm|2.54|
+72164|2|Soil · 4-10 mm|0.95|s73-36281
+72210|2|Soil · Unsieved|1.83|
+72215|2|Breccia · Impact Melt|379.20|s73-16661
+72220|2|Soil · Unsieved|136.20|
+72221|2|Soil · <1 mm|225.80|
+72222|2|Soil · 1-2 mm|11.13|
+72223|2|Soil · 2-4 mm|7.92|
+72224|2|Soil · 4-10 mm|7.51|s73-25432
+72230|2|Soil · Unsieved|1.66|
+72235|2|Breccia · Impact Melt|61.91|s73-16769
+72240|2|Soil · Unsieved|113.30|
+72241|2|Soil · <1 mm|186.00|
+72242|2|Soil · 1-2 mm|11.20|
+72243|2|Soil · 2-4 mm|7.93|
+72244|2|Soil · 4-10 mm|3.99|s73-21814
+72250|2|Soil · Unsieved|7.74|
+72255|2|Breccia · Impact Melt|461.20|s73-16002
+72260|2|Soil · Unsieved|100.60|
+72261|2|Soil · <1 mm|161.90|
+72262|2|Soil · 1-2 mm|7.70|
+72263|2|Soil · 2-4 mm|4.40|
+72264|2|Soil · 4-10 mm|4.40|s73-21802
+72270|2|Soil · Unsieved|26.11|
+72275|2|Breccia · Fragmental|3640.00|s73-16056
+72310|2|Soil · Unsieved|1.09|
+72315|2|Breccia · Impact Melt|131.40|s73-16655
+72320|2|Soil · Unsieved|26.17|
+72321|2|Soil · <1 mm|77.30|72321,26_jsc01559-x1
+72322|2|Soil · 1-2 mm|1.38|
+72323|2|Soil · 2-4 mm|0.50|
+72324|2|Soil · 4-10 mm|0.96|s73-21820
+72330|2|Soil · Unsieved|0.36|
+72335|2|Breccia · Impact Melt|108.90|s73-16246
+72350|2|Soil · Unsieved|1.70|
+72355|2|Breccia · Impact Melt|367.40|s73-15350
+72370|2|Soil · Unsieved|0.02|
+72375|2|Breccia · Impact Melt|18.20|s73-15356
+72390|2|Soil · Unsieved|20.63|
+72395|2|Breccia · Impact Melt|536.40|s73-16050
+72410|2|Soil · Unsieved|52.00|
+72415|2|Crustal · Cataclasite|32.34|s73-16195
+72416|2|Crustal · Cataclasite|11.53|s73-17968
+72417|2|Crustal · Cataclasite|11.32|s73-17968
+72418|2|Crustal · Cataclasite|3.55|s73-17968
+72430|2|Soil · Unsieved|1.45|
+72431|2|Soil · <1 mm|72.00|
+72432|2|Soil · 1-2 mm|3.62|
+72433|2|Soil · 2-4 mm|2.33|
+72434|2|Soil · 4-10 mm|1.47|s73-21877
+72435|2|Breccia · Impact Melt|160.60|s73-16187
+72440|2|Soil · Unsieved|161.60|
+72441|2|Soil · <1 mm|267.30|72441,9001_jsc01568-x1
+72442|2|Soil · 1-2 mm|10.60|
+72443|2|Soil · 2-4 mm|7.98|
+72444|2|Soil · 4-10 mm|2.91|s73-25443
+72460|2|Soil · Unsieved|0.51|
+72461|2|Soil · <1 mm|113.70|72461,26_jsc01580-x1
+72462|2|Soil · 1-2 mm|5.14|
+72463|2|Soil · 2-4 mm|3.90|
+72464|2|Soil · 4-10 mm|1.76|s73-25438
+72500|2|Soil · Unsieved|325.50|
+72501|2|Soil · <1 mm|687.20|s79-33999
+72502|2|Soil · 1-2 mm|24.13|
+72503|2|Soil · 2-4 mm|12.94|
+72504|2|Soil · 4-10 mm|7.96|s73-21868
+72505|2|Breccia · Impact Melt|3.10|s73-17871
+72530|2|Soil · Unsieved|18.14|
+72535|2|Breccia · Impact Melt|221.40|s73-19576
+72536|2|Breccia · Impact Melt|52.30|s73-19461
+72537|2|Breccia · Impact Melt|5.19|s73-19605
+72538|2|Breccia · Impact Melt|11.09|s73-19605
+72539|2|Breccia · Impact Melt|11.22|s73-19605
+72545|2|Breccia · Impact Melt|4.06|s73-19605
+72546|2|Breccia · Impact Melt|4.86|s73-19605
+72547|2|Breccia · Impact Melt|5.05|s73-19605
+72548|2|Breccia · Impact Melt|29.30|s73-19605
+72549|2|Breccia · Impact Melt|21.00|s73-19605
+72555|2|Breccia · Impact Melt|10.48|s73-19605
+72556|2|Breccia · Impact Melt|3.86|s73-19605
+72557|2|Breccia · Impact Melt|4.56|s73-19605
+72558|2|Breccia · Impact Melt|5.71|s73-19605
+72559|2|Crustal · Cataclasite|27.80|s73-19605
+72700|2|Soil · Unsieved|295.20|
+72701|2|Soil · <1 mm|557.30|
+72702|2|Soil · 1-2 mm|17.70|
+72703|2|Soil · 2-4 mm|8.05|
+72704|2|Soil · 4-10 mm|4.76|s73-21884
+72705|2|Breccia · Impact Melt|2.40|s73-17875
+72730|2|Soil · Unsieved|1.98|
+72735|2|Breccia · Unclassified|0.00|s73-19439
+72736|2|Breccia · Impact Melt|28.70|s73-19433
+72737|2|Breccia · Impact Melt|3.33|s73-19588
+72738|2|Breccia · Impact Melt|23.75|s73-19588
+73001|3|Core · Unsieved|809.00|
+73002|3|Core · Unsieved|429.70|
+73010|2A|Soil · Unsieved|34.56|
+73120|2A|Soil · Unsieved|100.20|
+73121|2A|Soil · <1 mm|179.70|
+73122|2A|Soil · 1-2 mm|5.25|
+73123|2A|Soil · 2-4 mm|2.03|
+73124|2A|Soil · 4-10 mm|0.50|s73-21881
+73130|2A|Soil · Unsieved|77.20|
+73131|2A|Soil · <1 mm|132.30|
+73132|2A|Soil · 1-2 mm|10.38|
+73133|2A|Soil · 2-4 mm|8.58|
+73134|2A|Soil · 4-10 mm|9.61|s73-36258
+73140|2A|Soil · Unsieved|121.60|
+73141|2A|Soil · <1 mm|191.40|
+73142|2A|Soil · 1-2 mm|11.69|
+73143|2A|Soil · 2-4 mm|7.84|
+73144|2A|Soil · 4-10 mm|4.47|s73-22205
+73145|2A|Breccia · Impact Melt|5.60|s73-21776
+73146|2A|Crustal · Cataclasite|3.01|s73-21776
+73150|2A|Soil · Unsieved|52.56|
+73151|2A|Soil · <1 mm|101.20|
+73152|2A|Soil · 1-2 mm|3.57|
+73153|2A|Soil · 2-4 mm|1.31|
+73154|3|Soil · 4-10 mm|0.31|s73-21793
+73155|2A|Breccia · Impact Melt|79.30|s73-17056
+73156|2A|Breccia · Impact Melt|3.20|s73-17877
+73210|3|Soil · Unsieved|37.89|
+73211|3|Soil · <1 mm|51.95|
+73212|3|Soil · 1-2 mm|3.47|
+73213|3|Soil · 2-4 mm|2.80|
+73214|3|Soil · 4-10 mm|2.47|s73-21782
+73215|3|Breccia · Impact Melt|1062.00|s73-16662
+73216|3|Breccia · Impact Melt|162.20|s73-16775
+73217|3|Breccia · Impact Melt|138.80|s73-16781
+73218|3|Breccia · Impact Melt|39.67|s73-16911
+73219|3|Basalt · Ilmenite|2.90|s73-16963
+73220|3|Soil · Unsieved|20.80|
+73221|3|Soil · <1 mm|48.11|
+73222|3|Soil · 1-2 mm|2.71|
+73223|3|Soil · 2-4 mm|2.61|
+73224|3|Soil · 4-10 mm|1.65|s73-21788
+73225|3|Breccia · Impact Melt|3.66|s73-21764
+73230|3|Soil · Unsieved|21.34|
+73235|3|Breccia · Impact Melt|878.30|s73-16957
+73240|3|Soil · Unsieved|114.70|
+73241|3|Soil · <1 mm|192.70|
+73242|3|Soil · 1-2 mm|14.94|
+73243|3|Soil · 2-4 mm|14.38|
+73244|3|Soil · 4-10 mm|22.25|s73-22192
+73245|3|Breccia · Impact Melt|1.60|s73-21774
+73250|3|Soil · Unsieved|15.25|
+73255|3|Breccia · Impact Melt|394.10|s73-16951
+73260|3|Soil · Unsieved|103.50|
+73261|3|Soil · <1 mm|194.80|
+73262|3|Soil · 1-2 mm|12.01|
+73263|3|Soil · 2-4 mm|9.47|
+73264|3|Soil · 4-10 mm|6.45|s73-22213
+73270|3|Soil · Unsieved|22.43|
+73275|3|Breccia · Impact Melt|429.60|s73-16924
+73280|3|Soil · Unsieved|53.54|
+73281|3|Soil · <1 mm|95.75|
+73282|3|Soil · 1-2 mm|5.38|
+73283|3|Soil · 2-4 mm|4.74|
+73284|3|Soil · 4-10 mm|7.14|s73-22227
+73285|3|Breccia · Regolith|2.60|s73-19445
+74001|4|Core · Unsieved|1072.00|s77-21977
+74002|4|Core · Unsieved|909.60|
+74010|4|Soil · Unsieved|22.52|
+74110|3|Soil · Unsieved|92.12|
+74111|3|Soil · <1 mm|116.80|
+74112|3|Soil · 1-2 mm|11.12|
+74113|3|Soil · 2-4 mm|12.11|
+74114|3|Soil · 4-10 mm|13.26|s73-22237
+74115|3|Breccia · Regolith|15.36|74115,8_jsc07842-x1
+74116|3|Breccia · Regolith|12.68|
+74117|3|Breccia · Regolith|3.69|
+74118|3|Breccia · Regolith|3.59|
+74119|3|Breccia · Regolith|1.79|
+74120|3|Soil · Unsieved|124.10|
+74121|3|Soil · <1 mm|252.00|
+74122|3|Soil · 1-2 mm|6.65|
+74123|3|Soil · 2-4 mm|2.73|
+74124|3|Soil · 4-10 mm|0.39|s73-22234
+74220|4|Soil · Unsieved|1171.00|s73-15060
+74221|4|Soil · <1 mm|7.77|
+74222|4|Soil · 1-2 mm|0.08|
+74223|4|Soil · 2-4 mm|0.17|
+74224|4|Soil · 4-10 mm|0.98|
+74230|4|Soil · Unsieved|0.70|
+74235|4|Basalt · Ilmenite|59.04|s73-16012
+74240|4|Soil · Unsieved|544.90|
+74241|4|Soil · <1 mm|307.30|
+74242|4|Soil · 1-2 mm|22.50|
+74243|4|Soil · 2-4 mm|27.67|
+74244|4|Soil · 4-10 mm|21.95|s73-19390
+74245|4|Basalt · Ilmenite|64.34|s73-17964
+74246|4|Breccia · Regolith|28.81|s73-17964
+74247|4|Basalt · Ilmenite|7.76|s73-17964
+74248|4|Basalt · Ilmenite|5.68|s73-17964
+74249|4|Basalt · Ilmenite|4.18|s73-17964
+74250|4|Soil · Unsieved|22.56|
+74255|4|Basalt · Ilmenite|737.30|s73-16904
+74260|4|Soil · Unsieved|367.97|
+74261|4|Soil · <1 mm|111.99|
+74262|4|Soil · 1-2 mm|5.67|
+74263|4|Soil · 2-4 mm|4.76|
+74264|4|Soil · 4-10 mm|7.99|
+74265||Basalt · Unclassified|28.32|
+74270|4|Soil · Unsieved|9.61|
+74275|4|Basalt · Ilmenite|1493.00|s73-16018
+74285|4|Basalt · Ilmenite|2.21|s73-17964
+74286|4|Basalt · Ilmenite|2.10|s73-17964
+74287|4|Basalt · Ilmenite|1.57|s73-17964
+75010|5|Soil · Unsieved|9.25|
+75015|5|Basalt · Ilmenite|1006.00|s73-16654
+75030|5|Soil · Unsieved|2.63|
+75035|5|Basalt · Ilmenite|1235.00|s73-16252
+75050|5|Soil · Unsieved|2.50|
+75055|5|Basalt · Ilmenite|949.40|s73-15091
+75060|5|Soil · Unsieved|0.53|
+75061|5|Soil · <1 mm|157.90|
+75062|5|Soil · 1-2 mm|8.52|
+75063|5|Soil · 2-4 mm|6.28|
+75064|5|Soil · 4-10 mm|11.63|s73-19397
+75065|5|Basalt · Ilmenite|1.26|s73-19370
+75066|5|Breccia · Regolith|0.98|s73-19370
+75070|5|Soil · Unsieved|7.26|
+75075|5|Basalt · Ilmenite|1008.00|s73-15337
+75080|5|Soil · Unsieved|524.20|
+75081|5|Soil · <1 mm|932.40|s76-21209
+75082|5|Soil · 1-2 mm|38.92|
+75083|5|Soil · 2-4 mm|30.88|
+75084|5|Soil · 4-10 mm|23.31|s73-19447
+75085|5|Basalt · Ilmenite|4.30|s73-19400
+75086|5|Basalt · Ilmenite|2.32|s73-19400
+75087|5|Basalt · Ilmenite|2.32|s73-19400
+75088|5|Basalt · Ilmenite|1.99|s73-19400
+75089|5|Basalt · Ilmenite|1.72|s73-19400
+75110|5|Soil · Unsieved|122.50|
+75111|5|Soil · <1 mm|235.00|
+75112|5|Soil · 1-2 mm|10.20|
+75113|5|Soil · 2-4 mm|6.76|
+75114|5|Soil · 4-10 mm|6.87|s73-21962
+75115|5|Basalt · Ilmenite|2.60|s73-19743
+75120|5|Soil · Unsieved|126.60|
+75121|5|Soil · <1 mm|240.30|
+75122|5|Soil · 1-2 mm|5.21|
+75123|5|Soil · 2-4 mm|2.15|
+75124|5|Soil · 4-10 mm|0.96|s73-36279
+76001|6|Core · Unsieved|711.60|
+76010|6|Soil · Unsieved|20.31|
+76015|6|Breccia · Impact Melt|2819.00|s73-15013
+76030|6|Soil · Unsieved|16.06|
+76031|6|Soil · <1 mm|152.60|
+76032|6|Soil · 1-2 mm|5.71|
+76033|6|Soil · 2-4 mm|4.58|
+76034|6|Soil · 4-10 mm|2.01|s73-21914
+76035|6|Breccia · Impact Melt|376.20|s73-15455
+76036|6|Breccia · Impact Melt|3.95|s73-17958
+76037|6|Basalt · Ilmenite|2.52|s73-17958
+76055|6|Breccia · Impact Melt|6412.00|s73-15713
+76120|6|Soil · Unsieved|107.00|
+76121|6|Soil · <1 mm|188.10|
+76122|6|Soil · 1-2 mm|4.72|
+76123|6|Soil · 2-4 mm|2.49|
+76124|6|Soil · 4-10 mm|1.61|s73-21959
+76130|6|Soil · Unsieved|19.57|
+76131|6|Soil · <1 mm|146.10|
+76132|6|Soil · 1-2 mm|6.79|
+76133|6|Soil · 2-4 mm|5.21|
+76134|6|Soil · 4-10 mm|3.10|s73-21968
+76135|6|Breccia · Impact Melt|133.50|s73-15401
+76136|6|Basalt · Ilmenite|86.60|s73-15680
+76137|6|Breccia · Impact Melt|2.96|s73-21762
+76210|6|Soil · Unsieved|2.74|
+76215|6|Breccia · Impact Melt|643.90|s72-56369
+76220|6|Soil · Unsieved|196.70|
+76221|6|Soil · <1 mm|390.40|
+76222|6|Soil · 1-2 mm|13.65|
+76223|6|Soil · 2-4 mm|8.26|
+76224|6|Soil · 4-10 mm|3.83|s73-22624
+76230|6|Soil · Unsieved|6.63|s79-27706
+76235|6|Crustal · Cataclasite|26.56|s73-16728
+76236|6|Breccia · Impact Melt|19.18|s73-16722
+76237|6|Breccia · Impact Melt|10.31|s73-16718
+76238|6|Breccia · Impact Melt|8.21|s73-16714
+76239|6|Breccia · Impact Melt|6.23|s73-16712
+76240|6|Soil · Unsieved|450.70|
+76241|6|Soil · <1 mm|21.14|
+76242|6|Soil · 1-2 mm|1.20|
+76243|6|Soil · 2-4 mm|1.23|
+76244|6|Soil · 4-10 mm|1.53|s73-22643
+76245|6|Breccia · Impact Melt|8.24|s73-17976
+76246|6|Breccia · Impact Melt|6.50|s73-17976
+76250|6|Soil · Unsieved|4.63|
+76255|6|Breccia · Impact Melt|406.60|s72-56412
+76260|6|Soil · Unsieved|96.60|
+76261|6|Soil · <1 mm|170.70|
+76262|6|Soil · 1-2 mm|8.55|
+76263|6|Soil · 2-4 mm|6.57|
+76264|6|Soil · 4-10 mm|8.76|s73-22631
+76265|6|Breccia · Impact Melt|1.75|s73-21766
+76270|6|Soil · Unsieved|0.46|
+76275|6|Breccia · Impact Melt|55.93|s73-15076
+76280|6|Soil · Unsieved|153.00|
+76281|6|Soil · <1 mm|251.80|
+76282|6|Soil · 1-2 mm|14.27|
+76283|6|Soil · 2-4 mm|12.71|
+76284|6|Soil · 4-10 mm|10.69|s73-36244
+76285|6|Breccia · Impact Melt|2.21|s73-20181
+76286|6|Breccia · Impact Melt|1.70|s73-20181
+76290|6|Soil · Unsieved|9.65|
+76295|6|Breccia · Impact Melt|260.70|s72-56406
+76305|6|Breccia · Impact Melt|4.01|s73-16710
+76306|6|Breccia · Impact Melt|4.25|s73-16710
+76307|6|Breccia · Impact Melt|2.49|s73-16710
+76310|6|Soil · Unsieved|25.39|
+76315|6|Breccia · Impact Melt|671.10|s73-17105
+76320|6|Soil · Unsieved|260.30|
+76321|6|Soil · <1 mm|502.70|
+76322|6|Soil · 1-2 mm|23.10|
+76323|6|Soil · 2-4 mm|15.84|
+76324|6|Soil · 4-10 mm|11.80|s73-21912
+76330|6|Soil · Unsieved|306.10|s80-38163
+76335|6|Crustal · Cataclasite|502.89|s73-19384
+76500|6|Soil · Unsieved|345.20|
+76501|6|Soil · <1 mm|630.70|s80-27298
+76502|6|Soil · 1-2 mm|22.76|
+76503|6|Soil · 2-4 mm|10.09|
+76504|6|Soil · 4-10 mm|10.72|s73-22614
+76505|6|Breccia · Impact Melt|4.69|s73-17978
+76506|6|Breccia · Regolith|2.81|s73-17978
+76530|6|Soil · Unsieved|70.27|
+76535|6|Crustal · Troctolite|155.50|s73-19455
+76536|6|Crustal · Cataclasite|10.26|s73-19598
+76537|6|Basalt · Ilmenite|26.48|s73-19731
+76538|6|Basalt · Ilmenite|5.87|s73-19609
+76539|6|Basalt · Ilmenite|14.80|s73-19606
+76545|6|Breccia · Regolith|51.21|s73-19611
+76546|6|Breccia · Regolith|0.00|s73-19621
+76547|6|Breccia · Regolith|0.00|s73-19616
+76548|6|Breccia · Regolith|2.53|s73-19620
+76549|6|Breccia · Regolith|0.00|s73-19623
+76555|6|Breccia · Impact Melt|8.44|s73-19618
+76556|6|Breccia · Impact Melt|7.40|s73-19597
+76557|6|Breccia · Impact Melt|5.59|s73-19599
+76558|6|Breccia · Impact Melt|0.68|s73-19631
+76559|6|Breccia · Impact Melt|0.75|s73-19629
+76565|6|Breccia · Regolith|11.60|s73-19619
+76566|6|Breccia · Regolith|2.64|s73-19619
+76567|6|Breccia · Regolith|5.49|s73-19619
+76568|6|Basalt · Ilmenite|9.48|s73-19619
+76569|6|Breccia · Impact Melt|4.21|s73-19619
+76575|6|Breccia · Impact Melt|16.25|s73-19619
+76576|6|Breccia · Impact Melt|5.33|s73-19619
+76577|6|Breccia · Impact Melt|13.54|s73-19619
+77010|7|Soil · Unsieved|93.65|
+77017|7|Crustal · Cataclasite|1730.00|s73-17768
+77035|7|Breccia · Impact Melt|5727.00|s73-15902
+77070|7|Soil · Unsieved|9.28|
+77075|7|Breccia · Impact Melt|172.40|s73-17185
+77076|7|Breccia · Impact Melt|13.97|s73-17101
+77077|7|Crustal · Cataclasite|0.00|s73-17181
+77110|7|Soil · Unsieved|0.15|
+77115|7|Breccia · Impact Melt|115.90|s73-15007
+77130|7|Soil · Unsieved|1.42|
+77135|7|Breccia · Impact Melt|337.40|s72-56387
+77210|7|Soil · Unsieved|111.70|
+77215|7|Crustal · Cataclasite|846.40|s73-17778
+77510|7|Soil · Unsieved|77.57|
+77511|7|Soil · <1 mm|118.10|
+77512|7|Soil · 1-2 mm|2.45|
+77513|7|Soil · 2-4 mm|1.19|
+77514|7|Soil · 4-10 mm|1.24|s73-22591
+77515|7|Breccia · Impact Melt|337.60|s73-19377
+77516|7|Basalt · Ilmenite|103.70|s73-19377
+77517|7|Breccia · Fragmental|45.60|s73-19377
+77518|7|Breccia · Impact Melt|42.50|s73-19136
+77519|7|Breccia · Impact Melt|27.40|s73-19132
+77525|7|Breccia · Impact Melt|1.19|s73-19377
+77526|7|Breccia · Impact Melt|1.07|s73-19377
+77530|7|Soil · Unsieved|82.76|
+77531|7|Soil · <1 mm|126.60|
+77532|7|Soil · 1-2 mm|3.13|
+77533|7|Soil · 2-4 mm|2.51|
+77534|7|Soil · 4-10 mm|4.46|s73-22637
+77535|7|Basalt · Ilmenite|577.80|s73-19122
+77536|7|Basalt · Ilmenite|355.30|s73-19150
+77537|7|Breccia · Impact Melt|71.70|s73-19144
+77538|7|Breccia · Fragmental|0.00|s73-19064
+77539|7|Breccia · Impact Melt|0.00|s73-19060
+77545|7|Breccia · Impact Melt|0.00|s73-19120
+78120|8|Soil · Unsieved|75.78|
+78121|8|Soil · <1 mm|121.60|
+78122|8|Soil · 1-2 mm|4.43|
+78123|8|Soil · 2-4 mm|2.49|
+78124|8|Soil · 4-10 mm|5.64|s73-22594
+78130|8|Soil · Unsieved|3.62|
+78135|8|Basalt · Ilmenite|133.90|s73-15001
+78150|8|Soil · Unsieved|0.65|
+78155|8|Crustal · Cataclasite|0.00|s73-15407
+78220|8|Soil · Unsieved|108.30|
+78221|8|Soil · <1 mm|227.10|s80-27299
+78222|8|Soil · 1-2 mm|5.21|
+78223|8|Soil · 2-4 mm|2.69|
+78224|8|Soil · 4-10 mm|1.48|s73-22610
+78230|8|Soil · Unsieved|82.98|
+78231|8|Soil · <1 mm|122.70|
+78232|8|Soil · 1-2 mm|2.68|
+78233|8|Soil · 2-4 mm|1.42|
+78234|8|Soil · 4-10 mm|0.72|s73-22607
+78235|8|Crustal · Norite|199.00|s73-15179
+78236|8|Crustal · Norite|0.00|s73-15389
+78237|8|Crustal · Norite|0.00|s73-15377
+78238|8|Crustal · Norite|0.00|s73-15461
+78250|8|Soil · Unsieved|50.57|
+78255|8|Breccia · Impact Melt|0.00|s73-15173
+78256|8|Crustal · Pristine|0.00|
+78420|8|Soil · Unsieved|97.94|
+78421|8|Soil · <1 mm|186.20|
+78422|8|Soil · 1-2 mm|4.16|
+78423|8|Soil · 2-4 mm|2.41|
+78424|8|Soil · 4-10 mm|1.91|s73-22598
+78440|8|Soil · Unsieved|81.38|
+78441|8|Soil · <1 mm|162.80|
+78442|8|Soil · 1-2 mm|3.78|
+78443|8|Soil · 2-4 mm|2.44|
+78444|8|Soil · 4-10 mm|1.19|s73-22602
+78460|8|Soil · Unsieved|138.10|
+78461|8|Soil · <1 mm|264.50|
+78462|8|Soil · 1-2 mm|5.33|
+78463|8|Soil · 2-4 mm|2.79|
+78464|8|Soil · 4-10 mm|1.30|s73-36285
+78465|8|Breccia · Regolith|0.00|s73-19723
+78480|8|Soil · Unsieved|89.33|
+78481|8|Soil · <1 mm|173.90|
+78482|8|Soil · 1-2 mm|2.69|
+78483|8|Soil · 2-4 mm|1.21|
+78484|8|Soil · 4-10 mm|0.32|s73-23443
+78500|8|Soil · Unsieved|391.10|
+78501|8|Soil · <1 mm|718.70|
+78502|8|Soil · 1-2 mm|21.38|
+78503|8|Soil · 2-4 mm|16.41|s80-36935
+78504|8|Soil · 4-10 mm|19.16|s73-23419
+78505|8|Basalt · Ilmenite|506.30|s73-15383
+78506|8|Basalt · Ilmenite|0.00|s73-15467
+78507|8|Basalt · Ilmenite|0.00|s73-16142
+78508|8|Breccia · Regolith|10.67|s73-18608
+78509|8|Basalt · Ilmenite|8.68|s73-18608
+78515|8|Breccia · Regolith|4.76|s73-18606
+78516|8|Breccia · Regolith|3.18|s73-18606
+78517|8|Crustal · Cataclasite|1.82|s73-18606
+78518|8|Breccia · Regolith|0.88|s73-18606
+78525|8|Breccia · Impact Melt|5.11|s73-21001
+78526|8|Breccia · Impact Melt|8.77|s73-21001
+78527|8|Crustal · Cataclasite|5.16|s73-21001
+78528|8|Basalt · Ilmenite|7.00|s73-21001
+78530|8|Soil · Unsieved|88.92|
+78535|8|Breccia · Regolith|0.00|s73-21002
+78536|8|Breccia · Regolith|8.67|s73-21002
+78537|8|Breccia · Regolith|11.76|s73-21002
+78538|8|Breccia · Regolith|5.82|s73-21002
+78539|8|Breccia · Regolith|3.73|s73-21002
+78545|8|Breccia · Regolith|8.60|s73-21002
+78546|8|Breccia · Regolith|0.00|s73-21002
+78547|8|Breccia · Regolith|0.00|s73-21002
+78548|8|Breccia · Regolith|15.95|s73-21002
+78549|8|Breccia · Regolith|16.09|s73-21002
+78555|8|Breccia · Regolith|6.64|s73-21002
+78556|8|Breccia · Regolith|9.50|s73-21002
+78557|8|Breccia · Regolith|7.19|s73-21002
+78558|8|Breccia · Regolith|3.78|s73-21002
+78559|8|Breccia · Regolith|3.05|s73-21002
+78565|8|Breccia · Regolith|3.50|s73-21002
+78566|8|Breccia · Regolith|0.77|s73-21002
+78567|8|Breccia · Regolith|18.88|s73-21002
+78568|8|Breccia · Regolith|3.57|s73-21002
+78569|8|Basalt · Ilmenite|14.53|s73-21001
+78575|8|Basalt · Ilmenite|140.00|s73-21001
+78576|8|Basalt · Ilmenite|11.64|s73-21001
+78577|8|Basalt · Ilmenite|8.84|s73-21001
+78578|8|Basalt · Ilmenite|17.13|s73-21001
+78579|8|Basalt · Ilmenite|6.07|s73-21001
+78585|8|Basalt · Ilmenite|0.00|s73-21001
+78586|8|Basalt · Ilmenite|10.73|s73-21001
+78587|8|Basalt · Ilmenite|11.48|s73-21001
+78588|8|Basalt · Ilmenite|3.77|s73-21001
+78589|8|Basalt · Ilmenite|4.10|s73-21001
+78595|8|Basalt · Ilmenite|4.19|s73-21001
+78596|8|Basalt · Ilmenite|7.55|s73-21001
+78597|8|Basalt · Ilmenite|319.10|s73-21005
+78598|8|Basalt · Ilmenite|224.10|s73-21005
+78599|8|Basalt · Ilmenite|198.60|s73-21005
+79001|9|Core · Unsieved|743.40|
+79002|9|Core · Unsieved|409.40|
+79010|9|Soil · Unsieved|87.05|
+79035|9|Breccia · Regolith|2806.00|s73-15729
+79110|9|Soil · Unsieved|66.30|
+79115|9|Breccia · Regolith|346.30|s73-15395
+79120|9|Soil · Unsieved|116.40|
+79121|9|Soil · <1 mm|214.40|
+79122|9|Soil · 1-2 mm|13.97|
+79123|9|Soil · 2-4 mm|13.14|
+79124|9|Soil · 4-10 mm|14.48|s73-25427
+79125|9|Breccia · Regolith|1.91|s73-21772
+79130|9|Soil · Unsieved|3.99|
+79135|9|Breccia · Regolith|2283.00|s73-15443
+79150|9|Soil · Unsieved|5.63|
+79155|9|Basalt · Ilmenite|318.80|s73-15319
+79170|9|Soil · Unsieved|43.42|
+79175|9|Breccia · Impact Melt|677.70|s73-17780
+79190|9|Soil · Unsieved|13.38|
+79195|9|Breccia · Fragmental|368.50|s73-17786
+79210|9|Soil · Unsieved|5.55|
+79215|9|Crustal · Cataclasite|553.80|s73-17179
+79220|9|Soil · Unsieved|93.49|
+79221|9|Soil · <1 mm|152.60|
+79222|9|Soil · 1-2 mm|7.22|
+79223|9|Soil · 2-4 mm|6.24|
+79224|9|Soil · 4-10 mm|9.75|s73-23446
+79225|9|Breccia · Regolith|7.42|s73-17960
+79226|9|Breccia · Regolith|6.73|s73-17960
+79227|9|Breccia · Regolith|5.57|
+79228|9|Breccia · Regolith|2.50|
+79240|9|Soil · Unsieved|113.30|
+79241|9|Soil · <1 mm|174.30|
+79242|9|Soil · 1-2 mm|11.32|
+79243|9|Soil · 2-4 mm|10.46|
+79244|9|Soil · 4-10 mm|10.85|s73-23466
+79245|9|Breccia · Impact Melt|10.11|s73-17869
+79260|9|Soil · Unsieved|118.90|
+79261|9|Soil · <1 mm|187.80|
+79262|9|Soil · 1-2 mm|11.74|
+79263|9|Soil · 2-4 mm|11.46|
+79264|9|Soil · 4-10 mm|15.85|s73-23431
+79265|9|Basalt · Ilmenite|2.60|s73-17873
+79510|9|Soil · Unsieved|107.60|
+79511|9|Soil · <1 mm|179.20|
+79512|9|Soil · 1-2 mm|11.32|
+79513|9|Soil · 2-4 mm|9.94|
+79514|9|Soil · 4-10 mm|12.24|s73-23456
+79515|9|Basalt · Ilmenite|33.00|s73-19745
+79516|9|Basalt · Ilmenite|23.92|s73-19751
+79517|9|Breccia · Regolith|10.23|s73-20193
+79518|9|Breccia · Regolith|5.20|s73-20192
+79519|9|Breccia · Regolith|3.65|s73-20191
+79525|9|Breccia · Regolith|3.03|s73-20190
+79526|9|Breccia · Regolith|2.93|s73-20189
+79527|9|Breccia · Regolith|2.65|s73-20188
+79528|9|Breccia · Regolith|2.38|s73-20187
+79529|9|Breccia · Regolith|1.84|s73-20186
+79530||||
+79531||||
+79532||||
+79533||||
+79534||||
+79535|9|Breccia · Regolith|1.69|s73-20185
+79536|9|Breccia · Regolith|1.66|s73-20184
+79537|9|Breccia · Regolith|1.05|s73-20183

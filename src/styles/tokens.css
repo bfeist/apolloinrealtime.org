@@ -27,6 +27,7 @@
   --airt-accent: #5e92a6;
   --airt-accent-hi: #7bbfd8;
   --airt-accent-on: #000000;
+  --airt-orange: #ffc688;
 
   /* Transcript speaker colors matching legacy styles.css exactly. */
   --airt-utt-pao: #535353; /* Public Affairs — very dark grey */

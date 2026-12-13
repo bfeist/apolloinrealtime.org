@@ -11,8 +11,8 @@ export function useGeoSampleIndex(config: MissionConfig) {
       const options: LoadCsvOptions = { fetchFn: (url) => fetch(url, { signal }) };
       const [bags, catalog, papers] = await Promise.all([
         loadCsv(`${root}geoData.csv`, options),
-        loadCsv(`${root}geoCompendiumData.csv`, options),
-        loadCsv(`${root}paperData.csv`, options),
+        loadCsv(`${root}geoCompendiumData.csv`, options).catch(() => []),
+        loadCsv(`${root}paperData.csv`, options).catch(() => []),
       ]);
       const parsedBags = parseGeoSampleBags(bags);
       const byTimeId = new Map<string, (typeof parsedBags)[number][]>();
@@ -24,11 +24,27 @@ export function useGeoSampleIndex(config: MissionConfig) {
       return {
         bags: parsedBags,
         byTimeId,
-        catalog,
+        rows: bags,
+        catalog: catalog.map(([document = "", samples = ""]) => [document, samples, "compendium"]),
         papers: parseSamplePublications(papers),
       };
     },
     enabled: config.id === "17",
+    staleTime: Infinity,
+  });
+}
+
+export function useApollo17Inventory() {
+  return useQuery({
+    queryKey: ["mission", "17", "sampleInventory"],
+    queryFn: async ({ signal }) => {
+      const rows = await loadCsv("/17/indexes/geoSampleInventory.csv", {
+        fetchFn: (url) => fetch(url, { signal }),
+      });
+      if (rows[0]?.[0] !== "sample" || !rows[1]?.[0])
+        throw new Error("Invalid Apollo 17 inventory");
+      return rows;
+    },
     staleTime: Infinity,
   });
 }

@@ -48,7 +48,8 @@ function SampleInfoTable({ detail }: { detail: GeoSampleDetail }) {
   );
 }
 
-function SampleCard({
+export function SampleCard({
+  hasPhotos = true,
   config,
   sample,
   catalog,
@@ -58,9 +59,10 @@ function SampleCard({
   sample: string;
   catalog: readonly string[][];
   papers: readonly SamplePublication[];
+  hasPhotos?: boolean;
 }) {
   const details = useGeoSampleDetail(sample);
-  const photos = useSamplePhotos(config, sample, true);
+  const photos = useSamplePhotos(config, sample, hasPhotos);
   const links = sampleCatalogLinks(catalog, sample);
   const references = papers.filter((paper) => paper.samples.includes(sample));
   return (
@@ -102,6 +104,9 @@ function SampleCard({
                       src={urls.image}
                       alt={`Sample ${sample}, photograph ${id}`}
                       loading="lazy"
+                      onError={(event) => {
+                        event.currentTarget.hidden = true;
+                      }}
                     />
                   </ExternalLink>
                 </li>

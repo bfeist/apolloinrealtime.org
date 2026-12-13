@@ -65,3 +65,109 @@ test("Apollo 17 transcript bag links open the legacy geology overlay", async ({ 
   await expect(overlay).toHaveCount(0);
   await expect(page.locator("#photodiv")).toBeVisible();
 });
+
+for (const [width, height] of [
+  [1440, 900],
+  [768, 1024],
+  [390, 844],
+] as const) {
+  test("Apollo 17 sample explorer at " + String(width), async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    const description = "Fine-grained soil with fragments of basalt. ".repeat(4).trim();
+    await page.route("**/sampledetails/*", (route) => route.fulfill({ json: [] }));
+    await page.route("**/sampledetails/72260", (route) =>
+      route.fulfill({ json: [{ GENERICDESCRIPTION: description }] }),
+    );
+    await page.route("**/sampledetails/74220", (route) =>
+      route.fulfill({ json: [{ SAMPLETYPE: "Soil", STATION: "4" }] }),
+    );
+    await page.goto("/17/?t=143:06:02");
+    await page.getByRole("button", { name: "Astromaterial Samples" }).click();
+    const panel = page.getByRole("region", { name: "Apollo 17 samples" });
+    await expect(panel.getByRole("status")).toHaveText("761 unique sample numbers");
+    const arrows = panel.locator("button[aria-expanded] > svg");
+    await expect(arrows.first()).toBeVisible();
+    expect(
+      await arrows.evaluateAll((icons) =>
+        icons.every((icon) => {
+          const { width, height } = icon.getBoundingClientRect();
+          const lineHeight = parseFloat(getComputedStyle(icon).lineHeight);
+          return width <= lineHeight && height <= lineHeight;
+        }),
+      ),
+    ).toBe(true);
+    await panel.getByRole("combobox", { name: "Station or traverse" }).selectOption("shorty");
+    await expect(panel.getByText("Bag 509", { exact: true })).toBeVisible();
+    await panel.getByRole("combobox", { name: "Spacewalk" }).selectOption("2");
+    await panel.getByRole("combobox", { name: "Material" }).selectOption("Soil");
+    const search = panel.getByRole("searchbox");
+    await search.fill("bag 498");
+    await expect(panel.getByRole("status")).toHaveText("5 unique sample numbers");
+    const photographed = panel.getByRole("button", { name: "72264" });
+    await expect(photographed).toHaveAccessibleDescription("Photos available");
+    await expect(photographed.locator("svg")).toBeVisible();
+    await expect(panel.getByRole("button", { name: "72260" }).locator("svg")).toHaveCount(0);
+    const bag = panel.getByRole("button", { name: "Bag 498", exact: true });
+    await page.getByRole("textbox", { name: "Ground Elapsed Time" }).fill("143:05:00");
+    await page.getByRole("button", { name: "GO", exact: true }).click();
+    await bag.click();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("143:05:00");
+    await panel.getByRole("button", { name: "Jump to 143:06:02 for Bag 498" }).click();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("143:06:02");
+    const contents = panel.getByRole("table", { name: "Bag 498 contents" });
+    await expect(contents.getByRole("row")).toHaveCount(6);
+    await expect(photographed.locator("svg")).toBeVisible();
+    await expect(contents.locator("svg")).toHaveCount(1);
+    const cell = contents.getByRole("cell", { name: "Unsieved - " + description });
+    await expect(cell).toHaveAttribute("title", "Unsieved - " + description);
+    await expect(cell).toHaveCSS("white-space", "nowrap");
+    await expect(cell).toHaveCSS("text-overflow", "ellipsis");
+    expect(await cell.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    await expect(contents.getByRole("row", { name: /^72260 / })).toContainText("100.60");
+    await bag.click();
+    await expect(contents).toHaveCount(0);
+    await search.fill("74220");
+    await panel.getByRole("button", { name: /74220 Orange soil/ }).click();
+    await expect(panel.getByRole("link", { name: /Lunar Sample Compendium/ })).toHaveAttribute(
+      "href",
+      /74220\.pdf$/,
+    );
+    await expect(panel.getByTestId("geosample-details")).toContainText("Soil");
+    await expect(
+      panel.getByRole("link", { name: /Sample 74220, photograph s73-15060/i }),
+    ).toHaveAttribute("href", /photoinfo\.cfm\?photo=s73-15060/i);
+    const paper = panel.getByRole("link", {
+      name: /^Direct evidence of volcanic outgassing of Na and K/,
+    });
+    await expect(paper).toBeVisible();
+    await expect(paper).toHaveAttribute("href", "https://dx.doi.org/10.1016/j.icarus.2022.115044");
+    await panel.getByRole("button", { name: "Seek to 145:33:49" }).click();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("145:33:49");
+    await expect.poll(() => panel.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
+    await panel.getByRole("button", { name: "Back to samples" }).click();
+    await expect(search).toHaveValue("74220");
+    await panel.getByRole("button", { name: "Clear filters" }).click();
+    await search.fill("70009");
+    await expect(panel.getByText("No GET")).toBeVisible();
+    await panel.getByRole("button", { name: "NASA catalog · no bag link" }).click();
+    await expect(panel.getByRole("table", { name: /no bag link contents/ })).toBeVisible();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("145:33:49");
+    await expect(panel.getByRole("button", { name: /Seek to/ })).toHaveCount(0);
+    if (width === 1440) {
+      await search.fill("74261");
+      await panel.getByRole("button", { name: "74261", exact: true }).click();
+      await expect(
+        panel.getByRole("link", { name: /Multistage exposure history of the 74261/ }),
+      ).toBeVisible();
+      await page.keyboard.press("Escape");
+      await search.fill("77135");
+      await panel.getByRole("button", { name: "77135", exact: true }).click();
+      await expect(
+        panel.getByRole("link", { name: /Sample 77135, photograph s73-19320b/i }),
+      ).toHaveAttribute("href", /photo=s73-19320b/i);
+    }
+    await expect(
+      page.locator("html").evaluate((e) => e.scrollWidth <= e.clientWidth),
+    ).resolves.toBe(true);
+  });
+}

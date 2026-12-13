@@ -30,6 +30,7 @@ const MocrvizPanel = lazy(() =>
 const SpacecraftPanel = lazy(() =>
   import("../components/spacecraft/index.js").then((m) => ({ default: m.SpacecraftPanel })),
 );
+const TraversePanel = lazy(() => import("../components/geosamples/TraversePanel.js"));
 const SamplesPanel = lazy(() =>
   import("../components/samples/index.js").then((m) => ({ default: m.SamplesPanel })),
 );
@@ -117,7 +118,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
     { id: "photo", label: "Photography" },
     ...(config.id !== "17" ? [{ id: "mocr" as const, label: "Mission Control Audio" }] : []),
     ...(config.id === "13" ? [{ id: "spacecraft" as const, label: "Spacecraft" }] : []),
-    ...(config.id === "11" ? [{ id: "samples" as const, label: "Astromaterial Samples" }] : []),
+    ...(config.id !== "13" ? [{ id: "samples" as const, label: "Astromaterial Samples" }] : []),
   ];
   return (
     <>
@@ -302,7 +303,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                     )}
                   </div>
                 )}
-                {config.id === "11" && (
+                {config.id !== "13" && (
                   <div
                     id="samples-host"
                     className={layout.airtMocrvizHost}
@@ -311,7 +312,11 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                   >
                     {opened.includes("samples") && (
                       <Suspense fallback="Loading...">
-                        <SamplesPanel config={config} />
+                        {config.id === "17" ? (
+                          <TraversePanel config={config} />
+                        ) : (
+                          <SamplesPanel config={config} />
+                        )}
                       </Suspense>
                     )}
                   </div>

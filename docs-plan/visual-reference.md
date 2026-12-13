@@ -121,10 +121,16 @@ and a vertical thumbnail rail at its far right. Select thumbnails and seek
 through time to verify that both the image and selection follow GET. The
 rail must remain scrollable while the image retains its aspect ratio.
 
-A11/A13 have right-side app tabs; A17's source uses a simpler photo-only
-container. Mission-specific geology/sample/biometric/spacecraft content
-needs a feature audit against production; the presence of a legacy selector
-is a source clue, not proof that a feature has been implemented or retired.
+Apollo 17 adds Astromaterial Samples beside Photography in the unified app.
+Place the Apollo 17 Lunar Samples introduction first, then the search and
+filters inside an orange border, followed by the EVA list. Use the left
+search panel’s heading and input styles.
+Use the Apollo 11 sample headings and collection table for each station or
+traverse, in EVA order. Filters narrow the visible containers and sample
+numbers. Opening a container reveals its full inventory without changing GET.
+Timed containers have a jump icon beside the label to seek to the mission reference.
+Selecting a sample number opens its details without seeking. Back or Escape
+restores the filtered list with the expanded bags intact.
 
 Apollo 17 transcript bag numbers are white underlined links. They replace the
 entire right/photo pane with the production geology overlay: black background,
