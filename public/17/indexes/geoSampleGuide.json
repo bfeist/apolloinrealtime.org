@@ -6,6 +6,10 @@
       "name": "Orange soil",
       "keywords": "volcanic glass"
     },
+    "76240": {
+      "name": "Permanently shadowed soil",
+      "keywords": "permanent shadow Block 4"
+    },
     "76535": {
       "name": "Troctolite"
     },
@@ -142,7 +146,7 @@
       "key": "tracy",
       "eva": 3,
       "title": "Station 6 · Tracy’s Rock",
-      "description": "A single track leads down the North Massif to the five huge pieces of Tracy’s Rock. The crew traced sample 76215 to a slab they thought had flaked off one of those blocks. Raking through debris from a nearby crater turned up a very different rock, troctolite 76535, which formed deep in the lunar crust.",
+      "description": "A single track leads down the North Massif to the five huge pieces of Tracy’s Rock. Schmitt reached beneath an overhang on Block 4 to collect soil from permanent shadow (76240), then sampled sunlit soil nearby for comparison (76260). Raking through debris from a nearby crater also turned up troctolite 76535, a rock that formed deep in the lunar crust.",
       "sites": [
         "6"
       ]
