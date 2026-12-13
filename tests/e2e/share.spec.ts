@@ -4,8 +4,25 @@ for (const mission of ["11", "13", "17"] as const) {
   test(`A${mission} share dialog preserves the original content and copy behavior`, async ({
     context,
     page,
+    browserName,
   }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    if (browserName === "chromium") {
+      await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    } else {
+      // Firefox and WebKit cannot grant clipboard-read through Playwright.
+      // Record the payload only after the native user-initiated write succeeds.
+      await page.addInitScript(() => {
+        const write = navigator.clipboard.writeText.bind(navigator.clipboard);
+        navigator.clipboard.writeText = async (text) => {
+          await write(text);
+          document.body.dataset.copied = text;
+        };
+      });
+    }
+    const copied = () =>
+      browserName === "chromium"
+        ? page.evaluate(() => navigator.clipboard.readText())
+        : page.locator("body").getAttribute("data-copied");
     await page.goto(`/${mission}/?t=143:06:02`);
     await page.getByRole("button", { name: "Share this moment", exact: true }).click();
 
@@ -21,15 +38,13 @@ for (const mission of ["11", "13", "17"] as const) {
     await websiteCopy.click();
     await expect(websiteCopy).toHaveText("LINK COPIED");
     await expect
-      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .poll(copied)
       .toBe(`https://apolloinrealtime.org/${mission}${mission === "17" ? "/" : ""}`);
 
     const momentCopy = page.locator("#shareModalCopyLinkAction");
     await momentCopy.click();
     await expect(momentCopy).toHaveText("LINK COPIED");
-    await expect
-      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-      .toMatch(new RegExp(`/${mission}/\\?t=143:06:02$`));
+    await expect.poll(copied).toMatch(new RegExp(`/${mission}/\\?t=143:06:02$`));
 
     if (mission === "17") {
       await expect(page.locator("#shareModelChannel")).toHaveCount(0);

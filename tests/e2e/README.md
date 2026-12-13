@@ -22,3 +22,59 @@ npx playwright test metadata.spec.ts
 ```
 
 Close that terminal before returning to dev-server tests.
+
+## Release qualification
+
+Run against the generated site with the two preview variables above. Use
+`npx playwright test --browser=all` for Chromium, Firefox and WebKit. Keep
+the default single worker for clipboard checks. Chromium reads back the
+clipboard. Firefox and WebKit observe the text after a native write succeeds.
+
+The regular suite simulates YouTube script failure, buffering, recovery and
+a recording change. Confirm real playback separately in Chrome at
+`/13/?t=055:59:51`. Play through 056:00:00, confirm the recording switches
+from hours 48–56 to 56–64, and check sound, picture and pause. Repeat on
+an actual iPhone in Safari and an Android phone in Chrome, including rotation,
+backgrounding, foregrounding and a network interruption. Verify desktop Safari
+separately from Playwright WebKit.
+
+### Live recordings and sustained playback
+
+These opt-in runs use wall time. Disable tracing for long runs to avoid
+collecting hours of snapshots and media traffic.
+
+```powershell
+$env:AIRT_LIVE_MEDIA = "1"
+npx playwright test live-audio.spec.ts --browser=all
+$env:AIRT_SOAK_SECONDS = "7200"
+npx playwright test soak.spec.ts --trace=off
+npx playwright show-report
+```
+
+The audio checks follow CAPCOM through overlapping tapes on Apollo 11 and
+13, switch to FLIGHT and return. They verify the MP3 source, decoding,
+progress, GET alignment and pause. Listen separately for audible gaps.
+
+The Apollo 17 run starts at 007:59:30. It checks clock drift, transport and
+page errors every 15 seconds. After startup and each recording change, it
+requires an active video within four seconds of the indexed offset. Review the `playback-samples` attachment for
+the iframe video position, paused state and readiness, plus Chromium heap,
+node count and cumulative task duration. Check that the video position
+resets at the recording boundary and advances again. Compare memory across multiple
+garbage collections and check control responsiveness after the run.
+
+### Hosting and rollback
+
+Serve the build root including `.htaccess` on an isolated Apache staging
+host with rewriting enabled. In a fresh terminal set `AIRT_LOCAL_BASE` to
+its origin and `AIRT_NO_WEB_SERVER=1`. Set `AIRT_APACHE=1` and run
+`npx playwright test redirects.spec.ts metadata.spec.ts routing.spec.ts`.
+Vite preview cannot validate Apache redirects.
+
+Before cutover, retain the prior complete release including hidden files,
+indexes and hashed assets. Rehearse publishing the candidate and restoring
+the prior release on the intended hosting setup. Verify each version using
+its own expected HTML and asset hashes, historical links and playback in a
+fresh browser. Check cache behavior with a previously opened tab as well.
+The development workflow uses rsync with deletion and provides no rollback
+snapshot. Keep the media host outside the application deployment.
