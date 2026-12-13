@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Activity, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./MocrvizPanel.module.css";
 import { cx } from "../../styles/classNames.js";
 import { findTapeForGet } from "../../data/tapeRangesData.js";
@@ -27,8 +27,13 @@ function displayLabel(channel: number, label: string): string {
 
 export function MocrvizPanel({ config }: { config: MissionConfig }) {
   const catalog = channelsFor(config.id);
+  const visible = useMissionStore((state) => state.rightTab === "mocr");
+  // Disconnect the clock, query observers and audio engine between visits,
+  // retaining the reader's transcript tab and search. The channel strip stays live.
   return catalog && (config.id === "11" || config.id === "13") ? (
-    <MissionControl config={config} mission={config.id} catalog={catalog} />
+    <Activity mode={visible ? "visible" : "hidden"}>
+      <MissionControl config={config} mission={config.id} catalog={catalog} />
+    </Activity>
   ) : null;
 }
 
@@ -46,7 +51,6 @@ function MissionControl({
   const seconds = useMissionStore((state) => state.seconds);
   const playing = useMissionStore((state) => state.playing);
   const muted = useMissionStore((state) => state.muted);
-  const rightTab = useMissionStore((state) => state.rightTab);
   const channel = useMissionStore((state) => state.selectedChannel) ?? catalog.defaultChannel;
   const selectChannel = useMissionStore((state) => state.selectChannel);
   const seek = useMissionStore((state) => state.seek);
@@ -63,10 +67,7 @@ function MissionControl({
   const tape = tapes.data ? findTapeForGet(tapes.data, channel, seconds) : null;
   const waveform = useRecordingWaveform(mission, root, channel, tape);
   const activity = useChannelActivity(mission, root, seconds, Math.ceil(width / 2) + 2);
-  const waveformSeconds =
-    playing && rightTab === "mocr"
-      ? (controller.current?.playbackGetSeconds() ?? seconds)
-      : seconds;
+  const waveformSeconds = playing ? (controller.current?.playbackGetSeconds() ?? seconds) : seconds;
   const labels = useMemo(
     () => new Map(catalog.all.map((entry) => [entry.id, displayLabel(entry.id, entry.label)])),
     [catalog],
@@ -97,8 +98,8 @@ function MissionControl({
 
   useEffect(() => {
     controller.current?.setChannel(channel);
-    controller.current?.tick(seconds, playing && rightTab === "mocr");
-  }, [channel, seconds, playing, rightTab, tapes.data]);
+    controller.current?.tick(seconds, playing);
+  }, [channel, seconds, playing, tapes.data]);
 
   useLayoutEffect(() => {
     const element = canvas.current;
@@ -113,7 +114,7 @@ function MissionControl({
   }, []);
 
   useLayoutEffect(() => {
-    if (!canvas.current || rightTab !== "mocr") return;
+    if (!canvas.current) return;
     drawTimeline(canvas.current, {
       seconds,
       waveformSeconds,
@@ -141,7 +142,6 @@ function MissionControl({
     hovered,
     timelineHover,
     width,
-    rightTab,
   ]);
 
   const displayChannel = hovered ?? channel;
@@ -288,7 +288,7 @@ function MissionControl({
         }}
         onLoadedMetadata={() => {
           setAudioError("");
-          controller.current?.tick(seconds, playing && rightTab === "mocr");
+          controller.current?.tick(seconds, playing);
         }}
       />
     </div>

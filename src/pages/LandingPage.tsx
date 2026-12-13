@@ -83,7 +83,7 @@ export function LandingPage() {
             </Link>
           </div>
           <p className={styles.landingForum}>
-            Join the Apollo in Real Time Forum:
+            Join the Apollo in Real Time Forum:{" "}
             <a href="https://forum.apolloinrealtime.org">forum.apolloinrealtime.org</a>
           </p>
         </section>

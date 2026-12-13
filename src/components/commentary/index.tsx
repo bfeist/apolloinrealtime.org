@@ -4,6 +4,7 @@ import { findClosestCommentaryIndex } from "../../data/commentaryData.js";
 import { useMissionStore } from "../../store/missionStore.js";
 import { displaySpeakerLabel } from "../transcript/model.js";
 import { useFollowActiveRow } from "../transcript/useFollowActiveRow.js";
+import { SeekTimestamp } from "../transcript/SeekTimestamp.js";
 import { commentaryItemId, defaultAttribution } from "./model.js";
 import styles from "../transcript/TranscriptPanel.module.css";
 import { cx } from "../../styles/classNames.js";
@@ -37,7 +38,9 @@ export function CommentaryPanel({ config }: { config: MissionConfig }) {
                   seek(entry.seconds);
                 }}
               >
-                <td className={styles.timestamp}>{entry.timeStr}</td>
+                <td className={styles.timestamp}>
+                  <SeekTimestamp time={entry.timeStr} />
+                </td>
                 {entry.speaker !== "" && (
                   <td
                     className={cx(

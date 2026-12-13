@@ -1,7 +1,9 @@
 /* Preserve the production landing page's composition, assets, and typography.
    Source: ../apolloinrealtime.org/_website/_webroot/styles.css. */
 /* Component classes below are locally scoped. */
+html:has(body[data-mission="landing"]),
 body[data-mission="landing"] {
+  line-height: normal;
   color-scheme: dark;
   font-family: "Roboto Mono", monospace;
   font-size: 16px;
@@ -9,8 +11,7 @@ body[data-mission="landing"] {
   background: #131313;
 }
 
-body[data-mission="landing"] * {
-  box-sizing: border-box;
+:where(body[data-mission="landing"]) * {
   margin: 0;
 }
 

@@ -48,6 +48,15 @@ tr.commentary > td {
   color: var(--airt-fg-muted);
   white-space: nowrap;
 }
+.seekTimestamp {
+  display: inline;
+  white-space: nowrap;
+}
+.seekTimestamp:focus-visible {
+  color: var(--airt-accent-hi);
+  outline: 1px solid currentColor;
+  outline-offset: 1px;
+}
 .who {
   color: var(--airt-fg-secondary);
   font-weight: 600;

@@ -24,6 +24,9 @@ async function expectMetadata(page: Page, config?: MissionConfig) {
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", image);
+  const preview = await page.request.get(new URL(image).pathname);
+  expect(preview.ok()).toBe(true);
+  expect(preview.headers()["content-type"]).toMatch(/^image\//);
   await expect(page.locator('meta[property="fb:app_id"]')).toHaveAttribute(
     "content",
     config?.meta.fbAppId ?? "2942541712463314",
@@ -37,7 +40,7 @@ async function expectMetadata(page: Page, config?: MissionConfig) {
   }
 }
 
-test.describe("route metadata without JavaScript in development", () => {
+test.describe("route metadata without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   for (const config of [undefined, a11Config, a13Config, a17Config]) {
     test(`${config?.name ?? "landing"} serves metadata at both public entry URLs`, async ({

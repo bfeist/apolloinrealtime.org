@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { PageHead } from "../components/layout/PageHead.js";
 import { MissionHeader } from "../components/layout/MissionHeader.js";
@@ -70,6 +70,16 @@ function MissionExperience({ config }: { config: MissionConfig }) {
   const textTab = useMissionStore((s) => s.textTab);
   const rightTab = useMissionStore((s) => s.rightTab);
   const searchVisible = useMissionStore((s) => s.searchVisible);
+  const previous = useRef({ splash, searchVisible });
+  useLayoutEffect(() => {
+    // Move focus only on overlay transitions. Deep links should not steal focus on mount.
+    if (previous.current.splash && !splash) {
+      document.getElementById("playPauseBtn")?.focus({ preventScroll: true });
+    } else if (previous.current.searchVisible !== searchVisible) {
+      document.getElementById(searchVisible ? "searchInputField" : "searchBtn")?.focus();
+    }
+    previous.current = { splash, searchVisible };
+  }, [splash, searchVisible]);
   const override = useMissionStore((s) => s.dashboardOverride);
   const videos = useVideoSegmentData(config);
   const inVideo = useMissionStore((s) =>
@@ -113,12 +123,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
     <>
       <PageHead config={config} />
       <div id="mission-root">
-        <div
-          className={layout.airtApp}
-          role="application"
-          aria-label={config.name}
-          aria-hidden={splash || undefined}
-        >
+        <div className={layout.airtApp} role="application" aria-label={config.name} inert={splash}>
           <MissionHeader config={config} />
           <main className={layout.airtMain}>
             <section className={layout.airtLeft} aria-label="Mission video and transcript">
@@ -154,6 +159,12 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                   id="searchOverlay"
                   className={layout.airtSearchOverlay}
                   hidden={!searchVisible}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      event.stopPropagation();
+                      useMissionStore.getState().setSearchVisible(false);
+                    }
+                  }}
                 >
                   <div className={layout.airtOverlayHead}>
                     <span className={layout.airtOverlayTitle}>Search</span>

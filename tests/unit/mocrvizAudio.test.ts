@@ -10,6 +10,9 @@ class FakeAudio implements HtmlAudioLike {
   loadCalls = 0;
   playCalls = 0;
   pauseCalls = 0;
+  removeAttribute(name: "src"): void {
+    this[name] = "";
+  }
   load(): void {
     this.loadCalls += 1;
     this.currentTime = 0;
@@ -125,6 +128,22 @@ describe("MocrvizAudioController.tick", () => {
     audio.paused = false;
     c.tick(125, false);
     expect(audio.paused).toBe(true);
+  });
+
+  it("releases playback and reloads at the current GET when the panel returns", () => {
+    const first = controller(audio);
+    first.tick(120, true);
+    first.destroy();
+    expect(audio.paused).toBe(true);
+    expect(audio.src).toBe("");
+    expect(audio.loadCalls).toBe(2);
+    expect(first.playbackGetSeconds()).toBeNull();
+
+    const reopened = controller(audio);
+    reopened.tick(3700, true);
+    expect(audio.src).toContain("T2_HR1L_CH14.mp3");
+    expect(audio.paused).toBe(false);
+    expect(audio.currentTime).toBe(100);
   });
 });
 

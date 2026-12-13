@@ -35,6 +35,8 @@ export function TransportControls({
         type="button"
         title="Search mission"
         aria-label="Search"
+        aria-expanded={searchVisible}
+        aria-controls="searchOverlay"
         onClick={() => {
           setSearchVisible(!searchVisible);
         }}

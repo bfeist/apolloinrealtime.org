@@ -1,3 +1,69 @@
-/* Deliberately global document tokens. Component styles live beside their
-   React owners as CSS Modules. */
+/* Shared document defaults. Route and panel styles live in CSS Modules. */
 @import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Ensure HTML5 hidden attribute is not overridden by explicit display rules. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--airt-bg-page);
+  color: var(--airt-fg-primary);
+  font-family: var(--airt-font-sans);
+  font-size: var(--airt-fs-md);
+  line-height: 1.45;
+  min-height: 100%;
+}
+
+:where(body:not([data-mission="landing"])) a {
+  color: var(--airt-accent);
+  text-decoration: none;
+}
+:where(body:not([data-mission="landing"])) a:hover {
+  color: var(--airt-accent-hi);
+}
+
+:where(body:not([data-mission="landing"])) button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Match the compact, dark scrollbars used by the original mission sites. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #84b8d9 #000;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-button {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #0f0f0f;
+  border: 1px solid #84b8d9;
+  border-radius: 0;
+}
+*::-webkit-scrollbar-track {
+  background: #000;
+  border: 1px solid #070707;
+  border-radius: 0;
+}
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}

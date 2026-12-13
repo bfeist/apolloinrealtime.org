@@ -76,9 +76,16 @@ clock, dates, schedule, and media offsets use this conversion; datasets and
 links retain historical GET. Seeks into the skipped interval canonicalize to
 067:40:00. The original date helper's 64-hour threshold is not used.
 
-[`app/pageMetadata.ts`](app/pageMetadata.ts) supplies the single HTML entry's
-head and the route metadata applied during React Router navigation. Production
-uses `public/.htaccess` to serve that entry for every application route.
+[`app/pageMetadata.ts`](app/pageMetadata.ts) supplies both the static HTML heads
+and route metadata during React Router navigation. Vite builds the landing page
+and three mission entries from one template with shared bundles. Apache serves
+each directory's own index so share previews work before JavaScript executes.
+
+Photo links, gallery selections and photo search hits pass the photo ID alongside
+GET to disambiguate shots taken at the same time. The selection lasts until the
+next photograph interval or another seek. Time-only seeks select the last shot
+at a given GET. Mission Control uses React Activity to suspend subscriptions and
+release audio when hidden, preserving the transcript view for the next visit.
 
 ## Where to make changes
 

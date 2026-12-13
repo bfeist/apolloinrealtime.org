@@ -167,8 +167,16 @@ export function MissionDialogs({
       <dialog
         ref={aboutRef}
         id="aboutDialog"
+        aria-label="Instructions and credits"
         className={cx(styles.airtDialog, styles.missionAbout)}
         onClose={onClose}
+        onKeyDown={(event) => {
+          // A17 keeps the header accessible with a non-modal dialog, which has no native Escape.
+          if (config.id === "17" && event.key === "Escape") {
+            event.stopPropagation();
+            event.currentTarget.close();
+          }
+        }}
       >
         <form method="dialog">
           <button className={styles.airtBtn} aria-label="Close instructions and credits">

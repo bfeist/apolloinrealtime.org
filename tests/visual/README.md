@@ -40,6 +40,20 @@ Run an unchanged checkout of main with `node node_modules/vite/bin/vite.js
 same original public assets. Freeze source edits during the comparison run.
 
 `routing.spec.ts` checks React Router navigation, state reset, route stylesheet
-cleanup, shared Query requests, and late photo responses. The older committed
-visual snapshots may lag main; investigate differences against main before
-replacing them.
+cleanup, shared Query requests, and late photo responses. Investigate differences
+against main before replacing snapshots.
+
+## Verify the generated HTML
+
+Run `npm run build`, then `npm run preview`. In a second PowerShell terminal,
+point Playwright at the preview URL (normally port 4173) for this invocation.
+The metadata checks cover the homepage, mission routes and explicit index URLs
+with JavaScript disabled, as well as client-side navigation and local image URLs.
+
+```powershell
+$env:AIRT_LOCAL_BASE = "http://localhost:4173"
+$env:AIRT_NO_WEB_SERVER = "1"
+npx playwright test metadata.spec.ts --project=visual
+```
+
+Close that terminal before returning to dev-server tests.

@@ -14,6 +14,7 @@ interface MissionState {
   realtime: boolean;
   muted: boolean;
   seekRevision: number;
+  photoSeek: { seconds: number; photoId: string } | null;
   rightTab: RightTab;
   textTab: TextTab;
   selectedChannel: number | null;
@@ -21,7 +22,7 @@ interface MissionState {
   dashboardOverride: boolean | null;
   initialize: (config: MissionConfig, search: string) => void;
   tick: () => void;
-  seek: (seconds: number) => void;
+  seek: (seconds: number, photoId?: string) => void;
   syncRealtime: () => void;
   setPlaying: (playing: boolean) => void;
   setMuted: (muted: boolean) => void;
@@ -44,6 +45,7 @@ export const useMissionStore = create<MissionState>((set) => ({
   realtime: false,
   muted: false,
   seekRevision: 0,
+  photoSeek: null,
   rightTab: "photo",
   textTab: "transcript",
   selectedChannel: null,
@@ -73,6 +75,7 @@ export const useMissionStore = create<MissionState>((set) => ({
       realtime: link.seek?.kind === "rt",
       muted: false,
       seekRevision: 0,
+      photoSeek: null,
       rightTab: linkedChannel === null ? "photo" : "mocr",
       textTab: "transcript",
       selectedChannel: linkedChannel ?? catalog?.defaultChannel ?? null,
@@ -96,12 +99,13 @@ export const useMissionStore = create<MissionState>((set) => ({
     if (clock.value >= clock.maximum) clock.setPlaying(false);
     set({ seconds: currentGet(), playing: clock.playing });
   },
-  seek(seconds) {
+  seek(seconds, photoId) {
     if (!Number.isFinite(seconds)) return;
     clock.value = mission ? missionGetToElapsed(mission, seconds) : seconds;
     set((state) => ({
       seconds: currentGet(),
       realtime: false,
+      photoSeek: photoId === undefined ? null : { seconds, photoId },
       seekRevision: state.seekRevision + 1,
       dashboardOverride: null,
     }));
@@ -114,6 +118,7 @@ export const useMissionStore = create<MissionState>((set) => ({
       seconds: currentGet(),
       playing: true,
       realtime: true,
+      photoSeek: null,
       seekRevision: state.seekRevision + 1,
       dashboardOverride: null,
     }));

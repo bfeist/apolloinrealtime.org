@@ -4,6 +4,7 @@ import { findClosestUtteranceIndex } from "../../data/utteranceData.js";
 import { useMissionStore } from "../../store/missionStore.js";
 import { displaySpeakerLabel, utteranceItemId, utteranceTypeClass } from "./model.js";
 import { useFollowActiveRow } from "./useFollowActiveRow.js";
+import { SeekTimestamp } from "./SeekTimestamp.js";
 import styles from "./TranscriptPanel.module.css";
 import { speakerClassName } from "./classNames.js";
 import { cx } from "../../styles/classNames.js";
@@ -108,7 +109,9 @@ export function TranscriptPanel({
                   seek(entry.seconds);
                 }}
               >
-                <td className={styles.timestamp}>{entry.timeStr}</td>
+                <td className={styles.timestamp}>
+                  <SeekTimestamp time={entry.timeStr} />
+                </td>
                 <td className={cx(styles.who, speakerStyle)} data-testid="transcript-speaker">
                   {displaySpeakerLabel(entry.speaker, config.speakerLabels)}
                 </td>

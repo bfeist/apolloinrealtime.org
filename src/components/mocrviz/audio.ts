@@ -52,6 +52,7 @@ export interface HtmlAudioLike {
   currentTime: number;
   readonly paused: boolean;
   readonly duration: number;
+  removeAttribute: (name: "src") => void;
   load: () => void;
   play: () => Promise<void> | void;
   pause: () => void;
@@ -136,14 +137,13 @@ export class MocrvizAudioController {
     return this.tape.startSeconds + this.audio.currentTime;
   }
 
-  /** Stop playback and clear src. Called when the panel unmounts. */
+  /** Release the media request when the panel hides or unmounts. */
   destroy(): void {
-    try {
-      this.audio.pause();
-    } catch {
-      // ignore
-    }
-    this.audio.src = "";
+    this.audio.pause();
+    // An empty src is a failed media URL. Removing it and reloading instead
+    // cancels any pending request without raising a spurious media error.
+    this.audio.removeAttribute("src");
+    this.audio.load();
     this.tape = null;
     this.desiredPlaying = false;
   }

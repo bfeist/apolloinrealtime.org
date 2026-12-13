@@ -6,6 +6,7 @@ import { buildSearchIndex, searchIndex } from "./model.js";
 import styles from "./SearchPanel.module.css";
 import transcriptStyles from "../transcript/TranscriptPanel.module.css";
 import { speakerClassName } from "../transcript/classNames.js";
+import { SeekTimestamp } from "../transcript/SeekTimestamp.js";
 import { cx } from "../../styles/classNames.js";
 
 export function SearchPanel({ config }: { config: MissionConfig }) {
@@ -42,6 +43,7 @@ export function SearchPanel({ config }: { config: MissionConfig }) {
       <input
         type="text"
         id="searchInputField"
+        aria-label="Search transcript, commentary, photos"
         className={styles.searchInputField}
         placeholder="Search transcript, commentary, photos..."
         value={query}
@@ -58,12 +60,12 @@ export function SearchPanel({ config }: { config: MissionConfig }) {
                 data-key={`${item.kind}:${item.timeId}:${String(matchStart)}`}
                 key={hitIndex}
                 onClick={() => {
-                  seek(timeIdToSeconds(item.timeId));
+                  seek(timeIdToSeconds(item.timeId), item.kind === "photo" ? item.who : undefined);
                   setSearchVisible(false);
                 }}
               >
                 <td className={transcriptStyles.timestamp}>
-                  {item.timeStr}
+                  <SeekTimestamp time={item.timeStr} />
                   <br />
                   {item.kind}
                 </td>

@@ -75,9 +75,14 @@ export async function loadPhotoData(
  * Find the closest photo entry index whose time is &le; `seconds`.
  * Returns `-1` if no entry is found or the list is empty.
  *
- * Uses binary search on monotonically increasing `seconds`.
+ * Time-only navigation selects the last photo at a GET. An explicit choice
+ * breaks ties just for that interval, until the next distinct photo time.
  */
-export function findClosestPhotoIndex(data: PhotoData, seconds: number): number {
+export function findClosestPhotoIndex(
+  data: PhotoData,
+  seconds: number,
+  photoSeek?: Pick<PhotoEntry, "seconds" | "photoId"> | null,
+): number {
   const { entries } = data;
   if (entries.length === 0) return -1;
 
@@ -92,5 +97,13 @@ export function findClosestPhotoIndex(data: PhotoData, seconds: number): number 
       hi = mid;
     }
   }
-  return lo - 1;
+  const last = lo - 1;
+  if (photoSeek && entries[last]?.seconds === photoSeek.seconds) {
+    for (let index = last; index >= 0; index--) {
+      const entry = entries[index];
+      if (entry?.seconds !== photoSeek.seconds) break;
+      if (entry.photoId === photoSeek.photoId) return index;
+    }
+  }
+  return last;
 }

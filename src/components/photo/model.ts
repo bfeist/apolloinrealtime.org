@@ -30,8 +30,10 @@ export function parseAsRollImg(
   return { rollNum, imgNum };
 }
 
-export function galleryItemId(timeId: string): string {
-  return `gallerytimeid${timeId}`;
+export function galleryItemId(timeId: string, alternateIndex?: number): string {
+  // Keep the original timestamp ID for the image chosen by a time-only seek.
+  const id = `gallerytimeid${timeId}`;
+  return alternateIndex === undefined ? id : `${id}-${String(alternateIndex)}`;
 }
 
 /** Per-mission photo URL resolver. Mirrors legacy `populatePhotoGallery`. */
@@ -58,6 +60,11 @@ export function photoResolverFor(config: MissionConfig): PhotoUrlResolver {
     }
 
     if (config.id === "11") {
+      // Recovery photos in the preserved index still contain the retired CDN origin.
+      const supporting = entry.supportingFilename.replace(
+        /^https:\/\/[^/]+\.apolloinrealtime\.org\/A11\//,
+        `${mediaRoot}/`,
+      );
       const lpi = config.lpiCdnRoot ?? "";
       const parts = parseAsRollImg(entry.photoId, "11");
       if (parts) {
@@ -65,16 +72,12 @@ export function photoResolverFor(config: MissionConfig): PhotoUrlResolver {
         const full =
           entry.filename !== ""
             ? `${mediaRoot}/images/NASA_photos/${entry.filename}`
-            : entry.supportingFilename ||
+            : supporting ||
               `${lpi}/resources/apollo/images/print/AS11/${parts.rollNum}/${parts.imgNum}.jpg`;
         return { thumb, full, highRes: full };
       }
-      if (entry.supportingFilename !== "") {
-        return {
-          thumb: entry.supportingFilename,
-          full: entry.supportingFilename,
-          highRes: entry.supportingFilename,
-        };
+      if (supporting !== "") {
+        return { thumb: supporting, full: supporting, highRes: supporting };
       }
       const url = `${mediaRoot}/images/NASA_photos/${entry.filename}`;
       return { thumb: url, full: url, highRes: url };

@@ -11,13 +11,14 @@ import { cx } from "../../styles/classNames.js";
 export function PhotoPanel({ config }: { config: MissionConfig }) {
   const { data, error } = usePhotoData(config);
   const activeIndex = useMissionStore((state) =>
-    data ? findClosestPhotoIndex(data, state.seconds) : -1,
+    data ? findClosestPhotoIndex(data, state.seconds, state.photoSeek) : -1,
   );
   const seek = useMissionStore((state) => state.seek);
   const hidden = useMissionStore((state) => state.rightTab !== "photo");
   const initialRevision = useRef(useMissionStore.getState().seekRevision);
   const linkedPhotoApplied = useRef(false);
   const gallery = useRef<HTMLDivElement>(null);
+  const selectedThumbnail = useRef<HTMLButtonElement>(null);
   const resolveUrls = useMemo(() => photoResolverFor(config), [config]);
   const entry = data?.entries[activeIndex];
   const urls = entry ? resolveUrls(entry) : undefined;
@@ -29,11 +30,11 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
     const requested = new URLSearchParams(window.location.search).get("img");
     const linked = data.entries.find((photo) => photo.photoId === requested);
     if (linked && useMissionStore.getState().seekRevision === initialRevision.current)
-      seek(linked.seconds);
+      seek(linked.seconds, linked.photoId);
   }, [data, seek]);
   useLayoutEffect(() => {
     const container = gallery.current;
-    const thumb = entry ? document.getElementById(galleryItemId(entry.timeId)) : null;
+    const thumb = selectedThumbnail.current;
     if (!container || !thumb || hidden) return;
     container.scrollTop +=
       thumb.getBoundingClientRect().top - container.getBoundingClientRect().top - 8;
@@ -78,13 +79,17 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
           <button
             type="button"
             key={index}
+            ref={entry === photo ? selectedThumbnail : null}
             aria-label={`View photo ${photo.photoId} at ${photo.timeStr}`}
             className={cx(styles.galleryItemContainer, entry === photo && styles.selected)}
-            id={galleryItemId(photo.timeId)}
+            id={galleryItemId(
+              photo.timeId,
+              data.byTimeId.get(photo.timeId) === index ? undefined : index,
+            )}
             data-timeid={photo.timeId}
             aria-current={entry === photo ? "true" : undefined}
             onClick={() => {
-              seek(photo.seconds);
+              seek(photo.seconds, photo.photoId);
             }}
           >
             <img

@@ -3,6 +3,7 @@ import { useTocData } from "../../api/useMissionData.js";
 import { findClosestTocIndex } from "../../data/tocData.js";
 import { useMissionStore } from "../../store/missionStore.js";
 import { useFollowActiveRow } from "../transcript/useFollowActiveRow.js";
+import { SeekTimestamp } from "../transcript/SeekTimestamp.js";
 import { groupTocEntries, tocItemId } from "./model.js";
 import styles from "./TocPanel.module.css";
 import { cx } from "../../styles/classNames.js";
@@ -33,7 +34,9 @@ export function TocPanel({ config }: { config: MissionConfig }) {
                 seek(entry.seconds);
               }}
             >
-              <span className={styles.TOCTimestamp}>{entry.timeStr}</span>
+              <span className={styles.TOCTimestamp}>
+                <SeekTimestamp time={entry.timeStr} />
+              </span>
               <span className={styles.TOCItem}> {entry.label}</span>
             </li>
           ))}
