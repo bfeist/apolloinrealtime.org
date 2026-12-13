@@ -4,6 +4,7 @@ export const a11Config: MissionConfig = {
   id: "11",
   name: "Apollo 11",
 
+  samples: "collections",
   stopCache: false,
   mediaRoot: "https://media.apolloinrealtime.org/A11",
   lpiCdnRoot: "https://www.lpi.usra.edu",

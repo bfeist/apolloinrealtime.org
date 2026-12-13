@@ -171,3 +171,38 @@ for (const [width, height] of [
     ).resolves.toBe(true);
   });
 }
+
+test("the explorer derives stops, EVAs, materials and search terms from its indexes", async ({
+  page,
+}) => {
+  await page.route("**/17/indexes/geoSampleGuide.json", (route) =>
+    route.fulfill({
+      json: {
+        introduction: "Test collection",
+        catalogNote: "",
+        highlights: { "10010": { name: "Featured specimen", keywords: "test keyword" } },
+        stops: [
+          { key: "field", eva: 4, title: "Field station", description: "", sites: ["A"] },
+          { key: "other", eva: 0, title: "Other returns", description: "" },
+        ],
+      },
+    }),
+  );
+  await page.route("**/17/indexes/geoSampleInventory.csv", (route) =>
+    route.fulfill({ body: "sample|site|material|grams|firstPhoto\n10010|A|Glass|1|" }),
+  );
+  await page.route("**/17/indexes/geoData.csv", (route) =>
+    route.fulfill({ body: "||Collection|||10010" }),
+  );
+  await page.goto("/17/?t=143:06:02");
+  await page.getByRole("button", { name: "Astromaterial Samples" }).click();
+  const panel = page.getByRole("region", { name: "Apollo 17 samples" });
+  await expect(panel.getByLabel("Spacewalk").locator("option")).toHaveText(["All EVAs", "EVA 4"]);
+  await expect(panel.getByLabel("Material", { exact: true }).locator("option")).toHaveText([
+    "All materials",
+    "Glass",
+  ]);
+  await panel.getByRole("searchbox").fill("keyword");
+  await expect(panel.getByRole("heading", { name: "EVA 4 · Field station" })).toBeVisible();
+  await expect(panel.getByRole("button", { name: "10010 Featured specimen" })).toBeVisible();
+});

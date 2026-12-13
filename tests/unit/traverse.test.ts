@@ -1,11 +1,14 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { parsePipeCsv } from "../../src/data/csvLoader.js";
-import { buildTraverse } from "../../src/components/geosamples/traverse.js";
+import { buildTraverse, parseTraverseGuide } from "../../src/components/geosamples/traverse.js";
 
 const rows = parsePipeCsv(readFileSync("public/17/indexes/geoData.csv", "utf8"));
 const inventory = parsePipeCsv(readFileSync("public/17/indexes/geoSampleInventory.csv", "utf8"));
-const groups = buildTraverse(rows, inventory);
+const guide = parseTraverseGuide(
+  JSON.parse(readFileSync("public/17/indexes/geoSampleGuide.json", "utf8")),
+);
+const groups = buildTraverse(rows, inventory, guide);
 const collections = groups.flatMap((group) => group.collections);
 const records = new Map(collections.flatMap((c) => c.samples.map((s) => [s.id, s] as const)));
 
@@ -41,4 +44,34 @@ it("keeps core sections and delayed bag references at their collection sites", (
       ?.collections.some((c) => c.label === "Bag 12E" && c.time === "149:12:08"),
   ).toBe(true);
   expect(groups.find((g) => g.key === "other")?.collections.every((c) => !c.time)).toBe(true);
+});
+
+it("groups Apollo 11 collection names and sample numbers without Apollo 17 rules", () => {
+  const rows11 = parsePipeCsv(readFileSync("public/11/indexes/geoData.csv", "utf8"));
+  const result = buildTraverse(
+    rows11,
+    [],
+    parseTraverseGuide({
+      introduction: "",
+      catalogNote: "",
+      highlights: {},
+      stops: [
+        {
+          key: "landing",
+          eva: 1,
+          title: "Landing site",
+          description: "",
+          bags: ["Contingency Bag"],
+        },
+        { key: "other", eva: 0, title: "Other returns", description: "" },
+      ],
+    }),
+  );
+  expect(result[0]?.collections[0]).toMatchObject({ label: "Contingency Bag", time: "109:34:00" });
+  expect(result[0]?.collections[0]?.samples.map((s) => s.id)).toContain("10010");
+  expect(result[1]?.collections.some((c) => c.label === "Bio Residue" && !c.time)).toBe(true);
+});
+
+it("rejects guides that could silently drop unmatched records", () => {
+  expect(() => parseTraverseGuide({ ...guide, stops: [] })).toThrow(/fallback/);
 });

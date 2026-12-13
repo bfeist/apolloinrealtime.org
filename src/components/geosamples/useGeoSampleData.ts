@@ -1,3 +1,4 @@
+import { parseTraverseGuide } from "./traverse.js";
 import { useQuery } from "@tanstack/react-query";
 import { loadCsv } from "../../data/csvLoader.js";
 import { parseSamplePublications } from "../samples/data.js";
@@ -25,25 +26,32 @@ export function useGeoSampleIndex(config: MissionConfig) {
         bags: parsedBags,
         byTimeId,
         rows: bags,
-        catalog: catalog.map(([document = "", samples = ""]) => [document, samples, "compendium"]),
+        catalog: catalog.map(([document = "", samples = "", type]) => [
+          document,
+          samples,
+          type ?? "compendium",
+        ]),
         papers: parseSamplePublications(papers),
       };
     },
-    enabled: config.id === "17",
+    enabled: config.samples === "traverse",
     staleTime: Infinity,
   });
 }
 
-export function useApollo17Inventory() {
+export function useTraverseData(config: MissionConfig) {
   return useQuery({
-    queryKey: ["mission", "17", "sampleInventory"],
+    queryKey: ["mission", config.id, "sampleInventory"],
     queryFn: async ({ signal }) => {
-      const rows = await loadCsv("/17/indexes/geoSampleInventory.csv", {
-        fetchFn: (url) => fetch(url, { signal }),
-      });
-      if (rows[0]?.[0] !== "sample" || !rows[1]?.[0])
-        throw new Error("Invalid Apollo 17 inventory");
-      return rows;
+      const [rows, response] = await Promise.all([
+        loadCsv(`/${config.id}/indexes/geoSampleInventory.csv`, {
+          fetchFn: (url) => fetch(url, { signal }),
+        }),
+        fetch(`/${config.id}/indexes/geoSampleGuide.json`, { signal }),
+      ]);
+      if (!response.ok) throw new Error("Sample guide unavailable");
+      if (rows[0]?.[0] !== "sample" || !rows[1]?.[0]) throw new Error("Invalid sample inventory");
+      return { rows, guide: parseTraverseGuide(await response.json()) };
     },
     staleTime: Infinity,
   });

@@ -9,6 +9,7 @@ interface MissionConfig {
   id: MissionId;
   /** Display name, e.g. "Apollo 13". */
   name: string;
+  samples?: "collections" | "traverse";
 
   // --- App control flags ---
   /** Disable browser caching of CSV/asset requests (`cStopCache`). */

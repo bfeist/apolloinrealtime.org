@@ -17,9 +17,6 @@
   margin-inline: 0;
 }
 .tools {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   background: #080a0e;
   padding: 0 10px 4px;
   border: 1px solid var(--airt-orange);

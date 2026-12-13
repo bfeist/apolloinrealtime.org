@@ -65,7 +65,7 @@ function SampleCard({
       <summary>Sample {sample}</summary>
       <div className={styles.samplesPanelSampleContent}>
         <nav className={styles.samplesPanelLinks} aria-label={`Sample ${sample} records`}>
-          {sampleCatalogLinks(catalog, sample).map((item) => (
+          {sampleCatalogLinks(catalog, sample, config.id).map((item) => (
             <ExternalLink key={item.url} url={item.url}>
               {item.label}
             </ExternalLink>

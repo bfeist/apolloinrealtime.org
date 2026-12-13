@@ -63,7 +63,7 @@ export function SampleCard({
 }) {
   const details = useGeoSampleDetail(sample);
   const photos = useSamplePhotos(config, sample, hasPhotos);
-  const links = sampleCatalogLinks(catalog, sample);
+  const links = sampleCatalogLinks(catalog, sample, config.id);
   const references = papers.filter((paper) => paper.samples.includes(sample));
   return (
     <section className={styles.sampleFrame} data-testid={`geosample-${sample}`}>

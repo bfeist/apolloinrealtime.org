@@ -118,7 +118,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
     { id: "photo", label: "Photography" },
     ...(config.id !== "17" ? [{ id: "mocr" as const, label: "Mission Control Audio" }] : []),
     ...(config.id === "13" ? [{ id: "spacecraft" as const, label: "Spacecraft" }] : []),
-    ...(config.id !== "13" ? [{ id: "samples" as const, label: "Astromaterial Samples" }] : []),
+    ...(config.samples ? [{ id: "samples" as const, label: "Astromaterial Samples" }] : []),
   ];
   return (
     <>
@@ -226,7 +226,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                     hidden={textTab !== id}
                   >
                     {id === "transcript" ? (
-                      config.id === "17" ? (
+                      config.samples === "traverse" ? (
                         <TranscriptPanel
                           config={config}
                           onOpenSampleBag={(bag) => {
@@ -303,7 +303,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                     )}
                   </div>
                 )}
-                {config.id !== "13" && (
+                {config.samples && (
                   <div
                     id="samples-host"
                     className={layout.airtMocrvizHost}
@@ -312,7 +312,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                   >
                     {opened.includes("samples") && (
                       <Suspense fallback="Loading...">
-                        {config.id === "17" ? (
+                        {config.samples === "traverse" ? (
                           <TraversePanel config={config} />
                         ) : (
                           <SamplesPanel config={config} />
@@ -322,7 +322,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                   </div>
                 )}
               </div>
-              {config.id === "17" && sampleBag && (
+              {config.samples === "traverse" && sampleBag && (
                 <GeoSampleOverlay
                   config={config}
                   bag={sampleBag}

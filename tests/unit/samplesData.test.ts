@@ -20,9 +20,9 @@ describe("Apollo 11 sample indexes", () => {
     ]);
   });
   it("resolves catalog documents through the applicable-sample column", () => {
-    const links = sampleCatalogLinks([["10066", "10019", "compendium"]], "10019");
+    const links = sampleCatalogLinks([["10066", "10019", "compendium"]], "10019", "11");
     expect(links[1]?.url).toBe("https://curator.jsc.nasa.gov/lunar/lsc/10066.pdf");
-    expect(sampleCatalogLinks([["10066", "10019", "compendium"]], "10066")).toHaveLength(1);
+    expect(sampleCatalogLinks([["10066", "10019", "compendium"]], "10066", "11")).toHaveLength(1);
   });
   it("parses publications without the header and normalizes original DOI links", () => {
     const rows = parseSamplePublications([

@@ -8,6 +8,7 @@ export const a17Config: MissionConfig = {
   id: "17",
   name: "Apollo 17",
 
+  samples: "traverse",
   stopCache: false,
   cdnEnabled: false,
   offline: false,

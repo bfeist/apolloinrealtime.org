@@ -1,0 +1,199 @@
+{
+  "introduction": "During three excursions in the Taurus–Littrow Valley, Gene Cernan and Jack Schmitt collected 110.5 kilograms of lunar material. The samples range from the orange soil at Shorty Crater (74220) to fragments of the Moon’s deep crust (76535).",
+  "catalogNote": "756 records and five additional numbers from bag 570.",
+  "highlights": {
+    "74220": {
+      "name": "Orange soil",
+      "keywords": "volcanic glass"
+    },
+    "76535": {
+      "name": "Troctolite"
+    },
+    "70017": {
+      "name": "Goodwill Rock"
+    }
+  },
+  "stops": [
+    {
+      "key": "landing",
+      "eva": 1,
+      "title": "Landing site · ALSEP",
+      "description": "Near the science instruments, the crew drilled about three meters into the valley floor. The core brought up a layer rich in basalt over older soil that contained more debris from the surrounding highlands.",
+      "sites": [
+        "ALSEP",
+        "EVA-1"
+      ],
+      "samples": [
+        "70011"
+      ]
+    },
+    {
+      "key": "steno",
+      "eva": 1,
+      "title": "Station 1 · Steno Crater",
+      "description": "On the northwest flank of Steno, the crew chipped pieces from two boulders beside a small crater. Just 15 meters away, they dragged a rake through a smooth patch of soil to collect the smaller rocks that lay hidden there.",
+      "sites": [
+        "1A"
+      ],
+      "samples": [
+        "71010"
+      ]
+    },
+    {
+      "key": "return1",
+      "eva": 1,
+      "title": "Return from Station 1",
+      "description": "Back near the lunar module, Schmitt spotted a boulder almost buried in the rim of a shallow crater. He brought back a football-sized piece, sample 70035. The large holes in this basalt mark bubbles of gas trapped as the lava cooled.",
+      "sites": [
+        "SEP"
+      ]
+    },
+    {
+      "key": "outbound2",
+      "eva": 2,
+      "title": "SEP site and drive to Station 2",
+      "description": "Driving west toward the South Massif, the crew crossed a narrow tongue of the light mantle, a pale deposit of debris that swept down from the mountain. The walls and rims of small craters looked brighter here. Bag 27E holds soil from that crossing, and bags 28E and 29E came from the darker ground beyond it.",
+      "bags": [
+        "22E",
+        "23E",
+        "26E",
+        "27E",
+        "28E",
+        "29E"
+      ]
+    },
+    {
+      "key": "south",
+      "eva": 2,
+      "title": "Station 2 · South Massif",
+      "description": "Where the South Massif meets the rim of Nansen Crater, the crew chipped rock from three boulders. Schmitt reached under an overhang to sample sheltered soil, then collected soil less than a meter away in the open. Bags 496 and 497 preserve the pair.",
+      "sites": [
+        "2"
+      ]
+    },
+    {
+      "key": "laraDrive",
+      "eva": 2,
+      "title": "Station 2A and drive to Lara",
+      "description": "About 600 meters northeast of Nansen, the crew stopped on the light mantle for a gravity reading. The extra time gave them a closer look at the soil between craters, where a blue-gray surface layer covered much paler material.",
+      "sites": [
+        "2A"
+      ]
+    },
+    {
+      "key": "lara",
+      "eva": 2,
+      "title": "Station 3 · Lara Crater",
+      "description": "Near Lara Crater, the light mantle spreads across the foot of the Lee–Lincoln scarp, a steep step in the valley floor. On the rim of a small crater here, the crew found sample 73255. This pale breccia contains fragments of older rocks that probably came from the South Massif.",
+      "sites": [
+        "3"
+      ]
+    },
+    {
+      "key": "shortyDrive",
+      "eva": 2,
+      "title": "Drive to Shorty Crater",
+      "description": "On the drive northeast across the light mantle, a 15-meter crater caught the crew’s eye. They stopped to scoop up debris the impact had scattered around its rim (bag 41Y). About 400 meters farther on, they sampled the smoother surface of the light mantle (bag 42Y).",
+      "bags": [
+        "41Y",
+        "42Y"
+      ]
+    },
+    {
+      "key": "shorty",
+      "eva": 2,
+      "title": "Station 4 · Shorty Crater",
+      "description": "On Shorty’s south rim, Schmitt found orange soil beneath just half a centimeter of gray dust. A trench revealed yellow bands along the edges of the orange deposit, and a core driven through its center reached black ash. The tiny orange beads in sample 74220 formed when droplets of lava cooled into glass.",
+      "sites": [
+        "4"
+      ]
+    },
+    {
+      "key": "camelotDrive",
+      "eva": 2,
+      "title": "Drive to Camelot Crater",
+      "description": "As Cernan drove east from Shorty into the Sun, Schmitt couldn’t tell when they crossed a tongue of the light mantle near Victory Crater. They collected soil on Victory’s south rim (bag 43Y) and again between Victory and Horatio (bag 44Y). Basalt fragments dominated both samples.",
+      "bags": [
+        "43Y",
+        "44Y"
+      ]
+    },
+    {
+      "key": "camelot",
+      "eva": 2,
+      "title": "Station 5 · Camelot Crater",
+      "description": "The impact that dug Camelot Crater threw blocks of basalt from beneath the valley floor onto its southwest rim. Some measured more than three meters across. Sample 75015 came from one of the rim boulders and shows the large crystals that grew as the lava cooled slowly.",
+      "sites": [
+        "5"
+      ]
+    },
+    {
+      "key": "outbound3",
+      "eva": 3,
+      "title": "SEP site and drive to Station 6",
+      "description": "Halfway to Station 6, the crew stopped south of Henry Crater to sample clumps of soil on the rim of a small crater. Farther north, they made an unscheduled stop beside Turning Point Rock, a six-meter-high boulder where the valley floor begins to rise toward the North Massif.",
+      "bags": [
+        "45Y",
+        "46Y",
+        "47Y"
+      ]
+    },
+    {
+      "key": "tracy",
+      "eva": 3,
+      "title": "Station 6 · Tracy’s Rock",
+      "description": "A single track leads down the North Massif to the five huge pieces of Tracy’s Rock. The crew traced sample 76215 to a slab they thought had flaked off one of those blocks. Raking through debris from a nearby crater turned up a very different rock, troctolite 76535, which formed deep in the lunar crust.",
+      "sites": [
+        "6"
+      ]
+    },
+    {
+      "key": "north",
+      "eva": 3,
+      "title": "Station 7 · North Massif",
+      "description": "Half a kilometer east of Tracy’s Rock, the crew found a three-meter boulder that overhung the ground on three sides. Nearby, smaller boulders were almost buried. The crew took four pieces from the large breccia boulder and picked up 17 loose rocks for comparison.",
+      "sites": [
+        "7"
+      ]
+    },
+    {
+      "key": "hills",
+      "eva": 3,
+      "title": "Station 8 · Sculptured Hills",
+      "description": "Large rocks were scarce on the gentle slopes of the Sculptured Hills. One boulder of norite sat on the surface with no track leading to it, a clue that an impact may have thrown it there. After rolling it downhill, the crew collected sample 78235 from what had been its top.",
+      "sites": [
+        "8"
+      ]
+    },
+    {
+      "key": "vanSerg",
+      "eva": 3,
+      "title": "Station 9 · Van Serg Crater",
+      "description": "The impact at Van Serg scattered dark, crumbly blocks of lunar soil pressed together into rock. Southeast of the rim, the crew dug a trench and found seven centimeters of dark soil over a lighter gray layer. They drove a double core tube into the ground nearby to bring the layers home intact.",
+      "sites": [
+        "9"
+      ]
+    },
+    {
+      "key": "return3",
+      "eva": 3,
+      "title": "Return to the lunar module",
+      "description": "With time running short, the crew made a quick sampling stop north of Sherlock Crater on the way back to the lunar module. Near the lander they collected two basalts, the Touchstone Rock (70215) and the Goodwill Rock (70017). At just over eight kilograms, the Touchstone Rock was the largest rock they brought home.",
+      "sites": [
+        "EVA-3",
+        "LRV-12"
+      ],
+      "bags": [
+        "55Y",
+        "15E",
+        "BSLSS"
+      ]
+    },
+    {
+      "key": "other",
+      "eva": 0,
+      "title": "Other returns",
+      "description": "These samples have no recorded collection time in the mission index. For one of them, breccia 70018, geologists found a possible clue in photographs taken through the lunar module window. A rock visible in a small crater before the first moonwalk was gone after the last."
+    }
+  ]
+}

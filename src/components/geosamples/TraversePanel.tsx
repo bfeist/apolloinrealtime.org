@@ -8,14 +8,8 @@ import controls from "../../styles/controls.module.css";
 import shared from "../samples/SamplesPanel.module.css";
 import { SampleCard } from "./GeoSampleOverlay.js";
 import { buildTraverse, type Collection, type Specimen } from "./traverse.js";
-import { useApollo17Inventory, useGeoSampleDetail, useGeoSampleIndex } from "./useGeoSampleData.js";
+import { useTraverseData, useGeoSampleDetail, useGeoSampleIndex } from "./useGeoSampleData.js";
 import styles from "./TraversePanel.module.css";
-
-const highlights: Record<string, string> = {
-  "74220": "Orange soil",
-  "76535": "Troctolite",
-  "70017": "Goodwill Rock",
-};
 
 function Moment({ time }: { time: string }) {
   const seek = useMissionStore((state) => state.seek);
@@ -72,7 +66,7 @@ function ContainerRows({
   const [open, setOpen] = useState(false);
   const seek = useMissionStore((state) => state.seek);
   function sampleLink(sample: Specimen) {
-    const name = highlights[sample.id];
+    const name = sample.name;
     return (
       <button
         key={sample.id}
@@ -166,7 +160,7 @@ function ContainerRows({
               <tbody>
                 {samples.map((sample) => {
                   const [material = "", subtype] = sample.material.split(" · ");
-                  const name = highlights[sample.id];
+                  const name = sample.name;
                   return (
                     <tr
                       key={sample.id}
@@ -198,9 +192,12 @@ function ContainerRows({
 
 export default function TraversePanel({ config }: { config: MissionConfig }) {
   const index = useGeoSampleIndex(config);
-  const inventory = useApollo17Inventory();
+  const inventory = useTraverseData(config);
   const groups = useMemo(
-    () => (index.data && inventory.data ? buildTraverse(index.data.rows, inventory.data) : []),
+    () =>
+      index.data && inventory.data
+        ? buildTraverse(index.data.rows, inventory.data.rows, inventory.data.guide)
+        : [],
     [index.data, inventory.data],
   );
   const [eva, setEva] = useState("");
@@ -238,6 +235,16 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
       </p>
     );
   if (!index.data || !inventory.data) return <p>Loading lunar samples…</p>;
+  const evas = [...new Set(groups.map((g) => g.eva))];
+  const materials = [
+    ...new Set(
+      groups.flatMap((g) =>
+        g.collections.flatMap((c) =>
+          c.samples.map((s) => s.material.split(" · ")[0]).filter(Boolean),
+        ),
+      ),
+    ),
+  ].sort();
   const words = query
     .toLowerCase()
     .trim()
@@ -251,17 +258,8 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
         .map((c) => ({
           collection: c,
           samples: c.samples.filter((s) => {
-            if (material && !s.material.startsWith(material)) return false;
-            const entry = [
-              g.title,
-              c.label,
-              c.time,
-              s.id,
-              s.site,
-              s.material,
-              highlights[s.id],
-              s.id === "74220" ? "volcanic glass" : "",
-            ]
+            if (material && s.material.split(" · ")[0] !== material) return false;
+            const entry = [g.title, c.label, c.time, s.id, s.site, s.material, s.name, s.keywords]
               .join(" ")
               .toLowerCase()
               .replace(/(station|bag)\s+(\d)/g, "$1$2");
@@ -277,7 +275,7 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
   return (
     <section
       className={styles.panel}
-      aria-label="Apollo 17 samples"
+      aria-label={config.name + " samples"}
       onKeyDown={(event) => {
         if (event.key === "Escape" && selected) back();
       }}
@@ -288,12 +286,8 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
         aria-hidden={!!selected}
         inert={!!selected}
       >
-        <h2 className={shared.samplesPanelSectionHeading}>Apollo 17 Lunar Samples</h2>
-        <p>
-          During three excursions in the Taurus–Littrow Valley, Gene Cernan and Jack Schmitt
-          collected 110.5 kilograms of lunar material. The samples range from the orange soil at
-          Shorty Crater (74220) to fragments of the Moon’s deep crust (76535).
-        </p>
+        <h2 className={shared.samplesPanelSectionHeading}>{config.name} Lunar Samples</h2>
+        <p>{inventory.data.guide.introduction}</p>
         <p>
           Select a bag to see its contents. Use the clock button beside it to jump to its mention in
           the mission. Select a sample number for photographs, curation records and research.
@@ -322,12 +316,11 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
               }}
             >
               <option value="">All EVAs</option>
-              {[1, 2, 3].map((n) => (
+              {evas.map((n) => (
                 <option key={n} value={n}>
-                  EVA {n}
+                  {n ? "EVA " + String(n) : "Other returns"}
                 </option>
               ))}
-              <option value="0">Other returns</option>
             </select>
             <select
               aria-label="Station or traverse"
@@ -353,7 +346,7 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
               }}
             >
               <option value="">All materials</option>
-              {["Basalt", "Breccia", "Core", "Crustal", "Soil"].map((m) => (
+              {materials.map((m) => (
                 <option key={m}>{m}</option>
               ))}
             </select>
@@ -377,9 +370,7 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
             )}
           </div>
         </div>
-        {!count && (
-          <p>No matching samples. Try a number such as 74220 or a place such as Shorty.</p>
-        )}
+        {!count && <p>No matching samples. Try a different sample number or clear the filters.</p>}
         {filtered.map((group) => (
           <section key={group.key}>
             <h3 className={shared.samplesPanelSectionHeading}>
@@ -417,7 +408,6 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
             two bags counts once. Times link to mission references and may follow collection.
           </p>
           <p>
-            756{" "}
             <a
               href="https://curator.jsc.nasa.gov/lunar/samplecatalog/"
               target="_blank"
@@ -425,9 +415,11 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
             >
               NASA catalog
             </a>{" "}
-            records and five additional numbers from bag 570.{" "}
+            {inventory.data.guide.catalogNote}{" "}
             <a
-              href="https://www.lpi.usra.edu/lunar/missions/apollo/apollo_17/samples/"
+              href={
+                "https://www.lpi.usra.edu/lunar/missions/apollo/apollo_" + config.id + "/samples/"
+              }
               target="_blank"
               rel="noreferrer"
             >
@@ -467,7 +459,7 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
             {selected.material
               ? [
                   selected.material,
-                  selected.grams + " g",
+                  selected.grams && selected.grams + " g",
                   selected.site && "NASA site " + selected.site,
                 ]
                   .filter(Boolean)

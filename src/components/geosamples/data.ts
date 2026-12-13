@@ -28,7 +28,7 @@ export interface TranscriptBagSegment {
 
 const MISSION_TIME = /^\d{3}:[0-5]\d:[0-5]\d$/;
 
-/** Parse the Apollo 17 geology index used by the legacy transcript linker. */
+/** Parse the mission geology index used by the legacy transcript linker. */
 export function parseGeoSampleBags(rows: readonly string[][]): GeoSampleBag[] {
   return rows.flatMap((row) => {
     const timeStr = row[0]?.trim() ?? "";

@@ -49,7 +49,17 @@ and literal transcript token. The geology overlay reuses the local sample photo,
 compendium, and paper indexes while fetching current specimen metadata from
 NASA's lunar sample API through TanStack Query.
 
-The Apollo 17 Astromaterial Samples tab lazy-loads `geosamples/TraversePanel`.
+Mission config selects the Astromaterial Samples tab. Apollo 11 uses
+`samples: "collections"`. Omit the field for missions without lunar samples.
+`samples: "traverse"` enables transcript bag links and lazy-loads
+`geosamples/TraversePanel`. Its guide lives in `public/<id>/indexes/geoSampleGuide.json`.
+Use `public/17/indexes/geoSampleGuide.json` as the template for the introduction, catalog note, sample names,
+search keywords and ordered stops. Bag assignments take precedence over the
+first sample number, then its NASA site. The required `other` stop catches
+unmatched entries. EVA zero denotes unassigned returns. Filters use only
+populated stops and inventory materials.
+
+The CSV files remain under `public/<id>/indexes/`. For Apollo 17,
 `traverse.ts` groups all rows of `geoData.csv` by EVA, stop and container,
 including untimed returns. It joins by five-digit sample number to
 `public/17/indexes/geoSampleInventory.csv`, a snapshot of the [NASA Lunar Sample and Photo Catalog](https://curator.jsc.nasa.gov/lunar/samplecatalog/)
@@ -59,7 +69,10 @@ photo indexes and bibliography together. See its `scripts/samples/README.md`
 for refresh and review commands. NASA lists 756 records, 26 without a mission bag link.
 Bag 570 adds 79530–79534. Bags 457 and 458 share a list, so count distinct
 numbers. Times identify mission references and can follow collection.
-Stop names follow mission milestones. The [LPI geology overview](https://www.lpi.usra.edu/lunar/missions/apollo/apollo_17/samples/)
+Stop names follow mission milestones. The descriptions draw on the station
+accounts and sample tables in [USGS Professional Paper 1080](https://pubs.usgs.gov/publication/pp1080)
+and the mission transcript. For the drive to Camelot, see LRV-7 and LRV-8
+(pp. 106–109) and GET 146:13:35–146:13:50. The [LPI geology overview](https://www.lpi.usra.edu/lunar/missions/apollo/apollo_17/samples/)
 provides the context for the featured specimens.
 
 Source CSV row order is not guaranteed. Text adapters build chronological

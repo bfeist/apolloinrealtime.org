@@ -32,7 +32,11 @@ export function parseSampleCollections(rows: readonly string[][]): SampleCollect
 }
 
 /** Columns 0=document number, 1=applicable samples, 2=compendium/catalog. */
-export function sampleCatalogLinks(rows: readonly string[][], sample: string): SampleCatalogLink[] {
+export function sampleCatalogLinks(
+  rows: readonly string[][],
+  sample: string,
+  mission: MissionId,
+): SampleCatalogLink[] {
   const links: SampleCatalogLink[] = [
     {
       label: "NASA sample curation record",
@@ -48,7 +52,7 @@ export function sampleCatalogLinks(rows: readonly string[][], sample: string): S
     else if (row[2] === "catalog")
       links.push({
         label: "Lunar Sample Information Catalog (PDF)",
-        url: `${CURATOR}/catalogs/apollo11/${document}.pdf`,
+        url: `${CURATOR}/catalogs/apollo${mission}/${document}.pdf`,
       });
   }
   return links;
