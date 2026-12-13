@@ -58,7 +58,7 @@ the individual views before release.
    Keep local paths and Premiere IDs in the processing inventory. Use a new
    placement for each reuse or timing change. At normal speed, source time
    equals source in plus elapsed time since placement start. Encode each
-   required source range once and reuse it across cuts. Bake complex retiming
+   required range once per resolution and reuse it across cuts. Bake complex retiming
    into a derivative or withhold it until verified.
 
 5. Query **all** approved placements covering the current elapsed time.
@@ -107,6 +107,22 @@ for other choices. Decode only visible streams and bound preloading.
 Changing cameras must preserve GET, transport, soundtrack, MOCR selection
 and the other mission panels. A stalled camera rejoins at the current GET
 while the others keep playing.
+
+## Video quality by player size
+
+Package a 480p HLS rendition for small players and test a 360p rendition
+for the smallest panes. Keep a higher-resolution rendition where the source
+supports it. Preserve the display aspect ratio and never upscale. Smaller
+renditions reduce bandwidth and the number of pixels each device decodes,
+especially when two cameras play at once.
+
+Default each pane to **Auto**. Choose the smallest rendition that covers
+the displayed video dimensions, stepping down if bandwidth is limited.
+Reassess each pane independently on resize, enlargement and fullscreen
+changes. Offer an **Auto / High** toggle so viewers can request the highest
+available resolution even in a small pane. Keep that choice until they
+return to Auto. Switching quality must preserve GET, camera and playback
+state and leave the shared soundtrack uninterrupted.
 
 ## Why separate audio and video?
 
@@ -205,20 +221,36 @@ usable when both media sources fail.
 
 ## Storage and delivery
 
-The supplied InterServer disk report shows 1.8 TB available. The following
-estimates use decimal GB and average bitrate × elapsed seconds ÷ 8. They
+See [Serving Apollo video with nginx](09-nginx-video-hosting.md)
+for the proposed configuration, bandwidth scenarios, load tests and
+[InterServer upgrade paths](09-nginx-video-hosting.md#interserver-upgrade-paths).
+Start with InterServer alone. Before buying more bandwidth, test
+[sharing video delivery with Britannia](09-nginx-video-hosting.md#sharing-video-delivery-with-britannia).
+Keep continuous audio on InterServer and send a measured share of viewers
+watching the same event directly to the home Unraid server. Its 2.5 Gbps
+fibre connection makes synchronized playback worth testing. One spinning
+disk has to handle cache misses when viewers seek to different times.
+
+The current InterServer VPS has 2 vCPUs, 5.8 GiB RAM visible to Ubuntu,
+and 1.8 TiB available on its 3 TiB ext4 volume (checked December 13, 2026).
+The single-view baseline below fits with room for the pilot and rollback.
+Keep encoding offline and size the viewer rollout against measured delivery
+capacity and transfer, not just free disk. The following estimates use
+decimal GB and average bitrate × elapsed seconds ÷ 8. They
 exclude packaging, clip handles, temporary files and retained releases.
 
 | Delivery asset                 | Assumed average bitrate | Estimated size |
 | ------------------------------ | ----------------------: | -------------: |
 | Continuous stereo audio, 718 h |                128 kbps |          41 GB |
 | Higher-quality video, 69.7 h   |                  4 Mbps |         126 GB |
-| Lower-quality video, 69.7 h    |                1.5 Mbps |          47 GB |
+| 480p video, 69.7 h             |                1.5 Mbps |          47 GB |
 | **Single-view baseline**       |                         |     **214 GB** |
 
-The baseline counts each moment once. For multiple cameras, sum the
+The baseline counts each moment once and excludes the optional 360p
+rendition. At an assumed 0.8 Mbps, adding 360p across 69.7 hours would
+cost about 25 GB extra. For multiple cameras, sum the
 duration of unique encoded ranges per source after merging reused ranges.
-At both proposed quality levels together, each extra source-hour adds
+At the two baseline quality levels together, each extra source-hour adds
 about 2.48 GB. Seven simultaneous 173.2-second clips total 20.2
 source-minutes, or 0.83 GB at those rates. Recalculate the inventory
 before deciding whether additional storage is needed.
@@ -233,13 +265,16 @@ before deciding whether additional storage is needed.
 
 The table assumes one visible video per viewer. Two 4 Mbps views share
 one audio stream and require 8.128 Mbps per viewer, or 812.8 Mbps for
-100 viewers. Test lower bitrates for small tiles and measure device
-decoding limits.
+100 viewers. Two 480p views at the assumed rates would use 3.128 Mbps
+per viewer, or 312.8 Mbps for 100 viewers.
 
 These are sustained payload rates. Segment downloads can arrive in bursts.
-At the higher rate, 1,000 viewer-hours consume about 1.86 TB. Confirm the
-VPS port speed, transfer allowance, sustained throughput and competing
-traffic. Use actual audience peaks to size a synchronized playback test.
+At the higher rate, 1,000 viewer-hours consume about 1.86 TB. InterServer
+[advertises 6 TB of monthly transfer and a shared 10 Gbps port for three
+storage slices](https://www.interserver.net/vps/storage.html). Verify the
+account allowance and subtract existing traffic; the shared port rating is
+not a capacity target. Use actual audience peaks to size a synchronized
+playback test.
 
 The existing `media.apolloinrealtime.org` host is Cloudflare-proxied. A
 public image request returned HTTP 206 with CORS headers. Verify media
@@ -266,11 +301,17 @@ the manifest only after its assets are available.
 - Verify continuous sound through the sample's cuts and file join. Check
   drift against recognizable events after repeated seeks and a long play.
   Record startup delay, seek recovery, audio/video offset and stalls.
+- Compare 360p, 480p and higher resolution at the same GET in one and two
+  panes. Measure bytes transferred, decode load and dropped frames, and
+  check visible detail. Verify which segments Auto fetches as each pane
+  grows or shrinks, then toggle High and back to Auto during playback.
 - Exercise paused deep links, rapid scrubbing, Sync, mute, MOCR switching,
   dashboard overrides and missing segments. Verify no duplicate audio,
   stale footage or sustained video downloads in audio-only stretches.
 - Compare synchronized load against measured server capacity and the
-  transfer budget. Test rollback at the current GET before enabling a mission.
+  transfer budget. If sharing delivery, disconnect the home origin during
+  playback and verify uninterrupted audio and recovery at the current GET
+  within the VPS budget. Test rollback before enabling a mission.
 - Expand to long Apollo 13 audio-only spans and full-mission
   playback. Then verify Apollo 17's clock jump and Apollo 11's recovered
   sources independently. Retain YouTube for any mission with unresolved
