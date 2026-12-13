@@ -141,6 +141,10 @@ another. Future missions opt in only when real datasets are available.
 See [src/README.md](../src/README.md) for the source walkthrough and examples
 of the state/data flow.
 
+The [self-hosted video proposal](08-self-hosted-video.md) explores simultaneous
+camera views recovered from Premiere, starting with Apollo 13 launch. It does
+not change the current playback contract.
+
 When browser or source behavior contradicts prose, investigate the live evidence
 and correct the documentation. Git retains removed historical analyses and
 completed recovery narratives.
