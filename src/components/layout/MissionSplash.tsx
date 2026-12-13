@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { missionRealtimeGet } from "../../app/playback.js";
 import { missionAnniversary } from "../../app/anniversary.js";
@@ -19,8 +19,6 @@ export function MissionSplash({
   onAbout: () => void;
 }) {
   const [now, setNow] = useState(Date.now);
-  const homeLink = useRef<HTMLAnchorElement>(null);
-  const forumLink = useRef<HTMLAnchorElement>(null);
   useEffect(() => {
     const timer = window.setInterval(() => {
       setNow(Date.now());
@@ -50,22 +48,21 @@ export function MissionSplash({
       aria-modal="true"
       aria-labelledby="missionSplashTitle"
       onKeyDown={(event) => {
-        if (event.key !== "Tab") return;
-        const first = homeLink.current;
-        const last = forumLink.current;
-        if (event.shiftKey && event.target === first) {
-          event.preventDefault();
-          last?.focus();
-        } else if (!event.shiftKey && event.target === last) {
-          event.preventDefault();
-          first?.focus();
-        }
+        if (event.key !== "Tab" || event.ctrlKey || event.metaKey) return;
+        // WebKit can skip links during native Tab navigation, including both
+        // ends of this modal. Keep the entire cycle within the entry controls.
+        const controls = Array.from(
+          event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:enabled"),
+        ).filter((control) => control.getClientRects().length > 0);
+        const index = controls.findIndex((control) => control === event.target);
+        if (index < 0) return;
+        event.preventDefault();
+        controls[(index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length]?.focus();
       }}
     >
       <div className={styles.missionSplashAbout}>
         <div className={styles.missionSplashIdentity}>
           <Link
-            ref={homeLink}
             className={styles.missionSplashPatch}
             to="/"
             aria-label="Apollo in Real Time home"
@@ -160,12 +157,7 @@ export function MissionSplash({
           <ul>
             <li>
               Share and discover moments of interest at{" "}
-              <a
-                ref={forumLink}
-                href="https://forum.apolloinrealtime.org"
-                target="_blank"
-                rel="noopener"
-              >
+              <a href="https://forum.apolloinrealtime.org" target="_blank" rel="noopener">
                 forum.apolloinrealtime.org
               </a>
             </li>

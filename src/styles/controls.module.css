@@ -86,9 +86,10 @@
     border-bottom: 1px solid rgba(215, 160, 108, 1);
   }
 }
-:is(.airtTab, .airtAppTab, .airtActionBtn, .thirtybtnChannel):focus-visible {
-  outline: 2px solid #ffc688;
-  outline-offset: -2px;
+:is(.airtTab, .airtAppTab, .airtActionBtn):focus-visible {
+  animation: none;
+  background-color: var(--airt-fg-primary);
+  outline: none;
 }
 :global(#searchBtn) {
   grid-area: search;
