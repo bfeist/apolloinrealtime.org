@@ -1,4 +1,4 @@
-name: Deploy AiRT2 to dev
+name: Deploy AiRT2 to DreamHost
 
 on:
   push:
@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-dev
-  cancel-in-progress: true
+  group: ${{ github.ref == 'refs/heads/main' && 'deploy-production' || 'deploy-dev' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
@@ -33,6 +33,10 @@ jobs:
 
   deploy:
     needs: test
+    if: ${{ !github.event.deleted }}
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
+      url: ${{ github.ref == 'refs/heads/main' && 'https://apolloinrealtime.org/' || '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -50,17 +54,11 @@ jobs:
       - name: Build the app
         run: npm run build
 
-      - name: Deploy to DreamHost dev host
+      - name: Publish static site
         env:
           DREAMHOST_PRIVATE_KEY: ${{ secrets.DREAMHOST_PRIVATE_KEY }}
           DREAMHOST_HOST: ${{ vars.DREAMHOST_HOST }}
           DREAMHOST_PATH_DEV: ${{ vars.DREAMHOST_PATH_DEV }}
+          DREAMHOST_PATH_PROD: ${{ vars.DREAMHOST_PATH_PROD }}
           DREAMHOST_USER: ${{ vars.DREAMHOST_USER }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$DREAMHOST_PRIVATE_KEY" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan -H "$DREAMHOST_HOST" >> ~/.ssh/known_hosts
-
-          ssh "$DREAMHOST_USER@$DREAMHOST_HOST" "mkdir -p '$DREAMHOST_PATH_DEV'"
-          rsync -avz --delete .local/dist/ "$DREAMHOST_USER@$DREAMHOST_HOST:$DREAMHOST_PATH_DEV/"
+        run: bash .github/scripts/deploy.sh

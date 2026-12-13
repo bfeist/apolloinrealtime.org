@@ -96,3 +96,20 @@ the [product and architecture contract](docs-plan/README.md), and the
 
 The website ships its published indexes and mission assets from `public/`.
 [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) owns raw mission data and processing tools. The namespaced `legacy/*` Git refs preserve the original web histories.
+
+## DreamHost deployment
+
+GitHub Actions checks and builds each branch push. A push to `main` publishes
+`.local/dist/` to [production](https://apolloinrealtime.org/). Other branches
+share the development site.
+
+Set the repository Actions variables `DREAMHOST_HOST`, `DREAMHOST_USER`,
+`DREAMHOST_PATH_DEV` and `DREAMHOST_PATH_PROD`, plus the `DREAMHOST_PRIVATE_KEY`
+secret. Use separate, non-overlapping web roots on the same SSH account.
+`DREAMHOST_PATH_PROD` must point to the existing directory DreamHost serves
+for `apolloinrealtime.org`. A missing production path stops deployment.
+
+Production overwrites matching files and retains other files, including older
+hashed assets. Development removes files absent from the build. Keep a complete
+[rollback copy](tests/e2e/README.md#hosting-and-rollback) before the first
+cutover. Media publishing is separate.
