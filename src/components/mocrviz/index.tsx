@@ -181,7 +181,12 @@ function MissionControl({
           const y = event.clientY - rect.top;
           const id = ordered[Math.floor(y / TIMELINE.rowHeight)];
           if (id !== undefined && y >= 0 && y < ordered.length * TIMELINE.rowHeight) {
-            setTimelineHover({ x, channel: id, seconds: activityTimeAtX(x, rect.width, seconds) });
+            // Preview the same whole second that pointer-down will seek to.
+            setTimelineHover({
+              x,
+              channel: id,
+              seconds: Math.round(activityTimeAtX(x, rect.width, seconds)),
+            });
             hover(id);
           } else {
             setTimelineHover(null);

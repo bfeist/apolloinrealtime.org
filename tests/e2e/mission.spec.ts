@@ -210,7 +210,10 @@ test("MOCR timeline previews channel and GET before seeking smoothly", async ({ 
   if (!box) throw new Error("MOCR timeline has no layout box");
 
   // Channel 21 is row 17 in the original sorted activity-channel order.
-  await page.mouse.move(box.x + box.width / 2 + 60, box.y + 17 * 5 + 2);
+  // Use an integer pointer coordinate so engines agree on fractional canvas origins.
+  const center = box.x + box.width / 2;
+  const x = Math.ceil(center - 0.5) + 60;
+  await page.mouse.move(x, box.y + 17 * 5 + 2);
   await expect(canvas).toHaveAttribute("data-hover-channel", "21");
   await expect(canvas).toHaveAttribute("data-hover-get", "055:55:53");
   await expect(page.locator("#btn-ch21")).toHaveAttribute("data-hovered", "true");
@@ -228,9 +231,9 @@ test("MOCR timeline previews channel and GET before seeking smoothly", async ({ 
   await page.locator("#playPauseBtn").click();
 
   const expectedSeek = secondsToTimeStr(
-    Math.round(Number(await canvas.getAttribute("data-current-seconds")) + 60),
+    Math.round(Number(await canvas.getAttribute("data-current-seconds")) + (x - center)),
   );
-  await page.mouse.click(box.x + box.width / 2 + 60, box.y + 17 * 5 + 2);
+  await page.mouse.click(x, box.y + 17 * 5 + 2);
   await expect(page.locator("#missionElapsedTime")).toHaveValue(expectedSeek);
   await expect(page.locator("#btn-ch21")).toHaveAttribute("aria-pressed", "true");
 });
