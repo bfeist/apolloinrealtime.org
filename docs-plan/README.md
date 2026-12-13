@@ -126,7 +126,7 @@ another. Future missions opt in only when real datasets are available.
 | `public/{11,13,17}/`                   | Read-only assets and data used by the typed app                     |
 | [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) | Raw mission data, processing tools, and archival scripts |
 | Adjacent Apollo repositories           | Original website and processing source; browser references          |
-| `tests/`                               | Unit, browser, and visual verification                              |
+| `tests/`                               | Unit and browser interaction tests                                  |
 
 ## Documentation authority
 

@@ -14,7 +14,6 @@ export default tseslint.config(
       ".local/**",
       "node_modules/**",
       "public/**",
-      "tests/visual/**/*-snapshots/**",
       "playwright-report/**",
       "test-results/**",
     ],

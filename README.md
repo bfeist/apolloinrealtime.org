@@ -91,9 +91,8 @@ Run `npm run check` for type checking, linting, formatting, and unit tests. Run
 The [source walkthrough](src/README.md) explains where components, pages,
 state, and data hooks live. Contributors should also read [AGENTS.md](AGENTS.md),
 the [product and architecture contract](docs-plan/README.md), and the
-[visual reference](docs-plan/visual-reference.md). Existing Playwright interaction
-and visual checks cover the rendered application; use `npm run test:visual`
-for the screenshot suite without replacing unexplained failing snapshots.
+[visual reference](docs-plan/visual-reference.md). Run `npm run test:e2e` for the
+[Playwright interaction tests](tests/e2e/README.md) across all three missions.
 
 The website ships its published indexes and mission assets from `public/`.
 [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) owns raw mission data and processing tools. The namespaced `legacy/*` Git refs preserve the original web histories.

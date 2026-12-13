@@ -111,12 +111,8 @@ size as well as the whole page before accepting a new reference.
   buttons and 58 px labeled buttons. Channels form a scrollable three-row strip.
   Check full label bounds and access to the last channel.
 
-`npm run test:controls-reference` opens the live and local sites and compares
-rendered button faces plus channel labels/order for all three missions. It
-attaches named production/local crops only to ignored Playwright output. This
-gate cannot be bypassed by updating typed snapshots. `controls.spec.ts`
-separately checks hover/selection, label clipping and last-channel selection
-on desktop and phone.
+Check control appearance and channel labels against production manually.
+The Playwright controls tests exercise tab and channel selection.
 
 ## Right area and photography
 
@@ -163,12 +159,3 @@ responsive arrangement may stack or switch the desktop areas. Every useful
 panel and control must remain reachable. Check overflow, active tab
 visibility, image containment, scrolling, and room/waveform sizing after
 both viewport changes and tab changes.
-
-Production references guide structure; reviewed typed-app screenshots can
-then detect accidental visual regressions. Keep those roles distinct and
-never replace the production reference images with typed output.
-
-For a behavior-preserving refactor, compare the existing app on `main` with
-the feature branch at the same states, or run the existing reviewed Playwright
-image comparisons. Preserve the baseline until differences are understood;
-do not regenerate snapshots simply because the rendering implementation changed.

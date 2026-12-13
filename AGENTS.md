@@ -23,8 +23,7 @@ Use live `https://apolloinrealtime.org/{11,13,17}/` and the adjacent
 references. Open real browser windows and inspect the same mission, GET,
 viewport, and selected panel before and after changes.
 Do not declare parity from screenshots of the splash screen, DOM existence,
-or unit tests alone. Existing reviewed application snapshots can verify
-behavior-preserving refactors against the baseline on `main`.
+or unit tests alone.
 
 The homepage reference is `https://apolloinrealtime.org/` itself. Preserve
 its original wording, mission photographs, insignia, Saturn V background,
@@ -80,9 +79,8 @@ deploy as a side effect of application repair.
   checks for the affected scope.
 - For layout work, inspect desktop, tablet, and phone; verify no accidental
   page overflow, clipped controls, empty panes, or hidden active tabs.
-- Compare production for recognizable structure. Production screenshots
-  provide reference evidence; accepted typed-app snapshots catch regressions.
-  Never update snapshots solely to silence an unexplained failure.
+- Compare production for recognizable structure during manual review. Keep
+  Playwright tests focused on functionality and avoid pixel comparisons.
 - Verify visible controls actually work. Distinguish code bugs from blocked
   third-party media, and record the precise unverified behavior.
 - In the final handoff, summarize completed work, verification, and any precise

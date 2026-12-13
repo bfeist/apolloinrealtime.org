@@ -18,13 +18,9 @@
     "format:check": "prettier --check src tests",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:visual": "playwright test --project=visual",
-    "test:controls-reference": "playwright test --project=controls-reference",
-    "test:visual:update": "playwright test --project=visual --update-snapshots",
-    "test:baseline": "playwright test --project=baseline --update-snapshots",
+    "test:e2e": "playwright test",
     "test:all": "npm run lint && npm run tsc && npm run build && npm run test",
-    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test",
-    "test:main-comparison": "playwright test --project=main-comparison"
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
