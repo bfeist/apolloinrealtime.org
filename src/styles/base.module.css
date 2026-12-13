@@ -211,7 +211,11 @@
    hide dashboard once when entering a video segment, restore when out. */
 .airtDashboardOverlay {
   position: absolute;
-  inset: 0;
+  /* Keep the GET timecode embedded in the bottom of the video visible. */
+  inset: 0 0 10%;
+  border: 2px solid var(--airt-accent);
+  border-radius: var(--airt-radius-lg);
+  overflow: hidden;
   background: rgba(8, 10, 14, 0.92);
   color: var(--airt-fg-primary);
   display: flex;
@@ -273,6 +277,15 @@
 }
 .airtPlayerWrapper[hidden] {
   display: none;
+}
+.airtPlayerWrapper > [role="status"] {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 12px;
+  background: #000d;
+  color: white;
+  text-align: center;
 }
 .airtPlayer {
   width: 100%;

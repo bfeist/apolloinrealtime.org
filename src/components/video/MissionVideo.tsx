@@ -52,7 +52,13 @@ export function MissionVideo({ config }: { config: MissionConfig }) {
             setUnavailable(false);
             if (state.playing) player.loadVideoById(entry.videoId, offset);
             else player.cueVideoById(entry.videoId, offset);
-          } else if ((state.playing || forceSeek) && Math.abs(player.getCurrentTime() - offset) > 2)
+          } else if (
+            // Repeated seeks can restart buffering. Catch up on PLAYING, but
+            // still honor explicit seeks while the old position is loading.
+            (forceSeek ||
+              (state.playing && player.getPlayerState() !== yt.PlayerState.BUFFERING)) &&
+            Math.abs(player.getCurrentTime() - offset) > 2
+          )
             player.seekTo(offset, true);
           syncYouTubePlayback(player, player.getPlayerState(), state.playing, yt.PlayerState);
           if (state.muted || state.rightTab === "mocr") player.mute();
@@ -84,6 +90,8 @@ export function MissionVideo({ config }: { config: MissionConfig }) {
               });
             },
             onStateChange: () => {
+              if (disposed) return;
+              if (player?.getPlayerState() === yt.PlayerState.PLAYING) setUnavailable(false);
               hideCaptions();
               sync();
             },
