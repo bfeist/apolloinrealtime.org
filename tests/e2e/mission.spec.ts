@@ -37,6 +37,42 @@ for (const [mission, width, height] of [
   });
 }
 
+test("A13 transcript eases to the next line unless motion is reduced", async ({ page }) => {
+  await page.goto("/13/?t=055:54:44");
+  const current = page.locator("#uttid0555444");
+  const next = page.locator("#uttid0555458");
+  await expect(current).toBeInViewport();
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const target = await current.evaluate((row) => row.getBoundingClientRect().top);
+  const start = await next.evaluate((row) => row.getBoundingClientRect().top);
+  await next.click();
+  const position = () => next.evaluate((row) => row.getBoundingClientRect().top);
+  await expect
+    .poll(
+      async () => {
+        const top = await position();
+        return top > target + 1 && top < start - 1;
+      },
+      { intervals: [25] },
+    )
+    .toBe(true);
+  await expect.poll(position).toBeCloseTo(target, 0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const following = page.locator("#uttid0555506");
+  await following.click();
+  expect(await following.evaluate((row) => row.getBoundingClientRect().top)).toBeCloseTo(target, 0);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const later = page.locator("#uttid0555515");
+  await later.click();
+  await page.mouse.wheel(0, 250);
+  await expect(later).not.toBeInViewport();
+  // A pending animation frame must not pull the reader back to the selected line.
+  await page.waitForTimeout(550);
+  await expect(later).not.toBeInViewport();
+});
+
 test("A13 seek sources update the same GET", async ({ page }) => {
   await page.goto("/13/?t=055:54:53");
   const get = page.locator("#missionElapsedTime");

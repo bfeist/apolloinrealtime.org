@@ -1,4 +1,5 @@
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { followTranscriptRow, type TranscriptAnchor } from "../transcript/followTranscriptRow.js";
 import { closestChannelUtterance, type ChannelUtterance } from "./data.js";
 import type { MocrMissionId } from "./urls.js";
 import { secondsToTimeStr } from "../../shell/clock.js";
@@ -46,12 +47,13 @@ export const ChannelTranscript = memo(function ChannelTranscript({
     [entries, query, start, active, extraRows],
   );
 
-  useEffect(() => {
-    if (query || mode === "about") return;
+  const anchor = useRef<TranscriptAnchor | null>(null);
+  useLayoutEffect(() => {
     const host = list.current;
     const row = host?.querySelector<HTMLElement>('[aria-current="true"]');
-    if (host?.clientHeight && row)
-      host.scrollTop += row.getBoundingClientRect().top - host.getBoundingClientRect().top - 30;
+    if (!query && mode !== "about" && host?.clientHeight && row)
+      return followTranscriptRow(host, row, 30, anchor);
+    anchor.current = null;
   }, [active, query, mode, transcript.data]);
 
   return (

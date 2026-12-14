@@ -60,7 +60,7 @@ export function TranscriptPanel({
       cancelAnimationFrame(frame);
     };
   }, [range.start, range.end, activeIndex]);
-  useFollowActiveRow(root, active ? utteranceItemId(active.timeId) : undefined);
+  useFollowActiveRow(root, active ? utteranceItemId(active.timeId) : undefined, true);
 
   useEffect(() => {
     const container = root.current?.parentElement;

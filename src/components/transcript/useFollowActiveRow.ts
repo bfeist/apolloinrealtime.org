@@ -1,4 +1,5 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { followTranscriptRow, type TranscriptAnchor } from "./followTranscriptRow.js";
 import type { RefObject } from "react";
 import { useMissionStore } from "../../store/missionStore.js";
 
@@ -6,21 +7,17 @@ import { useMissionStore } from "../../store/missionStore.js";
 export function useFollowActiveRow(
   root: RefObject<HTMLElement | null>,
   activeId: string | undefined,
+  animate = false,
 ): void {
+  const anchor = useRef<TranscriptAnchor | null>(null);
   const textTab = useMissionStore((state) => state.textTab);
   useLayoutEffect(() => {
-    const align = (): void => {
-      const container = root.current?.parentElement;
-      const row = activeId ? document.getElementById(activeId) : null;
-      if (!container || !row || !container.clientHeight) return;
-      container.scrollTop +=
-        row.getBoundingClientRect().top - container.getBoundingClientRect().top - 24;
-    };
-    align();
-    void document.fonts.ready.then(align);
-    document.fonts.addEventListener("loadingdone", align);
-    return () => {
-      document.fonts.removeEventListener("loadingdone", align);
-    };
-  }, [root, activeId, textTab]);
+    const container = root.current?.parentElement;
+    const row = activeId ? document.getElementById(activeId) : null;
+    if (!container?.clientHeight || !row) {
+      anchor.current = null;
+      return;
+    }
+    return followTranscriptRow(container, row, 24, animate ? anchor : null);
+  }, [root, activeId, textTab, animate]);
 }
