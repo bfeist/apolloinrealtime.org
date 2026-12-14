@@ -58,36 +58,153 @@ const ABOUT_COPY: Readonly<Record<"11" | "13", AboutCopy>> = {
   },
 };
 
-/** Original mission-specific About content, rendered by React alongside the transcript. */
-export function MocrvizAbout({ mission, hidden }: { mission: MocrMissionId; hidden: boolean }) {
-  if (mission === "15") {
-    return (
-      <div className={styles.mocrvizTranscriptAbout} data-testid="mocr-about" hidden={hidden}>
-        <div className={styles.title} data-testid="mocr-about-title">
-          Apollo 15 Mission Control Audio
-        </div>
-        <div className={styles.copy}>
-          <p>
-            Two 30-track recorders captured the conversations of flight controllers and support
-            teams in Houston. Each recorder devoted one track to time code.
-          </p>
-          <p>
-            Choose a channel to hear a headset or conference loop. The room diagram shows a
-            selection of controller positions. Some recordings are missing, and some channel
-            assignments are uncertain.
-          </p>
-        </div>
-        <div className={styles.subtitle}>Transcripts and activity</div>
-        <div className={styles.copy}>
-          <p>
-            The transcripts were generated automatically and may contain errors. Select a timestamp
-            to hear the original recording. The activity display shows when the transcript detects
-            speech on each channel.
-          </p>
-        </div>
+const landingRecorders = [
+  { recorder: "HR1", reel: "510-088", prefix: "hr1" },
+  { recorder: "HR2", reel: "510-089", prefix: "hr2" },
+] as const;
+
+const tapePhotos = [
+  ["box", "Box label"],
+  ["tracks", "Track assignments"],
+  ["reel", "Tape reel"],
+] as const;
+
+function Apollo15About({ root, hidden }: { root: string; hidden: boolean }) {
+  return (
+    <div className={styles.mocrvizTranscriptAbout} data-testid="mocr-about" hidden={hidden}>
+      <div className={styles.title} data-testid="mocr-about-title">
+        About This Mission Control Audio
       </div>
-    );
-  }
+      <div className={styles.copy}>
+        <p>
+          Two 30-track recorders in Houston captured the voices of Apollo 15’s flight controllers
+          and support teams. Each recorder used one track for a time signal. The other 29 carried
+          headset audio, conference loops and technical communications.
+        </p>
+        <p>
+          Across the <span className={styles.highlighted}>58 channels</span> you can explore more
+          than <span className={styles.highlighted}>16,000 hours</span> of recordings. A controller
+          could listen to several loops at once. Try switching between CAPCOM-R (channel 15) and
+          FLIGHT-R (channel 8) during launch to hear how the same moment sounded at two different
+          consoles.
+        </p>
+      </div>
+      <div className={styles.subtitle}>Digitization</div>
+      <div className={styles.copy}>
+        <p>
+          The recorders alternated between reels so operators could change tapes without
+          interrupting the recording. These two reels captured Falcon’s landing on July 30, 1971.
+          The track sheets inside the boxes show which voices each recorder picked up. Select a
+          photograph to enlarge it.
+        </p>
+      </div>
+      <div className={styles.tapeGallery} data-testid="mocr-about-images">
+        {landingRecorders.map(({ recorder, reel, prefix }) => (
+          <div key={recorder}>
+            <strong>
+              {recorder} · {reel}
+            </strong>
+            {tapePhotos.map(([kind, label]) => {
+              const src = "/15/MOCRviz/img/" + prefix + "-" + kind + ".webp";
+              return (
+                <a key={kind} href={src} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={src}
+                    loading="lazy"
+                    alt={label + " for Apollo 15 " + recorder + " tape " + reel}
+                  />
+                </a>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <div className={styles.subtitle}>Gaps in the recordings</div>
+      <div className={styles.copy}>
+        <p>
+          Two of the 40 reels have no usable audio. Both belonged to HR2, so
+          <span className={styles.highlighted}>
+            {" "}
+            half of the audio channels (29 of 58) are missing
+          </span>{" "}
+          during these Ground Elapsed Time (GET) ranges. HR1 continued recording.
+        </p>
+        <p>
+          <span className={styles.highlighted}>Tape 510-074 · GET -12:07:47 to 004:28:40</span>
+          <br />
+          We have photographs of this reel, but its audio was missing from the transfer. The gap
+          covers the countdown, launch and the first four and a half hours of flight.
+        </p>
+        <p>
+          <span className={styles.highlighted}>Tape 510-096 · GET 162:17:34 to 178:45:08</span>
+          <br />
+          All 30 files supplied for this reel are identical and contain no signal. The gap includes
+          the third moonwalk, lunar liftoff and docking with the command module.
+        </p>
+      </div>
+      <div className={styles.subtitle}>Processing</div>
+      <div className={styles.copy}>
+        <p>
+          During digitization the tracks were numbered from the opposite edge of the tape. The file
+          labeled channel 24 on the launch reel, for example, contains the Flight Director’s right
+          headset on track 8. We used the original track sheets and the recorded conversations to
+          match the files to their consoles.
+        </p>
+        <p>
+          Playback added a strong electrical hum. Voices also leaked between tracks, sometimes
+          producing a delayed echo. We reduced the hum and crosstalk before correcting the speed
+          variations that made voices waver in pitch.
+        </p>
+        <p>
+          All 30 tracks moved past the recording heads on the same strip of tape. A steady tone on
+          one track could therefore reveal a speed change affecting every voice on the reel. We
+          compared tones across tracks and applied one shared timing correction to each reel.
+        </p>
+      </div>
+      <div className={styles.title}>About These Mission Control Transcripts</div>
+      <div className={styles.copy}>
+        <p>
+          We used Distil-Whisper (distil-large-v3.5) to recognize speech and aligned the words to
+          the recorded sound. The transcripts contain{" "}
+          <span className={styles.highlighted}>7,346,212 utterances</span> and{" "}
+          <span className={styles.highlighted}>50,807,391 words</span>. The activity display marks
+          seconds when the software detected speech.
+        </p>
+        <p>
+          <a href={root + "/transcripts/allChannelsTranscript.zip"}>
+            Download all 58 channel transcripts (79 MB ZIP)
+          </a>
+          . The 358 MB text file lists the time, channel and words of each utterance in mission
+          order.
+        </p>
+      </div>
+      <div className={styles.subtitle}>Accuracy and Timing</div>
+      <div className={styles.copy}>
+        <p>
+          Only five reels had a readable IRIG-B time code. For the others we matched conversations
+          to independent space-to-ground recordings and the 1971 transcripts. Timing is less certain
+          where those references are sparse.
+        </p>
+        <p>
+          Overlapping voices, call signs and technical terms can confuse the recognizer. Select a
+          transcript line to check it against the audio. On CAPCOM right, listen at 104:42:28 for
+          the call “Contact” as Falcon reaches the surface.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function MocrvizAbout({
+  mission,
+  root,
+  hidden,
+}: {
+  mission: MocrMissionId;
+  root: string;
+  hidden: boolean;
+}) {
+  if (mission === "15") return <Apollo15About root={root} hidden={hidden} />;
   const copy = ABOUT_COPY[mission];
   const imageRoot = `/${mission}/MOCRviz/img`;
   return (

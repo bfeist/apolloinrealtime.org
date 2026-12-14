@@ -139,7 +139,7 @@ body[data-mission="landing"] a:focus-visible {
   position: absolute;
   inset: 15.4% 0 0;
   border-radius: 12px;
-  background: #000 url("/15/img/AS15-88-11866.webp") center / cover;
+  background: #000 url("/15/img/AS15-88-11866.webp") 36% center / cover;
 }
 
 .apollo15Photo img {

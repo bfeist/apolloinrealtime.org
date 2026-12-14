@@ -246,6 +246,9 @@
   margin-top: 10px;
   color: #5e92a6;
 }
+.mocrvizTranscriptAbout .copy + .title {
+  margin-top: 16px;
+}
 .mocrvizTranscriptAbout .copy {
   color: #999;
 }
@@ -267,6 +270,34 @@
   width: 80px;
   fill: #fff;
 }
+.tapeGallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #fff;
+  text-align: center;
+  font: 12px/1.5 var(--airt-font-mono);
+}
+.tapeGallery a {
+  display: block;
+  margin-top: 6px;
+}
+.tapeGallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  background: #080808;
+}
+.tapeGallery a:last-child img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.tapeGallery a:hover img {
+  outline: 1px solid #7cb7e0;
+}
+
 .mocrvizAboutImages {
   display: flex;
   flex-wrap: wrap;

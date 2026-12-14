@@ -37,6 +37,22 @@ describe("Apollo 15 Mission Control", () => {
     expect(findTapeForGet(tapes, 50, 18000)?.tapeId).toBe("T510076");
   });
 
+  it("matches the HR2 gaps described in About to the surviving reel boundaries", () => {
+    for (const [start, end] of [
+      [-43667, 16120],
+      [584254, 643508],
+    ] as const) {
+      expect(
+        tapes.hr2.some(
+          (tape) => Math.round(tape.startSeconds) < end && Math.round(tape.endSeconds) > start,
+        ),
+      ).toBe(false);
+      expect(tapes.hr2.some((tape) => Math.round(tape.startSeconds) === end)).toBe(true);
+      if (start > 0)
+        expect(tapes.hr2.some((tape) => Math.round(tape.endSeconds) === start)).toBe(true);
+    }
+  });
+
   it("switches to the reel with descent audio at the reviewed handover", () => {
     expect(findTapeForGet(tapes, 15, 367319.99)?.tapeId).toBe("T510087");
     expect(findTapeForGet(tapes, 15, 367320)?.tapeId).toBe("T510088");

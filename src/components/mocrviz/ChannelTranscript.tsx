@@ -126,7 +126,7 @@ export const ChannelTranscript = memo(function ChannelTranscript({
                     </button>
                   ))}
         </div>
-        <MocrvizAbout mission={mission} hidden={mode !== "about"} />
+        <MocrvizAbout mission={mission} root={root} hidden={mode !== "about"} />
       </div>
     </section>
   );

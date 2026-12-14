@@ -37,6 +37,45 @@ for (const [width, height] of [
   });
 }
 
+test("Apollo 15 About shows the tape archive and the complete transcript download", async ({
+  page,
+}) => {
+  await page.goto("/15/?t=104:42:29&ch=15");
+  await page.getByRole("button", { name: "ABOUT", exact: true }).click();
+  const about = page.getByTestId("mocr-about");
+  await expect(about).toContainText("7,346,212 utterances");
+  await expect(about).toContainText("29 of 58");
+  await expect(about).toContainText("510-074 · GET -12:07:47 to 004:28:40");
+  await expect(about).toContainText("510-096 · GET 162:17:34 to 178:45:08");
+  for (const recorder of ["HR1", "HR2"]) {
+    await expect(
+      about.getByRole("img", { name: new RegExp("Box label for Apollo 15 " + recorder) }),
+    ).toHaveCount(1);
+    await expect(
+      about.getByRole("img", { name: new RegExp("Track assignments for Apollo 15 " + recorder) }),
+    ).toHaveCount(1);
+  }
+  const photos = about.getByRole("img");
+  await expect(photos).toHaveCount(6);
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+  const download = about.getByRole("link", { name: /Download all 58/ });
+  await expect(download).toHaveAttribute(
+    "href",
+    /A15\/MOCR_audio\/transcripts\/allChannelsTranscript.zip$/,
+  );
+  if (process.env.AIRT_LIVE_MEDIA) {
+    const url = await download.evaluate((link: HTMLAnchorElement) => link.href);
+    const response = await page.request.get(url, { headers: { Range: "bytes=0-3" } });
+    expect(response.status()).toBe(206);
+    expect(await response.body()).toEqual(Buffer.from([80, 75, 3, 4]));
+  }
+});
+
 test("Apollo 15 streams the selected tape at GET and seeks from the channel transcript", async ({
   page,
 }) => {
