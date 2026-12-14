@@ -26,10 +26,10 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
   const entry = data?.entries[activeIndex];
   const urls = entry ? resolveUrls(entry) : undefined;
 
-  // Apollo 17 has a 1024px preview for both flight and supporting photos.
+  const hasPreview = config.id === "15" || config.id === "17";
   useLayoutEffect(() => {
     const element = panel.current;
-    if (config.id !== "17" || !element) return;
+    if (!hasPreview || !element) return;
     const observer = new ResizeObserver(([size]) => {
       if (size && size.contentRect.height > 0) setLargePanel(size.contentRect.height > 1024);
     });
@@ -37,9 +37,9 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
     return () => {
       observer.disconnect();
     };
-  }, [config.id]);
+  }, [hasPreview]);
 
-  const useOriginal = config.id === "17" && (largePanel || failedPreview === urls?.full);
+  const useOriginal = hasPreview && (largePanel || failedPreview === urls?.full);
 
   // A late photo response must never replace a seek made while it was loading.
   useEffect(() => {
@@ -47,8 +47,11 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
     linkedPhotoApplied.current = true;
     const requested = new URLSearchParams(window.location.search).get("img");
     const linked = data.entries.find((photo) => photo.photoId === requested);
-    if (linked && useMissionStore.getState().seekRevision === initialRevision.current)
+    if (linked && useMissionStore.getState().seekRevision === initialRevision.current) {
       seek(linked.seconds, linked.photoId);
+      // On narrow screens the viewer is below the mission controls.
+      panel.current?.scrollIntoView({ block: "nearest" });
+    }
   }, [data, seek]);
   useLayoutEffect(() => {
     const container = gallery.current;
@@ -62,6 +65,13 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
     <>
       <div ref={panel} id="photodiv" className={layout.airtPhotodiv} hidden={hidden}>
         {error && <>failed: {error.message}</>}
+        {data && !entry && (
+          <div className={styles.photoMeta}>
+            {data.entries[0]
+              ? `First photograph at GET ${data.entries[0].timeStr}`
+              : "No timed photographs available."}
+          </div>
+        )}
         {entry && urls && (
           <div className={styles.imageBlock}>
             <a
@@ -75,7 +85,7 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
               <img
                 src={useOriginal ? urls.highRes : urls.full}
                 onError={() => {
-                  if (config.id === "17" && !useOriginal) setFailedPreview(urls.full);
+                  if (hasPreview && !useOriginal) setFailedPreview(urls.full);
                 }}
                 alt={entry.photoId}
                 className={styles.selectedPhoto}

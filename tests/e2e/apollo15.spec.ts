@@ -10,7 +10,9 @@ for (const [width, height] of [
     const missing: string[] = [];
     page.on("request", (request) => {
       if (
-        /youtube|\/15\/indexes\/(?!TOCData|crewStatusData|missionStagesData)/i.test(request.url())
+        /youtube|\/15\/indexes\/(?!TOCData|crewStatusData|missionStagesData|photoData)/i.test(
+          request.url(),
+        )
       )
         missing.push(request.url());
     });
@@ -18,7 +20,8 @@ for (const [width, height] of [
     await page.goto("/15/?t=000:00:00&ch=8");
     await expect(page.locator("#btn-ch8")).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#tocTab")).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator("#photoTab, #transcriptTab, #commentaryTab")).toHaveCount(0);
+    await expect(page.locator("#photoTab")).toBeVisible();
+    await expect(page.locator("#transcriptTab, #commentaryTab")).toHaveCount(0);
     await expect(page.getByTestId("mocr-timeline")).toBeVisible();
     await expect(page.locator("#historicalTime")).toHaveText("13:34:00 UTC");
     await page.locator("#btn-ch50").click();
@@ -119,4 +122,72 @@ test("Apollo 15 streams the selected tape at GET and seeks from the channel tran
   await page.getByTestId("mocr-utterance").filter({ hasText: "000:00:01" }).click();
   await expect(get).toHaveValue("000:00:01");
   await expect(page.locator("#btn-ch15")).toHaveAttribute("data-speaking", "true");
+});
+
+// Synthetic GETs and captions stay in this intercepted test index.
+test("Apollo 15 photo links, simultaneous frames and playback use the shared clock", async ({
+  page,
+}) => {
+  await page.route("**/15/indexes/photoData.csv", (route) =>
+    route.fulfill({
+      body: [
+        "0000000|AS15-82-11217a|AS15-82-11217a.jpg||Test A|Test credit",
+        "0000000|AS15-82-11217|AS15-82-11217.jpg||Test B|",
+        "0000001|Test-Support||Test-Support.jpg|Test C|",
+        "0000002|AS15-92-12405a|AS15-92-12405a.jpg||Test D|",
+      ].join("\n"),
+    }),
+  );
+  await page.route("**/A15/images/**", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="650"/>',
+    }),
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/15/?img=AS15-82-11217a");
+  const image = page.getByTestId("selected-photo");
+  const link = page.getByTestId("selected-photo-link");
+  await expect(image).toHaveAttribute("src", /flight\/1024\/AS15-82-11217a.jpg$/);
+  await expect(link).toHaveAttribute("href", /flight\/4175\/AS15-82-11217a.jpg$/);
+  await expect(page.locator("#photoGallery img").first()).toHaveAttribute(
+    "src",
+    /flight\/100\/AS15-82-11217a.jpg$/,
+  );
+  await expect(page.getByTestId("photo-caption")).toHaveText("Test A");
+  await expect(image).toBeInViewport({ ratio: 0.99 });
+  await page.getByRole("button", { name: /View photo AS15-82-11217 at/ }).click();
+  await expect(page.getByTestId("photo-caption")).toHaveText("Test B");
+  await expect(page.locator("#missionElapsedTime")).toHaveValue("000:00:00");
+  await page.locator("#playPauseBtn").click();
+  await expect(image).toHaveAttribute("src", /supporting\/1024\/Test-Support.jpg$/);
+  await expect(link).toHaveAttribute("href", /supporting\/2100\/Test-Support.jpg$/);
+  await page.locator("#playPauseBtn").click();
+  await page.setViewportSize({ width: 2400, height: 1800 });
+  await expect(image).toHaveAttribute("src", /supporting\/2100\/Test-Support.jpg$/);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.route("**/flight/1024/AS15-92-12405a.jpg", (route) => route.fulfill({ status: 404 }));
+  await page.getByRole("button", { name: /View photo AS15-92-12405a at/ }).click();
+  await expect(image).toHaveAttribute("src", /flight\/4175\/AS15-92-12405a.jpg$/);
+  await page.locator("#shareBtn").click();
+  await expect(page.locator("#shareUrl")).toHaveValue(/15\/\?t=000:00:02&img=AS15-92-12405a$/);
+});
+
+test("Apollo 15 shows the full non-square scan and opens the native JPEG", async ({ page }) => {
+  test.skip(!process.env.AIRT_LIVE_MEDIA, "Requires staged or published Apollo 15 media");
+  await page.route("**/15/indexes/photoData.csv", (route) =>
+    route.fulfill({ body: "0000000|AS15-95-12877A|AS15-95-12877A.jpg||Test scan|" }),
+  );
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto("/15/?img=AS15-95-12877A");
+  const image = page.getByTestId("selected-photo");
+  await expect(image).toHaveJSProperty("naturalHeight", 1024);
+  await expect(image).toBeInViewport({ ratio: 0.99 });
+  const ratio = await image.evaluate((img) => img.clientWidth / img.clientHeight);
+  expect(Math.abs(ratio - 4100 / 4123)).toBeLessThan(0.003);
+  const opened = page.waitForEvent("popup");
+  await page.getByTestId("selected-photo-link").click();
+  const original = (await opened).locator("img");
+  await expect(original).toHaveJSProperty("naturalWidth", 4100);
+  await expect(original).toHaveJSProperty("naturalHeight", 4123);
 });

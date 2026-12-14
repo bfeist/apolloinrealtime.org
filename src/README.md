@@ -18,8 +18,11 @@ their existing URLs.
 The registry in [missions/index.ts](missions/index.ts) supplies both the
 Vite HTML entries and client routes. Apollo 15 uses `features.audioOnly` to start
 on Mission Control and milestones. It skips unavailable media and telemetry
-queries. Its single photograph (NASA AS15-88-11866, Project Apollo Archive)
-identifies the mission independently of GET. The mission patch is the
+queries. The fixed cover (NASA AS15-88-11866, Project Apollo Archive) stays
+behind the dashboard. The separate Photography tab follows GET using the
+shared photo index. Apollo 15 flight IDs already include the AS15 prefix.
+An empty filename selects the same supporting image layout as Apollo 17.
+The mission patch is the
 [NASA insignia](https://commons.wikimedia.org/wiki/File:Apollo_15-insignia.png).
 
 For Apollo 15 the recording index gives each mapped channel its own coverage

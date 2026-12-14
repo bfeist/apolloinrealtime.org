@@ -114,10 +114,16 @@ function MissionExperience({ config }: { config: MissionConfig }) {
       state.rightTab === "mocr" && state.selectedChannel !== null
         ? `&ch=${encodeURIComponent(String(state.selectedChannel))}`
         : "";
-    setShareUrl(`${url.origin}/${config.id}/?t=${secondsToTimeStr(state.seconds)}${channel}`);
+    const photo =
+      state.rightTab === "photo" && state.photoSeek?.seconds === state.seconds
+        ? `&img=${encodeURIComponent(state.photoSeek.photoId)}`
+        : "";
+    setShareUrl(
+      `${url.origin}/${config.id}/?t=${secondsToTimeStr(state.seconds)}${channel}${photo}`,
+    );
   };
   const rightTabs: { id: RightTab; label: string }[] = [
-    ...(!audioOnly ? [{ id: "photo" as const, label: "Photography" }] : []),
+    { id: "photo", label: "Photography" },
     ...(config.features?.mocrviz ? [{ id: "mocr" as const, label: "Mission Control Audio" }] : []),
     ...(config.id === "13" ? [{ id: "spacecraft" as const, label: "Spacecraft" }] : []),
     ...(config.samples ? [{ id: "samples" as const, label: "Astromaterial Samples" }] : []),
@@ -276,7 +282,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
             <section
               className={cx(layout.airtRight, rightTab === "mocr" && layout.isMocrvizActive)}
               data-testid="right-panel"
-              aria-label={audioOnly ? "Mission Control Audio" : "Photography"}
+              aria-label={rightTabs.find((tab) => tab.id === rightTab)?.label}
             >
               <div className={layout.airtRightTabs} data-testid="right-tabs">
                 {rightTabs.map(({ id, label }) => (
@@ -295,7 +301,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                 ))}
               </div>
               <div className={layout.airtRightBody}>
-                {!audioOnly && <PhotoPanel config={config} />}
+                <PhotoPanel config={config} />
                 <div
                   id="mocrviz-host"
                   className={layout.airtMocrvizHost}

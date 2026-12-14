@@ -24,7 +24,6 @@ export function useCommentaryData(config: MissionConfig) {
 export function usePhotoData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "photo"],
-    enabled: !config.features?.audioOnly,
     queryFn: () => fetchers.fetchPhotoData(config),
   });
 }

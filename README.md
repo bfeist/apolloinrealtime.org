@@ -101,11 +101,17 @@ The website ships its published indexes and mission assets from `public/`.
 
 ### Apollo 15 media
 
-Run `npm run dev:staged` to preview local Apollo 15 audio, waveforms, channel
-activity and transcripts before publishing. The development server serves
-only these files from `N:/Projects/Apollo/media.apolloinrealtime.org/A15/MOCR_audio`.
-Set `AIRT_A15_AUDIO` to override that directory. Ordinary development and
-static builds use `https://media.apolloinrealtime.org/A15/MOCR_audio`.
+Run `npm run dev:staged` to preview local Apollo 15 photographs, audio,
+waveforms, channel activity and transcripts before publishing. Under
+`N:/Projects/Apollo/media.apolloinrealtime.org/A15/`, the server reads
+`images` and `MOCR_audio`. Override those directories with `AIRT_A15_IMAGES`
+and `AIRT_A15_AUDIO`. Ordinary development and static builds use the public media host.
+
+Open [a docking photograph](http://localhost:5173/15/?img=AS15-91-12329)
+or select Photography. The processing repository's `scripts/airt15/photos.py`
+exports `public/15/indexes/photoData.csv` from the photo master, excluding
+charts and untimed frames. Its `--include-estimates` option labels provisional
+times in the captions. Keep the full case-sensitive ID, including any suffix.
 
 Open [launch](http://localhost:5173/15/?t=-00:01:00&ch=15) or
 [landing](http://localhost:5173/15/?t=104:42:20&ch=15) and press Play.

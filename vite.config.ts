@@ -64,10 +64,25 @@ const trailingSlashRedirect = (): Plugin => ({
 });
 
 // Opt-in local playback, including byte-range seeking. Never bundle the media share.
-const stagedAudio = (): Plugin => ({
-  name: "staged-apollo-audio",
+const stagedMedia = (): Plugin => ({
+  name: "staged-apollo-media",
   apply: (_, env) => env.command === "serve" && env.mode === "staged",
   configureServer(server) {
+    const images = sirv(
+      process.env["AIRT_A15_IMAGES"] ?? "N:/Projects/Apollo/media.apolloinrealtime.org/A15/images",
+      { dev: true, extensions: [] },
+    );
+    server.middlewares.use("/staged/A15/images", (req, res) => {
+      if (
+        !/^\/(flight\/(100|1024|4175)|supporting\/(100|1024|2100))\/[a-zA-Z0-9_-]+\.jpg$/.test(
+          req.url ?? "",
+        )
+      ) {
+        res.writeHead(404).end();
+        return;
+      }
+      images(req, res);
+    });
     const root =
       process.env["AIRT_A15_AUDIO"] ??
       "N:/Projects/Apollo/media.apolloinrealtime.org/A15/MOCR_audio";
@@ -97,7 +112,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
   },
-  plugins: [react(), stagedAudio(), trailingSlashRedirect(), pageMetadata()],
+  plugins: [react(), stagedMedia(), trailingSlashRedirect(), pageMetadata()],
   build: {
     rolldownOptions: { input: [template, ...missionEntries] },
     outDir: ".local/dist",
