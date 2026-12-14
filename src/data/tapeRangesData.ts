@@ -8,6 +8,8 @@
  *
  * CSV schema (pipe-delimited, no header):
  *   `tapeId|channelBank|startTimeStr|endTimeStr`
+ *   Apollo 15 appends `|channel|startSeconds|endSeconds|offsetSeconds` for
+ *   the actual mapped tracks, including fractional GETs and recording breaks.
  *
  *   tapeId       — e.g. "T920", "T868a" (suffix letters allowed)
  *   channelBank  — "HR1U" | "HR1L" | "HR2U" | "HR2L"
@@ -28,9 +30,7 @@
  * `loadChannelSoundfile`). We preserve T999 rows in the dataset but the
  * audio controller skips them.
  *
- * The legacy lookup is a linear scan; tape lists are <100 rows so a
- * linear range scan stays cheap and avoids the binary-search edge cases
- * with overlapping HR1U/HR1L ranges.
+ * The lookup scans in start order so overlaps always prefer the earlier reel.
  */
 
 import { loadCsv } from "./csvLoader.js";
@@ -56,13 +56,32 @@ export function parseTapeRangesData(rows: readonly string[][]): TapeRangesData {
       continue;
     }
     if (startTimeStr === undefined || endTimeStr === undefined) continue;
+    const perTrack = row.length > 4;
+    const channel = Number(row[4]);
+    const startSeconds = perTrack ? Number(row[5]) : timeStrToSeconds(startTimeStr);
+    const endSeconds = perTrack ? Number(row[6]) : timeStrToSeconds(endTimeStr);
+    const offsetSeconds = Number(row[7]);
+    if (
+      perTrack &&
+      (!Number.isInteger(channel) ||
+        channel < 1 ||
+        channel > 60 ||
+        channel <= 30 !== channelBank.startsWith("HR1") ||
+        !Number.isFinite(startSeconds) ||
+        !Number.isFinite(endSeconds) ||
+        startSeconds >= endSeconds ||
+        !Number.isFinite(offsetSeconds) ||
+        offsetSeconds < 0)
+    )
+      continue;
     const entry: TapeRange = {
       tapeId,
       channelBank,
       startTimeStr,
       endTimeStr,
-      startSeconds: timeStrToSeconds(startTimeStr),
-      endSeconds: timeStrToSeconds(endTimeStr),
+      startSeconds,
+      endSeconds,
+      ...(perTrack && { channel, offsetSeconds }),
     };
     if (channelBank === "HR1U" || channelBank === "HR1L") hr1.push(entry);
     else hr2.push(entry);
@@ -109,7 +128,16 @@ export function findTapeForGet(
 ): TapeRange | null {
   const list = channel <= 30 ? data.hr1 : data.hr2;
   for (const entry of list) {
-    if (seconds >= entry.startSeconds && seconds <= entry.endSeconds) return entry;
+    if (entry.startSeconds > seconds) break;
+    if (entry.channel !== undefined && entry.channel !== channel) continue;
+    // The Apollo 15 exporter uses half-open ranges at precise handover times.
+    if (entry.channel === undefined ? seconds <= entry.endSeconds : seconds < entry.endSeconds)
+      return entry;
   }
   return null;
+}
+
+/** GET corresponding to file time zero for the current uninterrupted segment. */
+export function recordingOrigin(tape: TapeRange): number {
+  return tape.startSeconds - (tape.offsetSeconds ?? 0);
 }

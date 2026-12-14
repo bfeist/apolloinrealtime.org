@@ -51,7 +51,11 @@ export function waveformTimeAtX(
 export function drawTimeline(canvas: HTMLCanvasElement, state: TimelineState): void {
   const width = Math.round(canvas.getBoundingClientRect().width);
   if (width === 0) return;
-  const height = TIMELINE.height;
+  const activityHeight = state.channels.length * TIMELINE.rowHeight;
+  const height = Math.max(
+    TIMELINE.height,
+    activityHeight + TIMELINE.waveformGap + TIMELINE.waveformHeight + 30,
+  );
   const ratio = window.devicePixelRatio || 1;
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
@@ -85,7 +89,6 @@ export function drawTimeline(canvas: HTMLCanvasElement, state: TimelineState): v
   }
 
   const waveRate = state.waveform ? state.waveform.sampleRate / state.waveform.samplesPerPixel : 0;
-  const activityHeight = state.channels.length * TIMELINE.rowHeight;
   const middleY = activityHeight + TIMELINE.waveformGap + TIMELINE.waveformHeight / 2;
   if (state.waveform && waveRate > 0) {
     const lower = new Float32Array(width);

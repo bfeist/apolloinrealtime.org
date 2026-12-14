@@ -246,6 +246,10 @@ interface TapeRange {
   readonly tapeId: string;
   /** Channel bank the tape served. */
   readonly channelBank: "HR1U" | "HR1L" | "HR2U" | "HR2L";
+  /** Logical channel (1–60) when the recording is indexed by track. */
+  readonly channel?: number;
+  /** Position in the audio file at this segment's start GET. */
+  readonly offsetSeconds?: number;
   readonly startTimeStr: string;
   readonly endTimeStr: string;
   readonly startSeconds: number;

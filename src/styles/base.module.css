@@ -192,6 +192,18 @@
   overflow: hidden;
   position: relative;
 }
+.missionStill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body[data-mission="15"] .airtDashboardOverlay {
+  inset: auto 0 0;
+  max-height: 100%;
+  background: rgb(8 10 14 / 85%);
+}
+
 .airtMonitorTop {
   /* video slot — dashboard overlay is layered on top.
      Aspect-ratio 4:3 mirrors the legacy `img.aspectHolder` trick. */

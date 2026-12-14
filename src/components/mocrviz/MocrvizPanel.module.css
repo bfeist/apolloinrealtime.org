@@ -13,6 +13,20 @@
   font-size: 11px;
   box-sizing: border-box;
 }
+/* The 58-row activity plot leaves less room below it on short screens.
+   Let the host scroll to the consoles instead of clipping the lower seats. */
+@media (min-width: 701px) {
+  body[data-mission="15"] .mocrvizPanel {
+    min-height: 700px;
+  }
+  body[data-mission="15"] .mocrvizBottom {
+    grid-template-columns: minmax(260px, 49%) minmax(0, 1fr);
+  }
+  body[data-mission="15"] .mocrvizRoom {
+    max-width: 450px;
+  }
+}
+
 .mocrvizPanel[hidden] {
   display: none;
 }
@@ -39,6 +53,16 @@
 }
 .mocrvizControls {
   min-width: 0;
+}
+@media (min-width: 701px) {
+  /* The 58 voice tracks need a taller canvas. Let the host scroll on
+     short screens, keeping the room controls and transcript reachable. */
+  .mocrvizPanel.apollo15 {
+    min-height: 700px;
+  }
+  .apollo15 .mocrvizBottom {
+    grid-template-columns: min(53%, 450px) minmax(0, 1fr);
+  }
 }
 .mocrvizRoom {
   position: relative;
@@ -290,6 +314,17 @@
   white-space: nowrap;
   border: 0;
 }
+.mocrvizPanel .recordingError {
+  position: static;
+  width: auto;
+  height: auto;
+  flex: none;
+  margin: 0;
+  padding: 5px;
+  color: #ffc688;
+  white-space: normal;
+}
+
 .mocrvizPanel .mocrvizAudio {
   display: none;
 }

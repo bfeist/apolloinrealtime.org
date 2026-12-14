@@ -22,7 +22,12 @@ export function MissionHeader({ config }: { config: MissionConfig }) {
         data-testid="home-link"
         to="/"
         aria-label="Apollo in Real Time home"
-        style={{ backgroundImage: `url('/${config.id}/img/Apollo_${config.id}-insignia100.png')` }}
+        style={{
+          backgroundImage:
+            config.id === "15"
+              ? "url(/15/img/insignia.png)"
+              : `url('/${config.id}/img/Apollo_${config.id}-insignia100.png')`,
+        }}
       />
       <div className={styles.airtHeaderInfo}>
         <p className={styles.airtHeaderPretitle}>
@@ -30,7 +35,9 @@ export function MissionHeader({ config }: { config: MissionConfig }) {
             ? "The First Landing on the Moon"
             : config.id === "13"
               ? "The Third Lunar Landing Attempt"
-              : "The Last Landing on the Moon"}
+              : config.id === "15"
+                ? "The First Lunar Rover"
+                : "The Last Landing on the Moon"}
         </p>
         <h1 className={styles.airtHeaderTitle}>{config.name}</h1>
         <p className={styles.airtHeaderSubtitle}>Real-Time Mission Experience</p>

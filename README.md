@@ -23,12 +23,13 @@ the story in the voices of the people who lived it.
 
 **[apolloinrealtime.org](https://apolloinrealtime.org/)**
 
-## Three journeys to the Moon
+## Journeys to the Moon
 
 | Mission       | Journey                                                                                                                                                                                     | Explore                                             |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | **Apollo 11** | The first landing on the Moon. Follow the mission that carried Neil Armstrong, Buzz Aldrin, and Michael Collins from launch through humanity's first steps on another world and home again. | **[Relive 1969](https://apolloinrealtime.org/11/)** |
 | **Apollo 13** | The third lunar landing attempt became a fight to bring Jim Lovell, Jack Swigert, and Fred Haise safely home after an oxygen-tank explosion crippled their spacecraft.                      | **[Relive 1970](https://apolloinrealtime.org/13/)** |
+| **Apollo 15** | The first lunar rover. Listen to Mission Control as David Scott and James Irwin explore Hadley–Apennine while Alfred Worden orbits the Moon. | [Local preview](#apollo-15-media) |
 | **Apollo 17** | The last Apollo landing on the Moon and the program's longest lunar-surface expedition, flown by Gene Cernan, Harrison Schmitt, and Ron Evans.                                              | **[Relive 1972](https://apolloinrealtime.org/17/)** |
 
 Start one minute before launch, join a mission in progress at its corresponding
@@ -36,7 +37,7 @@ historical time, or jump directly to any moment. The mission clock keeps audio,
 video, transcripts, photography, commentary, spacecraft data, and the timeline
 together as you explore.
 
-Apollo 11 and Apollo 13 also include Mission Control recordings in unprecedented detail. Select a console
+Apollo 11, Apollo 13 and Apollo 15 also include Mission Control recordings in unprecedented detail. Select a console
 position to hear its restored communications loop alongside a visualization of
 the room, channel activity, waveform, and available transcripts. Apollo 11
 includes more than 11,000 hours of Mission Control audio; Apollo 13 includes more
@@ -66,7 +67,7 @@ Discover and share notable moments with other explorers in the
 ## Developing the site
 
 This repository contains the current static application for Apollo 11, Apollo
-13, Apollo 17, and the mission landing page. It uses React and strict TypeScript
+13, Apollo 15, Apollo 17, and the mission landing page. It uses React and strict TypeScript
 with Vite, React Router for pages, Zustand for shared interaction state, and
 TanStack Query for mission data. The historical media and mission datasets are
 served separately.
@@ -83,6 +84,7 @@ npm run dev
 | `http://localhost:5173/`    | Mission landing page |
 | `http://localhost:5173/11/` | Apollo 11            |
 | `http://localhost:5173/13/` | Apollo 13            |
+| `http://localhost:5173/15/` | Apollo 15            |
 | `http://localhost:5173/17/` | Apollo 17            |
 
 Run `npm run check` for type checking, linting, formatting, and unit tests. Run
@@ -92,10 +94,30 @@ The [source walkthrough](src/README.md) explains where components, pages,
 state, and data hooks live. Contributors should also read [AGENTS.md](AGENTS.md),
 the [product and architecture contract](docs-plan/README.md), and the
 [visual reference](docs-plan/visual-reference.md). Run `npm run test:e2e` for the
-[Playwright interaction tests](tests/e2e/README.md) across all three missions.
+[Playwright interaction tests](tests/e2e/README.md) across all four missions.
 
 The website ships its published indexes and mission assets from `public/`.
 [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) owns raw mission data and processing tools. The namespaced `legacy/*` Git refs preserve the original web histories.
+
+### Apollo 15 media
+
+Run `npm run dev:staged` to preview local Apollo 15 audio, waveforms, channel
+activity and transcripts before publishing. The development server serves
+only these files from `N:/Projects/Apollo/media.apolloinrealtime.org/A15/MOCR_audio`.
+Set `AIRT_A15_AUDIO` to override that directory. Ordinary development and
+static builds use `https://media.apolloinrealtime.org/A15/MOCR_audio`.
+
+Open [launch](http://localhost:5173/15/?t=-00:01:00&ch=15) or
+[landing](http://localhost:5173/15/?t=104:42:20&ch=15) and press Play.
+With the staged server running, set `AIRT_LIVE_MEDIA=1` and run
+`npx playwright test apollo15` to check real media.
+
+The adjacent processing repository owns `scripts/airt15/indexes.py` and
+`scripts/airt15/media.py`. Run them from that repository with `uv run python`.
+The first exports milestones, crew status, stages and recording ranges into
+`public/15/` plus transcripts and speech activity onto the media share.
+The second generates the MP3s and waveform files. Use `media.py --check`
+to verify the staged pairs. Publishing media is a separate step.
 
 ## DreamHost deployment
 

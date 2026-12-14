@@ -13,10 +13,12 @@ export function toggleFullscreen(): void {
 }
 
 export function TransportControls({
+  audioOnly,
   dashboardVisible,
   onAbout,
   onShare,
 }: {
+  audioOnly: boolean;
   dashboardVisible: boolean;
   onAbout: () => void;
   onShare: () => void;
@@ -29,18 +31,20 @@ export function TransportControls({
     useMissionStore.getState();
   return (
     <div className={cx(styles.airtButtonRow, styles.airtButtonRowSmall)}>
-      <button
-        id="searchBtn"
-        className={cx(styles.airtActionBtn, searchVisible && styles.isActive)}
-        type="button"
-        title="Search mission"
-        aria-label="Search"
-        aria-expanded={searchVisible}
-        aria-controls="searchOverlay"
-        onClick={() => {
-          setSearchVisible(!searchVisible);
-        }}
-      />
+      {!audioOnly && (
+        <button
+          id="searchBtn"
+          className={cx(styles.airtActionBtn, searchVisible && styles.isActive)}
+          type="button"
+          title="Search mission"
+          aria-label="Search"
+          aria-expanded={searchVisible}
+          aria-controls="searchOverlay"
+          onClick={() => {
+            setSearchVisible(!searchVisible);
+          }}
+        />
+      )}
       <button
         id="realtimeBtn"
         className={cx(styles.airtActionBtn, realtime && styles.isActive)}

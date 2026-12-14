@@ -68,6 +68,19 @@ export function LandingPage() {
             <Link
               className={styles.landingMission}
               data-mission-link
+              to="/15/"
+              aria-labelledby="apollo-15-title apollo-15-description"
+            >
+              <span className={styles.apollo15Photo}>
+                <img src="/15/img/insignia.png" alt="Apollo 15 insignia" />
+              </span>
+              <h2 id="apollo-15-title">APOLLO 15</h2>
+              <p id="apollo-15-description">The First Lunar Rover</p>
+              <p>Launch: July 26, 1971</p>
+            </Link>
+            <Link
+              className={styles.landingMission}
+              data-mission-link
               to="/17/"
               aria-labelledby="apollo-17-title apollo-17-description"
             >

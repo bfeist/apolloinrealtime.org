@@ -29,7 +29,13 @@ export function MissionSplash({
   }, []);
   const splash = config.splash;
   const missionStyle =
-    config.id === "13" ? styles.missionSplash13 : config.id === "17" ? styles.missionSplash17 : "";
+    config.id === "15"
+      ? styles.missionSplash15
+      : config.id === "13"
+        ? styles.missionSplash13
+        : config.id === "17"
+          ? styles.missionSplash17
+          : "";
   const epoch = Date.parse(config.launchDate);
   const { years, isAnniversary } = missionAnniversary(config, now);
   const date = new Date(

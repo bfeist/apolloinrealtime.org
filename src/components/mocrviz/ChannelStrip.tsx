@@ -11,7 +11,7 @@ import { cx } from "../../styles/classNames.js";
 /** Always mounted by the shell; the expensive room and recordings load on first opening. */
 export function ChannelStrip({ config }: { config: MissionConfig }) {
   const catalog = channelsFor(config.id);
-  return catalog && (config.id === "11" || config.id === "13") ? (
+  return catalog && config.id !== "17" ? (
     <ChannelButtons config={config} mission={config.id} catalog={catalog} />
   ) : null;
 }

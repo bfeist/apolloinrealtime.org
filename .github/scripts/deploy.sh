@@ -36,7 +36,7 @@ else
   target=${dev:?Set DREAMHOST_PATH_DEV to the development web root}
 fi
 
-for file in .htaccess index.html {11,13,17}/index.html; do
+for file in .htaccess index.html {11,13,15,17}/index.html; do
   test -s ".local/dist/$file"
 done
 mkdir -p ~/.ssh

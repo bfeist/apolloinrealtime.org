@@ -15,7 +15,7 @@
  * {@link TapeRangesData} + the URL builders in `./urls.ts`.
  */
 
-import { findTapeForGet } from "../../data/tapeRangesData.js";
+import { findTapeForGet, recordingOrigin } from "../../data/tapeRangesData.js";
 import { audioUrl, type MocrMissionId } from "./urls.js";
 
 /** Construction options for {@link MocrvizAudioController}. */
@@ -104,7 +104,8 @@ export class MocrvizAudioController {
     // Force reload on next tick by clearing tape state. The tick will
     // pick the new tape by `(channel, currentSeconds)` and load it.
     this.tape = null;
-    this.audio.src = "";
+    this.audio.pause();
+    this.audio.removeAttribute("src");
   }
 
   /** Last-known snapshot. */
@@ -134,7 +135,7 @@ export class MocrvizAudioController {
     ) {
       return null;
     }
-    return this.tape.startSeconds + this.audio.currentTime;
+    return recordingOrigin(this.tape) + this.audio.currentTime;
   }
 
   /** Release the media request when the panel hides or unmounts. */
@@ -165,7 +166,8 @@ export class MocrvizAudioController {
       // No tape for this (channel, get). Clear the player.
       if (this.tape !== null) {
         this.tape = null;
-        this.audio.src = "";
+        this.audio.removeAttribute("src");
+        this.audio.load();
         this.options.onTapeChange?.(null);
       }
       if (!this.audio.paused) this.audio.pause();
@@ -173,8 +175,9 @@ export class MocrvizAudioController {
     }
 
     // Load the tape if it changed.
-    if (this.tape?.tapeId !== usable.tapeId) {
-      this.tape = usable;
+    const changedFile = this.tape?.tapeId !== usable.tapeId;
+    this.tape = usable;
+    if (changedFile) {
       this.audio.src = audioUrl(
         this.options.audioRoot,
         this.options.mission,
@@ -187,7 +190,7 @@ export class MocrvizAudioController {
     }
 
     // Compute the desired position into the tape and sync.
-    this.desiredTapeOffset = currentGetSeconds - usable.startSeconds;
+    this.desiredTapeOffset = currentGetSeconds - recordingOrigin(usable);
     if (isPlaying) {
       const drift = Math.abs(this.audio.currentTime - this.desiredTapeOffset);
       if (Number.isFinite(this.audio.duration) && drift > this.options.driftToleranceSeconds) {

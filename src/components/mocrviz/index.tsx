@@ -1,10 +1,10 @@
 import { Activity, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./MocrvizPanel.module.css";
 import { cx } from "../../styles/classNames.js";
-import { findTapeForGet } from "../../data/tapeRangesData.js";
+import { findTapeForGet, recordingOrigin } from "../../data/tapeRangesData.js";
 import { channelsFor, type MissionChannels } from "./channels.js";
 import { MocrvizAudioController } from "./audio.js";
-import { CONSOLES } from "./consoles.js";
+import { consolesFor } from "./consoles.js";
 import {
   activityTimeAtX,
   drawTimeline,
@@ -19,10 +19,11 @@ import { ChannelTranscript } from "./ChannelTranscript.js";
 import { useMocrHover } from "./hoverStore.js";
 import { useChannelActivity, useMocrTapes, useRecordingWaveform } from "./queries.js";
 
-function displayLabel(channel: number, label: string): string {
+function displayLabel(mission: MocrMissionId, channel: number, label: string): string {
   const sided = /^(.*)-(L|R|C)$/.exec(label);
   if (sided) return `${sided[1] ?? label} [${sided[2] ?? ""}]`;
-  return [12, 14, 21, 28, 47].includes(channel) ? `${label} [L]` : label;
+  const left = (channel === 12 && mission !== "15") || [14, 21, 28, 47].includes(channel);
+  return left ? `${label} [L]` : label;
 }
 
 export function MocrvizPanel({ config }: { config: MissionConfig }) {
@@ -30,7 +31,7 @@ export function MocrvizPanel({ config }: { config: MissionConfig }) {
   const visible = useMissionStore((state) => state.rightTab === "mocr");
   // Disconnect the clock, query observers and audio engine between visits,
   // retaining the reader's transcript tab and search. The channel strip stays live.
-  return catalog && (config.id === "11" || config.id === "13") ? (
+  return catalog && config.id !== "17" ? (
     <Activity mode={visible ? "visible" : "hidden"}>
       <MissionControl config={config} mission={config.id} catalog={catalog} />
     </Activity>
@@ -65,12 +66,14 @@ function MissionControl({
   const root = `${config.mediaRoot}/MOCR_audio`;
   const tapes = useMocrTapes(mission);
   const tape = tapes.data ? findTapeForGet(tapes.data, channel, seconds) : null;
+  const tapeStart = tape ? recordingOrigin(tape) : 0;
   const waveform = useRecordingWaveform(mission, root, channel, tape);
   const activity = useChannelActivity(mission, root, seconds, Math.ceil(width / 2) + 2);
   const waveformSeconds = playing ? (controller.current?.playbackGetSeconds() ?? seconds) : seconds;
   const labels = useMemo(
-    () => new Map(catalog.all.map((entry) => [entry.id, displayLabel(entry.id, entry.label)])),
-    [catalog],
+    () =>
+      new Map(catalog.all.map((entry) => [entry.id, displayLabel(mission, entry.id, entry.label)])),
+    [catalog, mission],
   );
   const ordered = useMemo(() => [...catalog.available].sort((a, b) => a - b), [catalog]);
   const waveMessage =
@@ -123,7 +126,7 @@ function MissionControl({
       labels,
       activityAt: activity.at,
       waveform: waveform.data ?? null,
-      tapeStart: tape?.startSeconds ?? 0,
+      tapeStart,
       activityMessage: activity.message,
       waveformMessage: waveMessage,
       hoveredChannel: hovered,
@@ -137,7 +140,7 @@ function MissionControl({
     labels,
     activity,
     waveform.data,
-    tape?.startSeconds,
+    tapeStart,
     waveMessage,
     hovered,
     timelineHover,
@@ -147,23 +150,20 @@ function MissionControl({
   const displayChannel = hovered ?? channel;
   const info = catalog.all.find((entry) => entry.id === displayChannel);
   const speaking = activity.at(seconds);
-  const missionLabels: Readonly<Record<number, string>> =
-    mission === "11"
-      ? { 16: "I", 17: "E", 18: "G", 5: "O", 57: "C", 53: "FR" }
-      : { 16: "CE", 17: "PE", 18: "CG", 57: "LG" };
-  const status =
-    audioError && audioError === audio.current?.src
-      ? "Audio could not be loaded. Select another channel or mission time."
-      : tapes.isError
-        ? "Mission Control recordings could not be loaded."
-        : tapes.isPending
-          ? "Loading Mission Control recordings..."
-          : !tape || tape.tapeId === "T999"
-            ? "No audio recording at this mission time."
-            : `Tape ${tape.tapeId} · ${tape.channelBank} · CH ${String(channel)}`;
+  const consoles = useMemo(() => consolesFor(mission), [mission]);
+  const failedAudio = !!audioError && audioError === audio.current?.src;
+  const status = failedAudio
+    ? "Audio could not be loaded. Select another channel or mission time."
+    : tapes.isError
+      ? "Mission Control recordings could not be loaded."
+      : tapes.isPending
+        ? "Loading Mission Control recordings..."
+        : !tape || tape.tapeId === "T999"
+          ? "No audio recording at this mission time."
+          : `Tape ${tape.tapeId} · ${tape.channelBank} · CH ${String(channel)}`;
 
   return (
-    <div className={styles.mocrvizPanel}>
+    <div className={cx(styles.mocrvizPanel, mission === "15" && styles.apollo15)}>
       <canvas
         ref={canvas}
         className={styles.mocrvizTimeline}
@@ -214,17 +214,16 @@ function MissionControl({
             <img
               className={styles.mocrvizRoomImage}
               data-testid="mocr-room-image"
-              src={`/${mission}/MOCRviz/img/MOCR_consoles_dark_faded.png`}
+              src={`/${mission === "15" ? "13" : mission}/MOCRviz/img/MOCR_consoles_dark_faded.png`}
               alt="Isometric layout of the Apollo Mission Operations Control Room"
               width={746}
               height={419}
             />
-            {CONSOLES.map(([positionChannel, x, y, label, small]) => {
-              const id = mission === "11" && positionChannel === 53 ? 8 : positionChannel;
+            {consoles.map(({ position, id, x, y, label, small }) => {
               const entry = catalog.all.find((item) => item.id === id);
               return (
                 <button
-                  key={positionChannel}
+                  key={position}
                   type="button"
                   className={cx(
                     styles.mocrvizConsole,
@@ -259,7 +258,7 @@ function MissionControl({
                     hover(null);
                   }}
                 >
-                  {missionLabels[positionChannel] ?? label}
+                  {label}
                 </button>
               );
             })}
@@ -279,7 +278,14 @@ function MissionControl({
           label={labels.get(channel) ?? "CHANNEL"}
         />
       </div>
-      <p className={styles.mocrvizStatus} data-testid="mocr-status" aria-live="polite">
+      <p
+        className={cx(
+          styles.mocrvizStatus,
+          (tapes.isError || failedAudio) && styles.recordingError,
+        )}
+        data-testid="mocr-status"
+        aria-live="polite"
+      >
         {status}
       </p>
       <audio

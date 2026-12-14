@@ -1,26 +1,24 @@
+import sirv from "sirv";
 import react from "@vitejs/plugin-react";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { defineConfig, normalizePath, type Plugin } from "vite";
 import { pageHeadTags } from "./src/app/pageMetadata.js";
-import { a11Config } from "./src/missions/11.config.js";
-import { a13Config } from "./src/missions/13.config.js";
-import { a17Config } from "./src/missions/17.config.js";
+import { missionConfigs } from "./src/missions/index.js";
 
 const projectRoot = import.meta.dirname;
 
-const missionConfigs = [a11Config, a13Config, a17Config];
 const template = resolve(projectRoot, "index.html");
 const missionEntries = missionConfigs.map(({ id }) =>
   normalizePath(resolve(projectRoot, id, "index.html")),
 );
 
 function configForPath(path: string | undefined) {
-  const missionId = /^\/(11|13|17)(?:\/|$)/.exec(path ?? "")?.[1];
+  const missionId = /^\/(\d+)(?:\/|$)/.exec(path ?? "")?.[1];
   return missionConfigs.find((config) => config.id === missionId);
 }
 
-/** Give Vite three extra HTML inputs backed by the same template and JS entry.
+/** Give Vite extra HTML inputs backed by the same template and JS entry.
  * Crawlers see the correct head before React runs, even on a static host. */
 const pageMetadata = (): Plugin => ({
   name: "page-metadata",
@@ -44,7 +42,7 @@ const pageMetadata = (): Plugin => ({
  * URL strategy
  * ------------
  *  /                 -> landing page
- *  /11/ /13/ /17/    -> shared typed mission application
+ *  /11/ /13/ /15/ /17/    -> shared typed mission application
  *
  * Shared CSVs, photos, MOCRviz data/images, and vendored paper.js live under
  * public/{N}/. Original website source remains in the adjacent repositories.
@@ -58,9 +56,28 @@ const trailingSlashRedirect = (): Plugin => ({
       const url = req.url ?? "";
       // Rewriting development endpoints such as /@vite/client would bypass
       // Vite's client transform and break dynamic CSS imports.
-      const match = /^(\/(?:11|13|17))(\?.*)?$/.exec(url);
-      if (match) req.url = `${match[1]}/${match[2] ?? ""}`;
+      const match = /^(\/\d+)(\?.*)?$/.exec(url);
+      if (match && configForPath(match[1])) req.url = `${match[1]}/${match[2] ?? ""}`;
       next();
+    });
+  },
+});
+
+// Opt-in local playback, including byte-range seeking. Never bundle the media share.
+const stagedAudio = (): Plugin => ({
+  name: "staged-apollo-audio",
+  apply: (_, env) => env.command === "serve" && env.mode === "staged",
+  configureServer(server) {
+    const root =
+      process.env["AIRT_A15_AUDIO"] ??
+      "N:/Projects/Apollo/media.apolloinrealtime.org/A15/MOCR_audio";
+    const serve = sirv(root, { dev: true, extensions: [] });
+    server.middlewares.use("/staged/A15/MOCR_audio", (req, res) => {
+      if (!/^\/[a-zA-Z0-9_/-]+\.(mp3|dat|txt|json)$/.test(req.url ?? "")) {
+        res.writeHead(404).end();
+        return;
+      }
+      serve(req, res);
     });
   },
 });
@@ -77,7 +94,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
   },
-  plugins: [react(), trailingSlashRedirect(), pageMetadata()],
+  plugins: [react(), stagedAudio(), trailingSlashRedirect(), pageMetadata()],
   build: {
     rolldownOptions: { input: [template, ...missionEntries] },
     outDir: ".local/dist",

@@ -6,7 +6,7 @@
  *
  *   ?t=HHH:MM:SS   jump to that GET (negative prefix allowed)
  *   ?t=rt          stay in live "real-time" mode (no manual seek)
- *   ?ch=N          select MOCR channel N (integer; A11/A13 only)
+ *   ?ch=N          select MOCR channel N (integer; A11/A13/A15)
  *
  * Photo IDs (`?img=...`) are resolved by PhotoPanel after photo data loads.
  */

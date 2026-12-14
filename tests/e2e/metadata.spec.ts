@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { a11Config } from "../../src/missions/11.config.js";
 import { a13Config } from "../../src/missions/13.config.js";
+import { a15Config } from "../../src/missions/15.config.js";
 import { a17Config } from "../../src/missions/17.config.js";
 
 async function expectMetadata(page: Page, config?: MissionConfig) {
@@ -42,7 +43,7 @@ async function expectMetadata(page: Page, config?: MissionConfig) {
 
 test.describe("route metadata without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  for (const config of [undefined, a11Config, a13Config, a17Config]) {
+  for (const config of [undefined, a11Config, a13Config, a15Config, a17Config]) {
     test(`${config?.name ?? "landing"} serves metadata at both public entry URLs`, async ({
       page,
     }) => {
@@ -64,7 +65,7 @@ test("client navigation replaces mission metadata and favicons without duplicati
   await expectMetadata(page, a13Config);
   await page.locator("[data-testid=home-link]").click();
   await expectMetadata(page);
-  for (const config of [a11Config, a17Config, a13Config]) {
+  for (const config of [a11Config, a15Config, a17Config, a13Config]) {
     await page.locator(`a[data-mission-link][href="/${config.id}/"]`).click();
     await expectMetadata(page, config);
     await page.locator('[data-enter="launch"]').click();

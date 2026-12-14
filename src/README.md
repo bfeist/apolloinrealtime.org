@@ -15,6 +15,19 @@ their existing URLs.
 4. [`components/`](components/) contains feature JSX, local interaction state,
    and the effects that connect media or canvas engines to React.
 
+The registry in [missions/index.ts](missions/index.ts) supplies both the
+Vite HTML entries and client routes. Apollo 15 uses `features.audioOnly` to start
+on Mission Control and milestones. It skips unavailable media and telemetry
+queries. Its single photograph (NASA AS15-88-11866, Project Apollo Archive)
+identifies the mission independently of GET. The mission patch is the
+[NASA insignia](https://commons.wikimedia.org/wiki/File:Apollo_15-insignia.png).
+
+For Apollo 15 the recording index gives each mapped channel its own coverage
+ranges and file offsets. Audio and waveform use the same origin, computed as
+segment start GET minus offset in the retimed file. This keeps both aligned
+when a recording spans a break. Speech activity uses one-second bins measured
+from the first covered GET. See [local media preview](../README.md#apollo-15-media).
+
 ## State and data are separate
 
 [`store/missionStore.ts`](store/missionStore.ts) holds the selected mission

@@ -247,7 +247,7 @@ for (const width of [1440, 768, 390]) {
         exact: true,
       }),
     ).toBeVisible();
-    for (const mission of ["11", "13", "17"])
+    for (const mission of ["11", "13", "15", "17"])
       await expect(page.locator(`a[href="/${mission}/"]`)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(
       false,

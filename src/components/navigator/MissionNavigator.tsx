@@ -39,11 +39,11 @@ export function MissionNavigator({ config }: { config: MissionConfig }) {
   const utterances = useUtteranceData(config);
   const paper = useQuery({
     queryKey: ["paper"],
-    queryFn: () => loadPaper(config.id),
+    queryFn: () => loadPaper(config.id === "15" ? "13" : config.id),
     structuralSharing: false,
   });
   const [error, setError] = useState("");
-  const ready = ![stages, videos, photos, toc, utterances].some((query) => query.isPending);
+  const ready = ![stages, videos, photos, toc, utterances].some((query) => query.isLoading);
   useEffect(() => {
     if (!canvas.current || !paper.data || !ready) return;
     const renderer = new NavigatorRenderer(paper.data, {

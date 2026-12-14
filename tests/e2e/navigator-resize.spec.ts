@@ -1,10 +1,8 @@
 import { expect, test } from "@playwright/test";
-import { a11Config } from "../../src/missions/11.config.js";
-import { a13Config } from "../../src/missions/13.config.js";
-import { a17Config } from "../../src/missions/17.config.js";
+import { missionConfigs } from "../../src/missions/index.js";
 import { timeStrToSeconds } from "../../src/shell/clock.js";
 
-for (const config of [a11Config, a13Config, a17Config]) {
+for (const config of missionConfigs) {
   test(`${config.name} navigator resizes its drawing and preserves accurate GET clicks`, async ({
     page,
   }) => {

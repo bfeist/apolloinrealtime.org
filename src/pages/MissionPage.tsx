@@ -64,6 +64,8 @@ export function MissionPage({ config }: { config: MissionConfig }) {
 
 /** Composition only: panels select data/time themselves rather than receiving every tick. */
 function MissionExperience({ config }: { config: MissionConfig }) {
+  const audioOnly = config.features?.audioOnly ?? false;
+  const tabs = audioOnly ? textTabs.filter((tab) => tab.id === "toc") : textTabs;
   const [splash, setSplash] = useState(() => window.location.search === "");
   const [about, setAbout] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
@@ -115,8 +117,8 @@ function MissionExperience({ config }: { config: MissionConfig }) {
     setShareUrl(`${url.origin}/${config.id}/?t=${secondsToTimeStr(state.seconds)}${channel}`);
   };
   const rightTabs: { id: RightTab; label: string }[] = [
-    { id: "photo", label: "Photography" },
-    ...(config.id !== "17" ? [{ id: "mocr" as const, label: "Mission Control Audio" }] : []),
+    ...(!audioOnly ? [{ id: "photo" as const, label: "Photography" }] : []),
+    ...(config.features?.mocrviz ? [{ id: "mocr" as const, label: "Mission Control Audio" }] : []),
     ...(config.id === "13" ? [{ id: "spacecraft" as const, label: "Spacecraft" }] : []),
     ...(config.samples ? [{ id: "samples" as const, label: "Astromaterial Samples" }] : []),
   ];
@@ -127,12 +129,25 @@ function MissionExperience({ config }: { config: MissionConfig }) {
         <div className={layout.airtApp} role="application" aria-label={config.name} inert={splash}>
           <MissionHeader config={config} />
           <main className={layout.airtMain}>
-            <section className={layout.airtLeft} aria-label="Mission video and transcript">
+            <section
+              className={layout.airtLeft}
+              aria-label={
+                audioOnly ? "Mission status and milestones" : "Mission video and transcript"
+              }
+            >
               <div
                 className={cx(layout.airtMonitor, layout.airtMonitorTop)}
                 data-testid="mission-monitor"
               >
-                <MissionVideo config={config} />
+                {audioOnly ? (
+                  <img
+                    className={layout.missionStill}
+                    src="/15/img/AS15-88-11866.webp"
+                    alt="Apollo 15 at Hadley–Apennine, NASA AS15-88-11866"
+                  />
+                ) : (
+                  <MissionVideo config={config} />
+                )}
                 <div
                   className={layout.airtDashboardOverlay}
                   data-overlay="dashboard"
@@ -156,39 +171,41 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                     <DashboardPanel config={config} />
                   </div>
                 </div>
-                <div
-                  id="searchOverlay"
-                  className={layout.airtSearchOverlay}
-                  hidden={!searchVisible}
-                  onKeyDown={(event) => {
-                    if (event.key === "Escape") {
-                      event.stopPropagation();
-                      useMissionStore.getState().setSearchVisible(false);
-                    }
-                  }}
-                >
-                  <div className={layout.airtOverlayHead}>
-                    <span className={layout.airtOverlayTitle}>Search</span>
-                    <button
-                      id="searchClose"
-                      className={layout.airtOverlayClose}
-                      type="button"
-                      aria-label="Close"
-                      onClick={() => {
+                {!audioOnly && (
+                  <div
+                    id="searchOverlay"
+                    className={layout.airtSearchOverlay}
+                    hidden={!searchVisible}
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") {
+                        event.stopPropagation();
                         useMissionStore.getState().setSearchVisible(false);
-                      }}
-                    >
-                      ✕
-                    </button>
+                      }
+                    }}
+                  >
+                    <div className={layout.airtOverlayHead}>
+                      <span className={layout.airtOverlayTitle}>Search</span>
+                      <button
+                        id="searchClose"
+                        className={layout.airtOverlayClose}
+                        type="button"
+                        aria-label="Close"
+                        onClick={() => {
+                          useMissionStore.getState().setSearchVisible(false);
+                        }}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <div id="searchPanelHost" className={layout.airtSearchOverlayResults}>
+                      <SearchPanel config={config} />
+                    </div>
                   </div>
-                  <div id="searchPanelHost" className={layout.airtSearchOverlayResults}>
-                    <SearchPanel config={config} />
-                  </div>
-                </div>
+                )}
               </div>
               <div className={controls.airtTabsWrapper} data-testid="text-controls">
                 <div className={controls.airtButtonRow} role="tablist" aria-label="Mission text">
-                  {textTabs.map(({ id, label, title }) => (
+                  {tabs.map(({ id, label, title }) => (
                     <button
                       key={id}
                       id={`${id}Tab`}
@@ -207,6 +224,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                   ))}
                 </div>
                 <TransportControls
+                  audioOnly={audioOnly}
                   dashboardVisible={dashboardVisible}
                   onAbout={showAbout}
                   onShare={share}
@@ -216,7 +234,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                 className={cx(layout.airtMonitor, layout.airtMonitorText)}
                 data-testid="text-monitor"
               >
-                {textTabs.map(({ id, Panel }) => (
+                {tabs.map(({ id, Panel }) => (
                   <div
                     key={id}
                     id={`${id}Wrapper`}
@@ -248,7 +266,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
               className={layout.airtChannels}
               data-testid="mission-channels"
               aria-label="Mission Control channels"
-              hidden={config.id === "17"}
+              hidden={!config.features?.mocrviz}
             >
               <div className={layout.airtChannelsTitle}>Mission Control Channels</div>
               <div id="thirtytrack-container" className={layout.airtChannelsList}>
@@ -258,7 +276,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
             <section
               className={cx(layout.airtRight, rightTab === "mocr" && layout.isMocrvizActive)}
               data-testid="right-panel"
-              aria-label="Photography"
+              aria-label={audioOnly ? "Mission Control Audio" : "Photography"}
             >
               <div className={layout.airtRightTabs} data-testid="right-tabs">
                 {rightTabs.map(({ id, label }) => (
@@ -277,7 +295,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                 ))}
               </div>
               <div className={layout.airtRightBody}>
-                <PhotoPanel config={config} />
+                {!audioOnly && <PhotoPanel config={config} />}
                 <div
                   id="mocrviz-host"
                   className={layout.airtMocrvizHost}

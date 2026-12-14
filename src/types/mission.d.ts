@@ -2,7 +2,7 @@
 // from the legacy `var c*` blocks. Shared code consumes these definitions and
 // mission modules provide the real mission-specific values.
 
-type MissionId = "11" | "13" | "17";
+type MissionId = "11" | "13" | "15" | "17";
 
 interface MissionConfig {
   /** Mission identifier (matches the URL segment, e.g. "13" for /13/). */
@@ -82,8 +82,10 @@ interface MissionSplashConfig {
 }
 
 interface MissionFeatures {
-  /** Mount the typed MOCRviz audio panel. True for A11/A13. */
+  /** Mount the typed MOCRviz audio panel. True for A11/A13/A15. */
   mocrviz?: boolean;
+  /** Only channel audio, mission status and milestones are published. */
+  audioOnly?: boolean;
 }
 
 /** Mission-specific meta tag values. Drives the shared head template. */

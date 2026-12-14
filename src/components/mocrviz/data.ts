@@ -75,14 +75,19 @@ export interface ActivityChunk {
   filename: string;
 }
 
-/** Legacy activity files are indexed from tape-recording start, not launch. */
+/** Activity indices count seconds from each archive's recording start. */
+export const ACTIVITY_RANGES = {
+  "11": { countdown: 74768, count: 784140 },
+  "13": { countdown: 127048, count: 645438 },
+  "15": { countdown: 43667, count: 1112833 },
+};
+
 export function activityChunks(
   mission: MocrMissionId,
   get: number,
   halfWindow = 300,
 ): ActivityChunk[] {
-  const countdown = mission === "13" ? 127048 : 74768;
-  const count = mission === "13" ? 645438 : 784140;
+  const { countdown, count } = ACTIVITY_RANGES[mission];
   const first = Math.max(0, Math.floor((get + countdown - halfWindow) / 1000) * 1000);
   const last = Math.min(count - 1, get + countdown + halfWindow);
   const chunks: ActivityChunk[] = [];

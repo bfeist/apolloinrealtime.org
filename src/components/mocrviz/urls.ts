@@ -4,11 +4,11 @@
  * Phase 4.5 — typed replacement for the `loadChannelSoundfile()` URL
  * concatenation in the legacy `public/{11,13}/MOCRviz/MOCRviz.js`.
  *
- * Pure functions; no DOM, no fetch. Mission "11" and "13" use
- * different filename conventions (see legacy lines ~732-755):
+ * Pure functions; no DOM, no fetch. Each archive has its own filenames.
  *
  *   A13: `{audioRoot}/DA13_{tape}_{bank}_16khz_mp3_16/DA13_{tape}_{bank}_CH{ch}.mp3`
  *   A11: `{audioRoot}/{tape}_defluttered_mp3_16/defluttered_A11_{tape}_{bank}_CH{ch}.mp3`
+ *   A15: `{audioRoot}/{tape}/A15_{tape}_CH{ch}.mp3`
  *
  * "Sub-channel" rule (legacy): the channel id stored in the URL is
  * `channel > 30 ? channel - 30 : channel` (HR2 is the second 30 channels
@@ -19,7 +19,7 @@
  * of the same tape folder, with the same basename.
  */
 
-export type MocrMissionId = "11" | "13";
+export type MocrMissionId = "11" | "13" | "15";
 
 /**
  * Convert a 1..60 logical channel id to the per-tape 1..30 index used in
@@ -38,6 +38,7 @@ export function audioFilename(
   channel: number,
 ): string {
   const ch = subChannelId(channel);
+  if (mission === "15") return `A15_${tapeId}_CH${String(ch)}`;
   if (mission === "13") return `DA13_${tapeId}_${channelBank}_CH${String(ch)}`;
   return `defluttered_A11_${tapeId}_${channelBank}_CH${String(ch)}`;
 }
@@ -56,6 +57,7 @@ export function tapeFolderUrl(
   channelBank: string,
 ): string {
   const root = audioRoot.replace(/\/+$/, "");
+  if (mission === "15") return `${root}/${tapeId}`;
   if (mission === "13") return `${root}/DA13_${tapeId}_${channelBank}_16khz_mp3_16`;
   return `${root}/${tapeId}_defluttered_mp3_16`;
 }

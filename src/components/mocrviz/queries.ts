@@ -1,6 +1,7 @@
 import { queryOptions, useQueries, useQuery } from "@tanstack/react-query";
 import { loadTapeRangesData } from "../../data/tapeRangesData.js";
 import {
+  ACTIVITY_RANGES,
   activityChunks,
   parseActivity,
   parseChannelTranscript,
@@ -42,7 +43,7 @@ export function useChannelActivity(
   const results = useQueries({
     queries: chunks.map((chunk) => channelActivityOptions(mission, root, chunk)),
   });
-  const countdown = mission === "13" ? 127048 : 74768;
+  const { countdown } = ACTIVITY_RANGES[mission];
   return {
     at: (get: number): readonly number[] | undefined => {
       const index = Math.floor(get + countdown);

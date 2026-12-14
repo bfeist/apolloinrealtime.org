@@ -45,7 +45,7 @@ ul.TOC3 li.tocitem {
 
 .TOCTimestamp {
   display: inline-block;
-  width: 7ch;
+  width: 9ch;
   color: var(--airt-fg-muted);
   margin-right: var(--airt-sp-2);
 }

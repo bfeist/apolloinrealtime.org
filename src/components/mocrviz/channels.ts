@@ -9,7 +9,7 @@
  * appear greyed out and can't be selected; descriptions are shown on
  * hover.
  *
- * Mission catalogs preserve the genuine role differences between A11 and A13.
+ * Mission catalogs preserve the genuine role differences between flights.
  */
 
 /** Short and long names of one channel. */
@@ -418,8 +418,87 @@ const A11_CHANNELS: MissionChannels = {
   defaultChannel: 14,
 };
 
+// Apollo 15 HR1/HR2 track sheets (AIRT-data-processing, channelid_sheets.py)
+// and final/tape_channel_key.tsv. These are mapped tracks, not source file numbers.
+const A15_CHANNELS: MissionChannels = {
+  all: buildAll([
+    [1, "IRIG", "HR1 time code"],
+    [2, "FOD", "Flight Operations Director"],
+    [3, "MD", "Mission Director"],
+    [4, "DOD REP", "Department of Defense representative"],
+    [5, "PROCS", "Procedures Officer, coordinating network and voice loop procedures"],
+    [6, "AFD", "Assistant Flight Director"],
+    [7, "FLIGHT-L", "Flight Director, left headset"],
+    [8, "FLIGHT-R", "Flight Director, right headset"],
+    [9, "FAO", "Flight Activities Officer, coordinating the crew timeline and flight plan"],
+    [10, "NETWORK-L", "Network Controller, left headset"],
+    [11, "NETWORK-R", "Network Controller, right headset"],
+    [12, "COMM 1", "Communications support, circuit checks and voice loop problems"],
+    [13, "SURGEON-R", "Flight Surgeon, monitoring crew health and biomedical data"],
+    [14, "CAPCOM", "Spacecraft Communicator, left headset"],
+    [15, "CAPCOM-R", "Spacecraft Communicator, right headset"],
+    [16, "ALSEP", "Network control for the Apollo Lunar Surface Experiments Package"],
+    [17, "EECOM", "Command and service module electrical, environmental and consumables systems"],
+    [18, "CSM GNC", "Command and service module guidance, navigation and control systems"],
+    [19, "RETRO", "Retrofire Officer, planning aborts and return to Earth"],
+    [20, "FIDO", "Flight Dynamics Officer, monitoring the trajectory and planning maneuvers"],
+    [21, "GUIDO", "Guidance Officer, left headset"],
+    [22, "GUIDO-R", "Guidance Officer, right headset"],
+    [23, "CMD LOAD", "Command load control"],
+    [24, "RTC", "Real-time command control"],
+    [25, "CCATS CMD", "Command control for the Communications, Command and Telemetry System"],
+    [26, "TLM-L", "Telemetry instrumentation control, left headset"],
+    [27, "TLM-R", "Telemetry instrumentation control, right headset"],
+    [28, "TRACK", "Instrumentation tracking control, left headset"],
+    [29, "TRACK-R", "Instrumentation tracking control, right headset"],
+    [30, "HR1 VOX", "HR1 voice annotation and technical operations"],
+    [31, "IRIG", "HR2 time code"],
+    [32, "RECOVERY", "NASA recovery coordinator"],
+    [33, "RCVY ASST", "Assistant NASA recovery coordinator"],
+    [34, "RCVY DISP", "Recovery display control"],
+    [35, "COMM 2", "Communications support, circuit and voice loop problems"],
+    [36, "DOD COORD", "Department of Defense recovery coordinator"],
+    [37, "DOD OPS", "Department of Defense primary operations"],
+    [38, "DOD MGR", "Department of Defense manager"],
+    [39, "DOD EXEC", "Department of Defense executive officer"],
+    [40, "DOD COMM", "Department of Defense assistant for communications"],
+    [41, "DOD PIO", "Department of Defense public information officer"],
+    [42, "COMM TECH", "Communications technician, patching circuits and testing voice loops"],
+    [43, "COMM CTRL", "Communications controller, coordinating circuit assignments"],
+    [44, "SPACE ENV", "Space environment, monitoring solar activity and radiation exposure"],
+    [45, "COMP SUP", "Computer support for mission operations"],
+    [46, "SSR 1-R", "Staff Support Room 1, right position"],
+    [47, "BOOSTER", "Saturn V booster, left headset"],
+    [48, "BOOST SYS", "Booster systems engineer"],
+    [49, "BOOSTER-R", "Saturn V booster, right headset"],
+    [50, "FLIGHT", "Flight Director conference loop"],
+    [51, "AFD CONF", "Assistant Flight Director conference loop"],
+    [52, "GOSS 2", "Ground Operational Support System network loop 2"],
+    [
+      53,
+      "INCO",
+      "Instrumentation and Communications Officer, monitoring spacecraft communications",
+    ],
+    [54, "MOCR DYN", "Flight dynamics conference loop for FIDO, RETRO and GUIDO"],
+    [55, "GOSS CONF", "Ground Operational Support System conference loop"],
+    [56, "GOSS 4", "Ground Operational Support System network loop 4"],
+    [57, "LM GNC", "Lunar module guidance, navigation and control systems"],
+    [58, "TELMU", "Lunar module electrical and environmental systems"],
+    [59, "EXPMT AO", "Experiments Activities Officer"],
+    [60, "HR2 VOX", "HR2 voice annotation"],
+  ]),
+  available: [
+    2, 3, 50, 7, 8, 14, 15, 47, 48, 49, 19, 20, 21, 22, 13, 17, 18, 58, 57, 53, 5, 9, 6, 10, 11, 42,
+    43, 12, 35, 28, 29, 32, 33, 34, 4, 36, 37, 38, 39, 40, 41, 51, 52, 54, 55, 56, 23, 24, 25, 26,
+    27, 16, 59, 44, 45, 46, 30, 60,
+  ],
+  redacted: [],
+  defaultChannel: 15,
+};
+
 /** Return the channel catalog for a mission, or `null` if MOCRviz doesn't apply. */
 export function channelsFor(mission: string): MissionChannels | null {
+  if (mission === "15") return A15_CHANNELS;
   if (mission === "13") return A13_CHANNELS;
   if (mission === "11") return A11_CHANNELS;
   return null;

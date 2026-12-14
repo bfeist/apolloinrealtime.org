@@ -94,6 +94,12 @@
 :global(#searchBtn) {
   grid-area: search;
 }
+body[data-mission="15"] .airtButtonRowSmall {
+  grid-template-areas: "dashboard realtime about share play" "dashboard sound fullscreen share play";
+}
+body[data-mission="15"] :global(#dashboardBtn) {
+  height: 100%;
+}
 :global(#dashboardBtn) {
   grid-area: dashboard;
 }

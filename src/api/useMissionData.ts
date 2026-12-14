@@ -5,6 +5,7 @@ import * as fetchers from "./dataFetchers.js";
 export function useUtteranceData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "utterance"],
+    enabled: !config.features?.audioOnly,
     queryFn: () => fetchers.fetchUtteranceData(config),
   });
 }
@@ -23,6 +24,7 @@ export function useCommentaryData(config: MissionConfig) {
 export function usePhotoData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "photo"],
+    enabled: !config.features?.audioOnly,
     queryFn: () => fetchers.fetchPhotoData(config),
   });
 }
@@ -41,6 +43,7 @@ export function useCrewStatusData(config: MissionConfig) {
 export function useTelemetryData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "telemetry"],
+    enabled: !config.features?.audioOnly,
     queryFn: () => fetchers.fetchTelemetryData(config),
   });
 }
@@ -59,6 +62,7 @@ export function useVideoUrlData(config: MissionConfig) {
 export function useVideoSegmentData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "videoSegment"],
+    enabled: !config.features?.audioOnly,
     queryFn: () => fetchers.fetchVideoSegmentData(config),
   });
 }

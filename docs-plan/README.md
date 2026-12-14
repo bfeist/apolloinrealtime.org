@@ -6,7 +6,7 @@ photographs, and operational context on one screen. Visitors can listen
 continuously, jump to a milestone or photograph, explore a Mission Control
 channel, and share that exact moment.
 
-AiRT2 consolidates Apollo 11, 13, and 17 in one implementation while preserving
+AiRT2 consolidates Apollo 11, 13, 15, and 17 in one implementation while preserving
 their real differences. Apollo 13 is the first reference for shared changes, not
 a substitute for checking Apollo 11 and 17.
 
@@ -29,13 +29,13 @@ reference is [apolloinrealtime.org](https://apolloinrealtime.org/) itself.
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Entry and identity                 | The original homepage content and mission identity are preserved. Start controls enter the correct mission, and deep links reach the requested moment without being overwritten.                                                     |
 | Header and navigator               | Mission patch/title, historical date, editable GET, and useful three-tier timeline stay visible and readable. Every seek source updates the shared mission time.                                                                     |
-| Desktop composition                | Video/dashboard and text occupy the left area; Apollo 11/13 have a narrow channel strip; photography or MOCR occupies the large right area. Apollo 17 uses the width without an empty channel column.                                |
+| Desktop composition                | Video/dashboard and text occupy the left area; Apollo 11/13/15 have a narrow channel strip; photography or MOCR occupies the large right area. Apollo 17 uses the width without an empty channel column.                                |
 | Video and dashboard                | Video occupies the upper-left monitor beneath the dashboard layer. Automatic and manual dashboard visibility follow actual footage intervals. Mission day, stage, crew status, telemetry, and biometrics represent the selected GET. |
 | Transcript, milestones, commentary | Tabs show real content, current rows follow GET, timestamps seek, long data remains performant and scrollable, and manual browsing is not constantly pulled away.                                                                    |
 | Photography                        | Correct photos, captions, attribution, and source links load. The active photo follows GET, thumbnails seek, and images remain contained without distortion.                                                                         |
 | Search and controls                | Search results navigate to real moments. Play/pause, sound, dashboard, share, fullscreen, and help controls perform their advertised actions.                                                                                        |
-| Shared time and links              | Typed GET, navigator, transcript/TOC/commentary/photo/search seeks, and `?t=` links agree. Apollo 11/13 `?ch=` links select a valid channel after asynchronous MOCR loading.                                                         |
-| MOCRviz                            | Apollo 11/13 show their real Mission Control room positions, channel information, recording waveform/playhead, activity, and transcript where available. Selection, audio, visualization, and mission time stay synchronized.        |
+| Shared time and links              | Typed GET, navigator, transcript/TOC/commentary/photo/search seeks, and `?t=` links agree. Apollo 11/13/15 `?ch=` links select a valid channel after asynchronous MOCR loading.                                                         |
+| MOCRviz                            | Apollo 11/13/15 show their real Mission Control room positions, channel information, recording waveform/playhead, activity, and transcript where available. Selection, audio, visualization, and mission time stay synchronized.        |
 | Responsive behavior                | Desktop, tablet, and phone users can reach every applicable panel and control without page overflow, overlap, clipped labels, or empty fixed-size panes.                                                                             |
 | Failure states                     | Missing recordings/transcripts and third-party failures are reported truthfully without fabricating data or destroying the rest of the experience.                                                                                   |
 
@@ -45,6 +45,7 @@ reference is [apolloinrealtime.org](https://apolloinrealtime.org/) itself.
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Apollo 11 | Its own MOCR positions, channel catalog, tapes, activity, and transcripts; lunar photography and astromaterial/sample content.                                 |
 | Apollo 13 | Its own MOCR positions, channel catalog, tapes, activity, and transcripts; mission-specific trajectory/dashboard and spacecraft information; no lunar geology. |
+| Apollo 15 | Mission Control opens by default on CAPCOM right (15). The dashboard and milestones follow GET. Channel transcripts and speech activity are automated. The cover photograph is static pending photo timing. |
 | Apollo 17 | No current MOCR dataset or channel strip; lunar-surface content plus Cernan/Schmitt heart-rate and metabolic-rate data. Transcript bag-number links open the original geology sample overlay with returned samples, NASA metadata, photography, catalogs, and papers. |
 
 The discarded A13 `spacecraft_dev/` prototype is not the production spacecraft
@@ -123,6 +124,7 @@ another. Future missions opt in only when real datasets are available.
 | `src/data/`                            | Mission CSV adapters and time-indexed lookup                        |
 | `src/engines/`                         | Navigator and YouTube integration                                   |
 | `src/styles/`, component `*.module.css` | Global tokens, shared shell modules, and co-located feature styles |
+| `public/15/` | Generated mission indexes, recording ranges and Apollo 15 artwork |
 | `public/{11,13,17}/`                   | Read-only assets and data used by the typed app                     |
 | [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) | Raw mission data, processing tools, and archival scripts |
 | Adjacent Apollo repositories           | Original website and processing source; browser references          |

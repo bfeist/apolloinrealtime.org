@@ -14,7 +14,7 @@ interface AboutCopy {
   accuracy: string;
 }
 
-const ABOUT_COPY: Readonly<Record<MocrMissionId, AboutCopy>> = {
+const ABOUT_COPY: Readonly<Record<"11" | "13", AboutCopy>> = {
   "11": {
     hours: "11,000",
     year: "1969",
@@ -60,6 +60,34 @@ const ABOUT_COPY: Readonly<Record<MocrMissionId, AboutCopy>> = {
 
 /** Original mission-specific About content, rendered by React alongside the transcript. */
 export function MocrvizAbout({ mission, hidden }: { mission: MocrMissionId; hidden: boolean }) {
+  if (mission === "15") {
+    return (
+      <div className={styles.mocrvizTranscriptAbout} data-testid="mocr-about" hidden={hidden}>
+        <div className={styles.title} data-testid="mocr-about-title">
+          Apollo 15 Mission Control Audio
+        </div>
+        <div className={styles.copy}>
+          <p>
+            Two 30-track recorders captured the conversations of flight controllers and support
+            teams in Houston. Each recorder devoted one track to time code.
+          </p>
+          <p>
+            Choose a channel to hear a headset or conference loop. The room diagram shows a
+            selection of controller positions. Some recordings are missing, and some channel
+            assignments are uncertain.
+          </p>
+        </div>
+        <div className={styles.subtitle}>Transcripts and activity</div>
+        <div className={styles.copy}>
+          <p>
+            The transcripts were generated automatically and may contain errors. Select a timestamp
+            to hear the original recording. The activity display shows when the transcript detects
+            speech on each channel.
+          </p>
+        </div>
+      </div>
+    );
+  }
   const copy = ABOUT_COPY[mission];
   const imageRoot = `/${mission}/MOCRviz/img`;
   return (

@@ -8,6 +8,41 @@ export function MissionAboutContent({ config }: { config: MissionConfig }) {
       return <About11 />;
     case "13":
       return <About13 />;
+    case "15":
+      return (
+        <>
+          <div className={styles.missionAboutIntro}>
+            <h2>Apollo 15 in Real Time</h2>
+            <h3>Listening to Mission Control</h3>
+            <p>
+              Select a channel and press Play. Choose a milestone or enter a Ground Elapsed Time to
+              move all channels to the same moment.
+            </p>
+            <p>
+              Click the recording waveform to seek. Search the selected channel’s transcript and
+              choose a line to hear it in context.
+            </p>
+            <p>
+              Some channels have gaps in the surviving recordings. The automated transcripts may
+              contain errors.
+            </p>
+          </div>
+          <div className={styles.missionAboutCredits}>
+            <h3>Sources</h3>
+            <p>
+              NASA Apollo 15 Mission Control recordings, restored from the original 30-track tapes
+              by Apollo in Real Time.
+            </p>
+            <p>
+              NASA photograph AS15-88-11866, Project Apollo Archive.{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Apollo_15-insignia.png">
+                NASA mission insignia
+              </a>
+              .
+            </p>
+          </div>
+        </>
+      );
     case "17":
       return (
         <>

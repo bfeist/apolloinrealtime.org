@@ -26,7 +26,8 @@ export function DashboardPanel({ config }: { config: MissionConfig }) {
   const telemetry = useTelemetryData(config);
   if (stages.isError || crew.isError || telemetry.isError)
     return <>failed to load dashboard data</>;
-  if (!stages.data || !crew.data || !telemetry.data) return <>Loading mission status...</>;
+  if (!stages.data || !crew.data || (!config.features?.audioOnly && !telemetry.data))
+    return <>Loading mission status...</>;
   const stage = stages.data.stages[findStageIndex(stages.data, seconds)];
   return (
     <>
@@ -50,16 +51,18 @@ export function DashboardPanel({ config }: { config: MissionConfig }) {
             <CrewStatusPanel data={crew.data} seconds={seconds} />
           </div>
         </div>
-        <div className={styles.dashRow}>
-          <span className={styles.label}>Telemetry:</span>
-          <div id="dashTelemetry">
-            <TelemetryPanel
-              data={telemetry.data}
-              frameRanges={config.id === "13" ? LUNAR_PASSAGE : []}
-              seconds={seconds}
-            />
+        {telemetry.data && (
+          <div className={styles.dashRow}>
+            <span className={styles.label}>Telemetry:</span>
+            <div id="dashTelemetry">
+              <TelemetryPanel
+                data={telemetry.data}
+                frameRanges={config.id === "13" ? LUNAR_PASSAGE : []}
+                seconds={seconds}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
       {config.id === "17" && (
         <div>
