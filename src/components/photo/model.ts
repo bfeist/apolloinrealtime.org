@@ -90,7 +90,7 @@ export function photoResolverFor(config: MissionConfig): PhotoUrlResolver {
     const fullSize = isFlight ? "4175" : "2100";
     return {
       thumb: `${mediaRoot}/images/${subdir}/100/${base}.jpg`,
-      full: `${mediaRoot}/images/${subdir}/${fullSize}/${base}.jpg`,
+      full: `${mediaRoot}/images/${subdir}/1024/${base}.jpg`,
       highRes: `${mediaRoot}/images/${subdir}/${fullSize}/${base}.jpg`,
     };
   };

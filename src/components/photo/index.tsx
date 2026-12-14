@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePhotoData } from "../../api/useMissionData.js";
 import { findClosestPhotoIndex } from "../../data/photoData.js";
 import { useMissionStore } from "../../store/missionStore.js";
@@ -17,11 +17,29 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
   const hidden = useMissionStore((state) => state.rightTab !== "photo");
   const initialRevision = useRef(useMissionStore.getState().seekRevision);
   const linkedPhotoApplied = useRef(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const [largePanel, setLargePanel] = useState(false);
+  const [failedPreview, setFailedPreview] = useState<string>();
   const gallery = useRef<HTMLDivElement>(null);
   const selectedThumbnail = useRef<HTMLButtonElement>(null);
   const resolveUrls = useMemo(() => photoResolverFor(config), [config]);
   const entry = data?.entries[activeIndex];
   const urls = entry ? resolveUrls(entry) : undefined;
+
+  // Apollo 17 has a 1024px preview for both flight and supporting photos.
+  useLayoutEffect(() => {
+    const element = panel.current;
+    if (config.id !== "17" || !element) return;
+    const observer = new ResizeObserver(([size]) => {
+      if (size && size.contentRect.height > 0) setLargePanel(size.contentRect.height > 1024);
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+    };
+  }, [config.id]);
+
+  const useOriginal = config.id === "17" && (largePanel || failedPreview === urls?.full);
 
   // A late photo response must never replace a seek made while it was loading.
   useEffect(() => {
@@ -42,7 +60,7 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
 
   return (
     <>
-      <div id="photodiv" className={layout.airtPhotodiv} hidden={hidden}>
+      <div ref={panel} id="photodiv" className={layout.airtPhotodiv} hidden={hidden}>
         {error && <>failed: {error.message}</>}
         {entry && urls && (
           <div className={styles.imageBlock}>
@@ -55,7 +73,10 @@ export function PhotoPanel({ config }: { config: MissionConfig }) {
               aria-label={`Open full-resolution photo ${entry.photoId} in a new window`}
             >
               <img
-                src={urls.full}
+                src={useOriginal ? urls.highRes : urls.full}
+                onError={() => {
+                  if (config.id === "17" && !useOriginal) setFailedPreview(urls.full);
+                }}
                 alt={entry.photoId}
                 className={styles.selectedPhoto}
                 data-testid="selected-photo"
