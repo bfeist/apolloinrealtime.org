@@ -15,7 +15,7 @@ const slowPhotos = [
   {
     mission: "17",
     page: "/17/?t=118:23:37",
-    image: "https://media.apolloinrealtime.org/A17/images/flight/4175/AS17-134-20377.jpg",
+    image: "https://media.apolloinrealtime.org/A17/images/flight/1024/AS17-134-20377.jpg",
   },
 ];
 
@@ -55,6 +55,38 @@ for (const photo of slowPhotos) {
     });
   }
 }
+
+test("Apollo 17 switches photo sizes with the panel and keeps the original link", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/17/?t=118:23:37", { waitUntil: "domcontentloaded" });
+  const image = page.getByTestId("selected-photo");
+  const link = page.getByTestId("selected-photo-link");
+  const original = /\/4175\/AS17-134-20377.jpg$/;
+  const preview = /\/1024\/AS17-134-20377.jpg$/;
+  await expect(image).toHaveAttribute("src", preview);
+  await expect(link).toHaveAttribute("href", original);
+  await page.setViewportSize({ width: 2400, height: 1800 });
+  await expect(image).toHaveAttribute("src", original);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(image).toHaveAttribute("src", preview);
+});
+
+test("Apollo 17 falls back to the original if the preview is missing", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  let requested = false;
+  await page.route("**/flight/1024/AS17-134-20377.jpg", async (route) => {
+    requested = true;
+    await route.fulfill({ status: 404 });
+  });
+  await page.goto("/17/?t=118:23:37", { waitUntil: "domcontentloaded" });
+  await expect(page.getByTestId("selected-photo")).toHaveAttribute(
+    "src",
+    /\/4175\/AS17-134-20377\.jpg$/,
+  );
+  expect(requested).toBe(true);
+});
 
 for (const mission of ["11", "13"]) {
   test(`A${mission} Mission Control follows GET when seeking and reopening`, async ({ page }) => {
