@@ -17,13 +17,20 @@ their existing URLs.
 
 The registry in [missions/index.ts](missions/index.ts) supplies both the
 Vite HTML entries and client routes. Apollo 15 uses `features.audioOnly` to start
-on Mission Control and milestones. It skips unavailable media and telemetry
+on Mission Control and Transcript. It skips unavailable video, commentary and telemetry
 queries. The fixed cover (NASA AS15-88-11866, Project Apollo Archive) stays
 behind the dashboard. The separate Photography tab follows GET using the
 shared photo index. Apollo 15 flight IDs already include the AS15 prefix.
 An empty filename selects the same supporting image layout as Apollo 17.
 The mission patch is the
 [NASA insignia](https://commons.wikimedia.org/wiki/File:Apollo_15-insignia.png).
+
+Apollo 15 uses the shared Transcript, Mission Milestones and search components.
+The main transcript comes from the reconciled AFJ, ALSJ, technical air-to-ground
+and Public Affairs sources. The processing exporter applies editorial decisions
+and uses matched audio onsets where available. Other rows retain source times,
+including approximate PAO announcement times. The separate Mission Control
+channel transcripts use speech recognition.
 
 For Apollo 15 the recording index gives each mapped channel its own coverage
 ranges and file offsets. Audio and waveform use the same origin, computed as

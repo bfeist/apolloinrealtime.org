@@ -65,7 +65,7 @@ export function MissionPage({ config }: { config: MissionConfig }) {
 /** Composition only: panels select data/time themselves rather than receiving every tick. */
 function MissionExperience({ config }: { config: MissionConfig }) {
   const audioOnly = config.features?.audioOnly ?? false;
-  const tabs = audioOnly ? textTabs.filter((tab) => tab.id === "toc") : textTabs;
+  const tabs = audioOnly ? textTabs.filter((tab) => tab.id !== "commentary") : textTabs;
   const [splash, setSplash] = useState(() => window.location.search === "");
   const [about, setAbout] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
@@ -138,7 +138,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
             <section
               className={layout.airtLeft}
               aria-label={
-                audioOnly ? "Mission status and milestones" : "Mission video and transcript"
+                audioOnly ? "Mission status and transcript" : "Mission video and transcript"
               }
             >
               <div
@@ -177,37 +177,35 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                     <DashboardPanel config={config} />
                   </div>
                 </div>
-                {!audioOnly && (
-                  <div
-                    id="searchOverlay"
-                    className={layout.airtSearchOverlay}
-                    hidden={!searchVisible}
-                    onKeyDown={(event) => {
-                      if (event.key === "Escape") {
-                        event.stopPropagation();
+                <div
+                  id="searchOverlay"
+                  className={layout.airtSearchOverlay}
+                  hidden={!searchVisible}
+                  onKeyDown={(event) => {
+                    if (event.key === "Escape") {
+                      event.stopPropagation();
+                      useMissionStore.getState().setSearchVisible(false);
+                    }
+                  }}
+                >
+                  <div className={layout.airtOverlayHead}>
+                    <span className={layout.airtOverlayTitle}>Search</span>
+                    <button
+                      id="searchClose"
+                      className={layout.airtOverlayClose}
+                      type="button"
+                      aria-label="Close"
+                      onClick={() => {
                         useMissionStore.getState().setSearchVisible(false);
-                      }
-                    }}
-                  >
-                    <div className={layout.airtOverlayHead}>
-                      <span className={layout.airtOverlayTitle}>Search</span>
-                      <button
-                        id="searchClose"
-                        className={layout.airtOverlayClose}
-                        type="button"
-                        aria-label="Close"
-                        onClick={() => {
-                          useMissionStore.getState().setSearchVisible(false);
-                        }}
-                      >
-                        ✕
-                      </button>
-                    </div>
-                    <div id="searchPanelHost" className={layout.airtSearchOverlayResults}>
-                      <SearchPanel config={config} />
-                    </div>
+                      }}
+                    >
+                      ✕
+                    </button>
                   </div>
-                )}
+                  <div id="searchPanelHost" className={layout.airtSearchOverlayResults}>
+                    <SearchPanel config={config} />
+                  </div>
+                </div>
               </div>
               <div className={controls.airtTabsWrapper} data-testid="text-controls">
                 <div className={controls.airtButtonRow} role="tablist" aria-label="Mission text">
@@ -230,7 +228,6 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                   ))}
                 </div>
                 <TransportControls
-                  audioOnly={audioOnly}
                   dashboardVisible={dashboardVisible}
                   onAbout={showAbout}
                   onShare={share}

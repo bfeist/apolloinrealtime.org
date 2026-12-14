@@ -28,9 +28,16 @@ export function TranscriptPanel({
 }) {
   const { data, error } = useUtteranceData(config);
   const geology = useGeoSampleIndex(config);
-  const activeIndex = useMissionStore((state) =>
-    data ? findClosestUtteranceIndex(data, state.seconds) : -1,
-  );
+  const activeIndex = useMissionStore((state) => {
+    if (!data) return -1;
+    let index = findClosestUtteranceIndex(data, state.seconds);
+    // An untimed exchange can inherit one GET, including the recovery after splashdown.
+    // Start at its first line so the window doesn't skip the beginning of the exchange.
+    while (index > 0 && data.entries[index - 1]?.seconds === data.entries[index]?.seconds) {
+      index--;
+    }
+    return index;
+  });
   const seek = useMissionStore((state) => state.seek);
   const root = useRef<HTMLDivElement>(null);
   const [rowWindow, setRowWindow] = useState<TranscriptWindow>({ center: -1, start: 0, end: -1 });
@@ -96,7 +103,10 @@ export function TranscriptPanel({
             const index = range.start + offset;
             const type = utteranceTypeClass(entry.extra, entry.speaker);
             const speakerStyle = speakerClassName(type);
-            const id = utteranceItemId(entry.timeId);
+            const id =
+              data.entries[index - 1]?.timeId === entry.timeId
+                ? undefined
+                : utteranceItemId(entry.timeId);
             return (
               <tr
                 id={id}

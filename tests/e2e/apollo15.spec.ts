@@ -10,7 +10,7 @@ for (const [width, height] of [
     const missing: string[] = [];
     page.on("request", (request) => {
       if (
-        /youtube|\/15\/indexes\/(?!TOCData|crewStatusData|missionStagesData|photoData)/i.test(
+        /youtube|\/15\/indexes\/(?!TOCData|crewStatusData|missionStagesData|photoData|utteranceData)/i.test(
           request.url(),
         )
       )
@@ -19,9 +19,11 @@ for (const [width, height] of [
     await page.setViewportSize({ width, height });
     await page.goto("/15/?t=000:00:00&ch=8");
     await expect(page.locator("#btn-ch8")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#tocTab")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#transcriptTab")).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#uttid0000001")).toContainText("And the clock is running.");
+    await page.locator("#tocTab").click();
     await expect(page.locator("#photoTab")).toBeVisible();
-    await expect(page.locator("#transcriptTab, #commentaryTab")).toHaveCount(0);
+    await expect(page.locator("#commentaryTab")).toHaveCount(0);
     await expect(page.getByTestId("mocr-timeline")).toBeVisible();
     await expect(page.locator("#historicalTime")).toHaveText("13:34:00 UTC");
     await page.locator("#btn-ch50").click();
@@ -36,9 +38,31 @@ for (const [width, height] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
+    await page.getByRole("button", { name: "Close share dialog" }).click();
+    await page.locator("#transcriptTab").click();
+    const contact = page.locator("#uttid1044229");
+    await expect(contact).toBeInViewport();
+    await expect(contact).toContainText("Irwin");
+    await expect(contact).toContainText("Contact. Bam!");
+    await expect(page.locator("#uttid1044247 td").last()).toHaveText(
+      "No denying that. We had contact.",
+    );
+    await page.locator("#uttid1044235 button").click();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("104:42:35");
+    await page.locator("#searchBtn").click();
+    await page.locator("#searchInputField").fill("the clock is running");
+    await page.locator("#searchResultsTable tr").filter({ hasText: "000:00:01" }).click();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("000:00:01");
     expect(missing).toEqual([]);
   });
 }
+
+test("Apollo 15 starts shared recovery timestamps at splashdown", async ({ page }) => {
+  await page.goto("/15/?t=295:11:53");
+  const active = page.locator("#uttid2951153");
+  await expect(active).toContainText("Splashdown. Mark splashdown.");
+  await expect(active).toBeInViewport();
+});
 
 test("Apollo 15 About shows the tape archive and the complete transcript download", async ({
   page,
@@ -110,6 +134,7 @@ test("Apollo 15 streams the selected tape at GET and seeks from the channel tran
   await page.locator("#btn-ch8").click();
   await playing("T510073_CH8", -43667.33428);
   await page.locator("#btn-ch15").click();
+  await page.locator("#tocTab").click();
   await page.getByText("Landing at Hadley", { exact: true }).click();
   await playing("T510088_CH15", 367237.093541);
   await expect(page.getByTestId("mocr-utterance").filter({ hasText: "104:42:28" })).toContainText(

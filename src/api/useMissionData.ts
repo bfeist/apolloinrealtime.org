@@ -5,7 +5,6 @@ import * as fetchers from "./dataFetchers.js";
 export function useUtteranceData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "utterance"],
-    enabled: !config.features?.audioOnly,
     queryFn: () => fetchers.fetchUtteranceData(config),
   });
 }
@@ -18,6 +17,7 @@ export function useTocData(config: MissionConfig) {
 export function useCommentaryData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "commentary"],
+    enabled: !config.features?.audioOnly,
     queryFn: () => fetchers.fetchCommentaryData(config),
   });
 }

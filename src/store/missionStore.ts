@@ -81,7 +81,7 @@ export const useMissionStore = create<MissionState>((set) => ({
         (!config.features?.audioOnly || new URLSearchParams(search).get("img"))
           ? "photo"
           : "mocr",
-      textTab: config.features?.audioOnly ? "toc" : "transcript",
+      textTab: "transcript",
       selectedChannel: linkedChannel ?? catalog?.defaultChannel ?? null,
       searchVisible: false,
       dashboardOverride: null,

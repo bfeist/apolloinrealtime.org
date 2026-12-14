@@ -132,6 +132,13 @@ GitHub Actions checks and builds each branch push. A push to `main` publishes
 share the development site.
 
 Set the repository Actions variables `DREAMHOST_HOST`, `DREAMHOST_USER`,
+To rebuild the main Apollo 15 transcript, run the following command from
+AIRT-data-processing with the reconciled mission data and retimed channels available.
+
+```powershell
+uv run python scripts/sg-audio/02_sg-transcript/export_sg.py D:/Apollo_15_30-Track/final ../AiRT2/public/15/indexes/utteranceData.csv
+```
+
 `DREAMHOST_PATH_DEV` and `DREAMHOST_PATH_PROD`, plus the `DREAMHOST_PRIVATE_KEY`
 secret. Use separate, non-overlapping web roots on the same SSH account.
 `DREAMHOST_PATH_PROD` must name `apolloinrealtime.org` under the SSH user's

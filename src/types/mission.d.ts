@@ -84,7 +84,7 @@ interface MissionSplashConfig {
 interface MissionFeatures {
   /** Mount the typed MOCRviz audio panel. True for A11/A13/A15. */
   mocrviz?: boolean;
-  /** Channel audio instead of mission video and the main transcript. Photography is independent. */
+  /** Audio playback without mission video, telemetry or commentary. */
   audioOnly?: boolean;
 }
 
