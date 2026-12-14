@@ -126,7 +126,8 @@
   justify-content: center;
   flex: none;
   width: 28px;
-  padding: 0;
+  /* Balance the shared action button's right and bottom borders. */
+  padding: 1px 0 0 1px;
 }
 .jump:not(:hover, :active) {
   background-color: #7bbfd8;

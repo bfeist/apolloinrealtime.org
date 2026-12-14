@@ -85,6 +85,21 @@ for (const [width, height] of [
     await page.getByRole("button", { name: "Astromaterial Samples" }).click();
     const panel = page.getByRole("region", { name: "Apollo 17 samples" });
     await expect(panel.getByRole("status")).toHaveText("761 unique sample numbers");
+    const jumps = panel.getByRole("button", { name: /^Jump to / });
+    await expect(jumps.first()).toBeVisible();
+    expect(
+      await jumps.evaluateAll((buttons) =>
+        buttons.every((button) => {
+          const box = button.getBoundingClientRect();
+          const icon = button.querySelector("svg")?.getBoundingClientRect();
+          return (
+            icon &&
+            icon.left - box.left === box.right - icon.right &&
+            icon.top - box.top === box.bottom - icon.bottom
+          );
+        }),
+      ),
+    ).toBe(true);
     const arrows = panel.locator("button[aria-expanded] > svg");
     await expect(arrows.first()).toBeVisible();
     expect(
