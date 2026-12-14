@@ -18,6 +18,8 @@ interface MissionState {
   rightTab: RightTab;
   textTab: TextTab;
   selectedChannel: number | null;
+  listening: "programme" | "channel";
+  listenToProgramme: () => void;
   searchVisible: boolean;
   dashboardOverride: boolean | null;
   initialize: (config: MissionConfig, search: string) => void;
@@ -49,6 +51,10 @@ export const useMissionStore = create<MissionState>((set) => ({
   rightTab: "photo",
   textTab: "transcript",
   selectedChannel: null,
+  listening: "programme",
+  listenToProgramme: () => {
+    set({ listening: "programme" });
+  },
   searchVisible: false,
   dashboardOverride: null,
   initialize(config, search) {
@@ -83,6 +89,7 @@ export const useMissionStore = create<MissionState>((set) => ({
           : "mocr",
       textTab: "transcript",
       selectedChannel: linkedChannel ?? catalog?.defaultChannel ?? null,
+      listening: linkedChannel === null ? "programme" : "channel",
       searchVisible: false,
       dashboardOverride: null,
     });
@@ -140,7 +147,7 @@ export const useMissionStore = create<MissionState>((set) => ({
   },
   selectChannel(channel) {
     if (!mission || !channelsFor(mission.id)?.available.includes(channel)) return;
-    set({ selectedChannel: channel, rightTab: "mocr" });
+    set({ selectedChannel: channel, rightTab: "mocr", listening: "channel" });
   },
   setRightTab: (rightTab) => {
     set({ rightTab });

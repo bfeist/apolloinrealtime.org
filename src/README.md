@@ -32,6 +32,14 @@ and uses matched audio onsets where available. Other rows retain source times,
 including approximate PAO announcement times. The separate Mission Control
 channel transcripts use speech recognition.
 
+Apollo 15's [MissionAudio](components/audio/MissionAudio.tsx) follows fractional
+GET independently of the visible panel. Its default programme uses the half-open
+edits in `public/15/indexes/sgAudio.json`, including scheduled CAPCOM intervals. Selecting
+a channel or following a valid channel link switches listening mode. Returning
+to the programme preserves the console selection. Only the active audio element
+plays while the other cues the next cut. The MOCR panel still drives its own
+audio for Apollo 11 and 13.
+
 For Apollo 15 the recording index gives each mapped channel its own coverage
 ranges and file offsets. Audio and waveform use the same origin, computed as
 segment start GET minus offset in the retimed file. This keeps both aligned

@@ -113,7 +113,14 @@ exports `public/15/indexes/photoData.csv` from the photo master, excluding
 charts and untimed frames. Its `--include-estimates` option labels provisional
 times in the captions. Keep the full case-sensitive ID, including any suffix.
 
-Open [launch](http://localhost:5173/15/?t=-00:01:00&ch=15) or
+The app and tests use `public/15/indexes/sgAudio.json` for the soundtrack.
+To regenerate it from the catalog, run `uv run python scripts/airt15/sg_media.py --index-only`
+in AIRT-data-processing. Include the generated JSON with the website.
+The staged server reads the SG MP3s from
+the sibling of `MOCR_audio`. Set `AIRT_A15_SG_AUDIO` to override the SG directory.
+Both audio directories support byte-range requests.
+
+Open [launch with space-to-ground](http://localhost:5173/15/?t=-00:01:00) or
 [landing](http://localhost:5173/15/?t=104:42:20&ch=15) and press Play.
 With the staged server running, set `AIRT_LIVE_MEDIA=1` and run
 `npx playwright test apollo15` to check real media.
@@ -125,13 +132,6 @@ The first exports milestones, crew status, stages and recording ranges into
 The second generates the MP3s and waveform files. Use `media.py --check`
 to verify the staged pairs. Publishing media is a separate step.
 
-## DreamHost deployment
-
-GitHub Actions checks and builds each branch push. A push to `main` publishes
-`.local/dist/` to [production](https://apolloinrealtime.org/). Other branches
-share the development site.
-
-Set the repository Actions variables `DREAMHOST_HOST`, `DREAMHOST_USER`,
 To rebuild the main Apollo 15 transcript, run the following command from
 AIRT-data-processing with the reconciled mission data and retimed channels available.
 
@@ -139,6 +139,13 @@ AIRT-data-processing with the reconciled mission data and retimed channels avail
 uv run python scripts/sg-audio/02_sg-transcript/export_sg.py D:/Apollo_15_30-Track/final ../AiRT2/public/15/indexes/utteranceData.csv
 ```
 
+## DreamHost deployment
+
+GitHub Actions checks and builds each branch push. A push to `main` publishes
+`.local/dist/` to [production](https://apolloinrealtime.org/). Other branches
+share the development site.
+
+Set the repository Actions variables `DREAMHOST_HOST`, `DREAMHOST_USER`,
 `DREAMHOST_PATH_DEV` and `DREAMHOST_PATH_PROD`, plus the `DREAMHOST_PRIVATE_KEY`
 secret. Use separate, non-overlapping web roots on the same SSH account.
 `DREAMHOST_PATH_PROD` must name `apolloinrealtime.org` under the SSH user's

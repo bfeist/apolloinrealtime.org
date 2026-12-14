@@ -1,0 +1,27 @@
+.source {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  color: #fff;
+  background: #202427;
+  font: 14px var(--airt-font-oswald);
+}
+.source span {
+  margin-right: auto;
+}
+.source button {
+  border: 1px solid #7bbfd8;
+  border-radius: 3px;
+  background: #17252c;
+  color: #a3daef;
+  font: inherit;
+  cursor: pointer;
+  padding: 2px 8px;
+}
+.source button:is(:hover, :focus-visible) {
+  background: #7bbfd8;
+  color: #000;
+}

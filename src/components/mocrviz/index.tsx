@@ -288,20 +288,22 @@ function MissionControl({
       >
         {status}
       </p>
-      <audio
-        ref={audio}
-        className={styles.mocrvizAudio}
-        data-testid="mocr-audio"
-        preload="metadata"
-        muted={muted}
-        onError={(event) => {
-          setAudioError(event.currentTarget.src);
-        }}
-        onLoadedMetadata={() => {
-          setAudioError("");
-          controller.current?.tick(seconds, playing);
-        }}
-      />
+      {mission !== "15" && (
+        <audio
+          ref={audio}
+          className={styles.mocrvizAudio}
+          data-testid="mocr-audio"
+          preload="metadata"
+          muted={muted}
+          onError={(event) => {
+            setAudioError(event.currentTarget.src);
+          }}
+          onLoadedMetadata={() => {
+            setAudioError("");
+            controller.current?.tick(seconds, playing);
+          }}
+        />
+      )}
     </div>
   );
 }

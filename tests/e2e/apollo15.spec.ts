@@ -10,7 +10,7 @@ for (const [width, height] of [
     const missing: string[] = [];
     page.on("request", (request) => {
       if (
-        /youtube|\/15\/indexes\/(?!TOCData|crewStatusData|missionStagesData|photoData|utteranceData)/i.test(
+        /youtube|\/15\/indexes\/(?!TOCData|crewStatusData|missionStagesData|photoData|sgAudio|utteranceData)/i.test(
           request.url(),
         )
       )
@@ -130,11 +130,12 @@ test("Apollo 15 streams the selected tape at GET and seeks from the channel tran
       .poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime))
       .toBeGreaterThan(position + 0.5);
   };
+  await page.locator("#btn-ch15").click();
   await playing("T510073_CH15", -43665.029716);
   await page.locator("#btn-ch8").click();
   await playing("T510073_CH8", -43667.33428);
-  await page.locator("#btn-ch15").click();
   await page.locator("#tocTab").click();
+  await page.locator("#btn-ch15").click();
   await page.getByText("Landing at Hadley", { exact: true }).click();
   await playing("T510088_CH15", 367237.093541);
   await expect(page.getByTestId("mocr-utterance").filter({ hasText: "104:42:28" })).toContainText(

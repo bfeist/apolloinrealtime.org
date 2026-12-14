@@ -6,6 +6,7 @@ import { MissionSplash } from "../components/layout/MissionSplash.js";
 import { MissionDialogs } from "../components/layout/MissionDialogs.js";
 import { TransportControls } from "../components/layout/TransportControls.js";
 import { MissionVideo } from "../components/video/MissionVideo.js";
+import { MissionAudio } from "../components/audio/MissionAudio.js";
 import { TranscriptPanel } from "../components/transcript/index.js";
 import { TocPanel } from "../components/toc/index.js";
 import { CommentaryPanel } from "../components/commentary/index.js";
@@ -111,7 +112,8 @@ function MissionExperience({ config }: { config: MissionConfig }) {
     const state = useMissionStore.getState();
     const url = new URL(window.location.href);
     const channel =
-      state.rightTab === "mocr" && state.selectedChannel !== null
+      (config.id === "15" ? state.listening === "channel" : state.rightTab === "mocr") &&
+      state.selectedChannel !== null
         ? `&ch=${encodeURIComponent(String(state.selectedChannel))}`
         : "";
     const photo =
@@ -232,6 +234,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                   onAbout={showAbout}
                   onShare={share}
                 />
+                {config.id === "15" && <MissionAudio config={config} />}
               </div>
               <div
                 className={cx(layout.airtMonitor, layout.airtMonitorText)}

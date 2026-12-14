@@ -86,6 +86,17 @@ const stagedMedia = (): Plugin => ({
     const root =
       process.env["AIRT_A15_AUDIO"] ??
       "N:/Projects/Apollo/media.apolloinrealtime.org/A15/MOCR_audio";
+    const sg = sirv(process.env["AIRT_A15_SG_AUDIO"] ?? resolve(root, "../SG_audio"), {
+      dev: true,
+      extensions: [],
+    });
+    server.middlewares.use("/staged/A15/SG_audio", (req, res) => {
+      if (!/^\/[a-zA-Z0-9_-]+\.mp3$/.test(req.url ?? "")) {
+        res.writeHead(404).end();
+        return;
+      }
+      sg(req, res);
+    });
     const serve = sirv(root, { dev: true, extensions: [] });
     server.middlewares.use("/staged/A15/MOCR_audio", (req, res) => {
       if (
