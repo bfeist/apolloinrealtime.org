@@ -24,14 +24,16 @@ if [[ -n "$dev" && -n "$prod" && ( "$dev_root/" == "$prod_root/"* || "$prod_root
 fi
 
 remote="$DREAMHOST_USER@$DREAMHOST_HOST"
-options=(-az --delay-updates)
+options=(-az --delay-updates --delete-delay
+  --exclude=/.well-known --exclude=/.dh-diag --exclude=/cgi-bin
+  --exclude=/logs --exclude=/stats --exclude=/private --exclude=/public_html)
 if [[ "$GITHUB_REF" == refs/heads/main ]]; then
-  target=${prod:?Set DREAMHOST_PATH_PROD to the existing production web root}
-  # Keep old hashed assets available to open tabs and preserve unrelated files.
+  target=${prod:?Set DREAMHOST_PATH_PROD to the production web root}
+  [[ "$prod_root" == apolloinrealtime.org ]] || exit 1
+  options+=(--exclude=/.airt2-managed)
 else
   [[ "$GITHUB_REF" == refs/heads/* ]] || exit 1
   target=${dev:?Set DREAMHOST_PATH_DEV to the development web root}
-  options+=(--delete-delay)
 fi
 
 for file in .htaccess index.html {11,13,17}/index.html; do
@@ -41,7 +43,25 @@ mkdir -p ~/.ssh
 (umask 077; printf '%s\n' "$DREAMHOST_PRIVATE_KEY" > ~/.ssh/id_rsa)
 ssh-keyscan -H "$DREAMHOST_HOST" >> ~/.ssh/known_hosts
 if [[ "$GITHUB_REF" == refs/heads/main ]]; then
-  ssh "$remote" "test -d '$target'"
+  # Never adopt a populated legacy directory or follow a web-root symlink.
+  ssh "$remote" "bash -se -- '$target'" <<'REMOTE'
+root=$1
+[[ ! -L "$root" ]] || exit 1
+mkdir -p "$root"
+cd "$root"
+if [[ ! -f .airt2-managed ]]; then
+  shopt -s dotglob nullglob
+  for entry in *; do
+    case "$entry" in
+      .well-known|.dh-diag|cgi-bin|logs|stats|private|public_html) continue ;;
+    esac
+    echo "Refusing to mirror into a populated production directory. Found $entry." >&2
+    ls -ld "$HOME"/apolloinrealtime.org* >&2 || true
+    exit 1
+  done
+  touch .airt2-managed
+fi
+REMOTE
 else
   ssh "$remote" "mkdir -p '$target'"
 fi

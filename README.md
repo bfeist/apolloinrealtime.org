@@ -106,10 +106,12 @@ share the development site.
 Set the repository Actions variables `DREAMHOST_HOST`, `DREAMHOST_USER`,
 `DREAMHOST_PATH_DEV` and `DREAMHOST_PATH_PROD`, plus the `DREAMHOST_PRIVATE_KEY`
 secret. Use separate, non-overlapping web roots on the same SSH account.
-`DREAMHOST_PATH_PROD` must point to the existing directory DreamHost serves
-for `apolloinrealtime.org`. A missing production path stops deployment.
+`DREAMHOST_PATH_PROD` must name `apolloinrealtime.org` under the SSH user's
+home directory. CI creates it if missing and refuses a symlink or a populated
+legacy root. It marks the new root with `.airt2-managed` on first deployment.
 
-Production overwrites matching files and retains other files, including older
-hashed assets. Development removes files absent from the build. Keep a complete
+Both targets mirror the build and remove obsolete files after transfer.
+The [deployment script](.github/scripts/deploy.sh) excludes hosting directories
+such as `.well-known` and `.dh-diag`. Keep a complete
 [rollback copy](tests/e2e/README.md#hosting-and-rollback) before the first
 cutover. Media publishing is separate.
