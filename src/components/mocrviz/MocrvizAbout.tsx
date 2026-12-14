@@ -69,7 +69,7 @@ const tapePhotos = [
   ["reel", "Tape reel"],
 ] as const;
 
-function Apollo15About({ root, hidden }: { root: string; hidden: boolean }) {
+function Apollo15About({ archive, hidden }: { archive: string; hidden: boolean }) {
   return (
     <div className={styles.mocrvizTranscriptAbout} data-testid="mocr-about" hidden={hidden}>
       <div className={styles.title} data-testid="mocr-about-title">
@@ -171,11 +171,8 @@ function Apollo15About({ root, hidden }: { root: string; hidden: boolean }) {
           seconds when the software detected speech.
         </p>
         <p>
-          <a href={root + "/transcripts/allChannelsTranscript.zip"}>
-            Download all 58 channel transcripts (79 MB ZIP)
-          </a>
-          . The 358 MB text file lists the time, channel and words of each utterance in mission
-          order.
+          <a href={archive}>Download all 58 channel transcripts (79 MB ZIP)</a>. The 358 MB text
+          file lists the time, channel and words of each utterance in mission order.
         </p>
       </div>
       <div className={styles.subtitle}>Accuracy and Timing</div>
@@ -204,7 +201,8 @@ export function MocrvizAbout({
   root: string;
   hidden: boolean;
 }) {
-  if (mission === "15") return <Apollo15About root={root} hidden={hidden} />;
+  const archive = `${root}/transcripts/A${mission}_allChannelsTranscript.zip`;
+  if (mission === "15") return <Apollo15About archive={archive} hidden={hidden} />;
   const copy = ABOUT_COPY[mission];
   const imageRoot = `/${mission}/MOCRviz/img`;
   return (
@@ -303,13 +301,8 @@ export function MocrvizAbout({
           <span className={styles.highlighted}>{copy.utterances} utterances</span>, consisting of{" "}
           <span className={styles.highlighted}>{copy.words} words</span>, totaling{" "}
           <span className={styles.highlighted}>{copy.size} of text</span>. Download the transcripts
-          for all mission control channels in a single file{" "}
-          <a
-            href={`https://media.apolloinrealtime.org/A${mission}/MOCR_audio/transcripts/allChannelsTranscript.zip`}
-          >
-            here
-          </a>{" "}
-          (version {copy.version}).
+          for all mission control channels in a single file <a href={archive}>here</a> (version{" "}
+          {copy.version}).
         </p>
       </div>
       <div className={styles.subtitle}>Accuracy and Timing</div>

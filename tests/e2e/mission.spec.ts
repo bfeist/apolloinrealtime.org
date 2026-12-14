@@ -185,6 +185,19 @@ test("historical photo caption markup is rendered safely", async ({ page }) => {
     a13Caption.getByRole("link", { name: "read about SIVB impacts on the Moon", exact: true }),
   ).toHaveAttribute("href", "http://lroc.sese.asu.edu/posts/364");
 });
+for (const mission of ["11", "13"]) {
+  test(`Apollo ${mission} offers a mission-specific transcript ZIP`, async ({ page }) => {
+    await page.goto(`/${mission}/?t=055:54:53&ch=14`);
+    await page.getByRole("button", { name: "ABOUT", exact: true }).click();
+    await expect(
+      page.getByTestId("mocr-about").getByRole("link", { name: "here", exact: true }),
+    ).toHaveAttribute(
+      "href",
+      `https://media.apolloinrealtime.org/A${mission}/MOCR_audio/transcripts/A${mission}_allChannelsTranscript.zip`,
+    );
+  });
+}
+
 test("MOCR timeline previews channel and GET before seeking smoothly", async ({ page }) => {
   await page.goto("/13/?t=055:54:53&ch=14");
   const canvas = page.locator("[data-testid=mocr-timeline]");

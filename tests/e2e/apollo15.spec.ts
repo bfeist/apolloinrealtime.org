@@ -66,7 +66,7 @@ test("Apollo 15 About shows the tape archive and the complete transcript downloa
   const download = about.getByRole("link", { name: /Download all 58/ });
   await expect(download).toHaveAttribute(
     "href",
-    /A15\/MOCR_audio\/transcripts\/allChannelsTranscript.zip$/,
+    /A15\/MOCR_audio\/transcripts\/A15_allChannelsTranscript.zip$/,
   );
   if (process.env.AIRT_LIVE_MEDIA) {
     const url = await download.evaluate((link: HTMLAnchorElement) => link.href);

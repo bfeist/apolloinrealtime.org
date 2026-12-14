@@ -74,7 +74,7 @@ const stagedAudio = (): Plugin => ({
     const serve = sirv(root, { dev: true, extensions: [] });
     server.middlewares.use("/staged/A15/MOCR_audio", (req, res) => {
       if (
-        req.url !== "/transcripts/allChannelsTranscript.zip" &&
+        req.url !== "/transcripts/A15_allChannelsTranscript.zip" &&
         !/^\/[a-zA-Z0-9_/-]+\.(mp3|dat|txt|json)$/.test(req.url ?? "")
       ) {
         res.writeHead(404).end();
