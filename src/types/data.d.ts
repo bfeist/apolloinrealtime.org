@@ -224,6 +224,7 @@ interface TocData {
 // ── crewStatusData ────────────────────────────────────────────────────────────
 
 interface CrewStatusEntry {
+  readonly surfaceEva?: string;
   readonly startTimeStr: string;
   readonly startSeconds: number;
   readonly statusHtml: string;

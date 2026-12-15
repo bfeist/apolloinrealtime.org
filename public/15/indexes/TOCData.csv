@@ -1,24 +1,55 @@
--013000|1|Countdown
+-120747|1|Apollo 15, the first J mission. A rover gave Scott and Irwin more ground to explore at Hadley while Worden mapped the Moon from orbit.
+-100000|1|Countdown resumes at T minus 9 hours
+-043000|2|Scheduled one-hour hold at T minus 3 hours 30 minutes
+-033000|2|Countdown resumes after the final hold
+-021600|1|Kennedy Launch Control joins the countdown
+-013000|2|Final 90 minutes
+-005300|2|The White Room swings away
+-001055|2|Scott checks the abort circuit
+-000555|2|Final launch status checks
+-000100|2|One minute to launch
+-000017|2|Guidance reference release
+-000009|2|Saturn V engine start command
 0000000|1|Lift-off
-0000012|2|Tower clear
+0000012|2|Tower clear, pitch and roll begin
+0000105|2|Saturn V passes Mach 1
+0000122|2|Maximum dynamic pressure
+0000216|2|First stage center engine shuts down
 0000241|1|S-IC/S-II staging
-0000910|2|S-II/S-IVB staging
+0000243|2|Second stage ignition
+0000311|2|Interstage jettison
+0000316|2|Launch escape tower jettison
+0000740|2|Second stage center engine shuts down
+0000910|1|S-II/S-IVB staging
+0000913|2|S-IVB first ignition
+0001135|2|S-IVB cutoff
 0001144|1|Earth orbit insertion
-0025003|1|Translunar injection
+0001156|2|Orbital navigation begins
+0024025|2|Preparing to restart the S-IVB
+0025003|1|Translunar injection burn begins
+0025554|2|S-IVB cutoff
+0025604|2|Apollo 15 is on course for the Moon
+0031055|2|Maneuver into docking attitude
 0032227|1|CSM/S-IVB separation
+0032500|2|Television coverage of docking
 0033350|1|Transposition and docking
 0041801|1|LM ejection from the S-IVB
+0044002|2|S-IVB moves clear of the spacecraft
 0095941|2|Sequence of UV photography of Earth
 0103045|2|Sequence of UV photography of Moon
 0130819|2|Initiate Passive Thermal Control (PTC)
 0143617|1|Crew sleep
 0252820|1|Crew wake-up
 0284022|1|First midcourse correction, SPS test
+0320000|2|Sextant photography test
 0324555|2|UV photography of Earth
+0332500|2|Preparing to enter Falcon
 0333010|2|LM repressurisation
 0334832|2|Electrical glitch reported
-0335606|2|Start of TV transmission
+0335606|1|Scott and Irwin check out Falcon
 0343307|2|Scott reports broken glass on LM tapemeter
+0345500|2|TV tour of Endeavour and Falcon
+0365500|2|Scott and Irwin return to Endeavour
 0395750|1|Crew sleep
 0490411|1|Crew wake-up
 0513731|2|Start of light flash experiment
@@ -26,23 +57,40 @@
 0554822|2|UV photography of Earth
 0611244|2|Scott reports chlorination port leak
 0622124|1|Crew sleep
+0635520|1|Entering the lunar sphere of influence
 0700101|1|Crew wake-up
 0733115|1|Second midcourse correction (MCC-4)
 0740647|1|SIM bay door jettison
 0783147|1|Lunar orbit insertion
+0783825|2|Lunar orbit insertion burn ends
 0792442|2|S-IVB lunar impact
+0803500|2|Orbital science photography begins
 0823949|1|Descent orbit insertion
+0824014|2|Descent orbit insertion burn ends
+0834500|2|Tracking lunar landmarks
+0843500|2|Photographing the lunar terminator
 0861132|1|Crew sleep
 0933207|1|Crew wake-up
-0945352|2|TV coverage
+0945352|2|Television views of the landing site
 0955645|1|DOI trim
+0980000|1|Scott and Irwin activate Falcon
+1001400|2|Loose umbilical prevents undocking
 1001821|2|Scott reports failure to Sep (undock)
 1003916|1|Undocking and separation
 1013859|1|CSM circularisation
 1021447|2|P24 landmark tracking PAD
 1024207|2|CSM landmark tracking exercise
+1042513|2|Landing radar switched on
 1043009|1|Powered descent initiation
+1043036|2|Descent engine reaches full throttle
+1043144|2|Landing target updated manually
+1043350|2|Landing radar updates enabled
+1043731|2|Descent engine throttles down
+1043932|1|Final approach to Hadley
+1043940|2|Scott redirects Falcon to a new landing point
+1044110|2|Final landing program selected
 1044229|1|Landing at Hadley
+1060000|2|Worden photographs the Moon from orbit
 1061105|2|Preparations for the stand-up EVA
 1063929|2|Worden spots LM Falcon on surface
 1064249|1|Stand-up EVA begins
@@ -54,41 +102,111 @@
 1190546|1|EVA-1 preparations
 1193917|1|EVA-1 begins
 1195255|2|Deploying the Lunar Roving Vehicle
-1214435|2|Driving to Elbow crater
-1221315|1|Station 1 at Elbow crater
-1223529|1|Station 2 on Mt. Hadley Delta
+1195454|2|Surface TV camera deployed
+1195549|1|Scott steps onto the Moon, “Man must explore”
+1200304|1|Irwin joins Scott on the surface
+1200337|2|Irwin collects the contingency sample
+1201831|2|Unloading the rover from Falcon
+1203133|1|Lunar rover deployed
+1203522|2|Scott takes the rover for a test drive
+1203551|2|Front steering fails
+1212403|2|Preparing the rover for the first traverse
+1214455|1|Traverse 1 begins toward Elbow Crater
+1214820|2|Scott reports on driving on the Moon
+1221046|1|Station 1 at Elbow Crater
+1221339|2|Irwin photographs a panorama
+1221450|2|Sampling Elbow’s ejecta
+1222835|2|Drive up the slope of Hadley Delta
+1223527|1|Station 2 at St. George Crater
+1230940|2|Collecting a double core
+1232602|2|Return traverse toward Falcon
+1233218|2|Houston explains why Station 3 was skipped
+1234250|1|Unplanned stop for the Seatbelt Basalt
+1234627|2|Resume the drive to Falcon
+1240057|1|Back at Falcon after Traverse 1
 1240359|2|ALSEP off-load and deployment
+1242015|2|Unpacking the laser ranging retroreflector
+1242604|2|Rover arrives at the ALSEP site
+1245446|2|Irwin aligns the solar wind spectrometer
 1251800|2|First ALSEP data
+1252012|2|Scott struggles with the lunar drill
+1253833|2|Leaving the experiments site for Falcon
+1253907|2|Irwin reports on the retroreflector placement
 1254402|1|EVA-1 closeout
+1260035|2|Deploying the solar wind collector
 1261159|1|EVA-1 ends
-1281246|2|Worden's descripton of Littrow cinder cones
-1301214|2|Worden's further descripton of Littrow cinder cones
+1261300|2|Heat flow experiment switched on
+1281246|2|Worden describes the Littrow cinder cones
+1301214|2|Worden takes another look at Littrow
 1305645|1|Scott and Irwin: sleep
+1314000|2|Bistatic radar test from orbit
 1380343|1|Wake-up for EVA-2
 1400607|1|EVA-2 preparations
 1403019|2|First communication with CSM, Day 7
 1421448|1|EVA-2 begins
-1435433|1|Station 6 on Mt. Hadley Delta
-1450113|1|Station 6a, the Green Boulder
-1452401|1|Station 7 at Spur crater, the Genesis Rock
-1461604|1|Station 4 at Dune crater
-1475618|1|Station 8
+1422504|2|Loading the rover for Traverse 2
+1423500|2|EVA-2 television coverage begins
+1424519|2|Scott tries the front steering again
+1431113|1|Traverse 2 begins toward Hadley Delta
+1431215|2|Four-wheel steering is working
+1435356|1|Station 6 on Hadley Delta
+1442512|2|Digging a trench on Hadley Delta
+1443007|2|Collecting soil from the bottom of the trench
+1445818|2|Drive along the slope to Station 6a
+1450111|1|Station 6a at the Green Boulder
+1451257|2|Irwin describes the green rock
+1452240|2|Heading for Spur Crater
+1452625|1|Station 7 at Spur Crater
+1454246|2|Scott and Irwin find the Genesis Rock
+1461609|2|Drive downhill to Dune Crater
+1462855|1|Station 4 at Dune Crater
+1463234|2|Irwin reports a camera failure
+1463700|2|Scott examines a rock full of cavities
+1464544|2|Return traverse to Falcon
+1470809|1|Unloading samples at Falcon
+1471933|2|Drive to the ALSEP site
+1472115|1|Station 8 at the ALSEP site
+1472901|2|Scott resumes drilling at the heat flow site
+1475544|2|Irwin describes a pink sample
+1481738|2|Irwin prepares to measure soil strength
+1483108|2|Return to Falcon from Station 8
 1483216|1|EVA-2 closeout
+1485705|2|The American flag at Hadley
 1492702|1|EVA-2 ends
 1513506|1|Scott and Irwin: sleep
 1535438|1|Worden: sleep
 1600157|1|EVA-3 preparations
 1615936|1|Worden: wake-up
 1631814|1|EVA-3 begins
-1650155|1|Station 9
+1634500|2|EVA-3 television coverage begins
+1640413|1|Traverse 3 begins with a return to ALSEP
+1640900|2|Back at the deep drill site
+1641345|2|Scott and Irwin pull up the deep core
+1644255|1|Lunar Grand Prix rover demonstration
+1644805|2|Drive west toward Hadley Rille
+1650159|1|Station 9 near Hadley Rille
 1651133|1|CSM plane change
-1651703|1|Station 9a at Hadley Rille
-1661307|1|Station 10
-1670255|1|EVA-3 closeout, the hammer and the feather
+1651650|2|Drive to the edge of the rille
+1651926|1|Station 9a on the rim of Hadley Rille
+1654830|2|Scott examines basalt at the rim
+1661425|2|Drive north along Hadley Rille
+1661638|1|Station 10 at the Twin Craters
+1662849|2|Return traverse to the ALSEP site
+1664340|2|Picking up the deep core at ALSEP
+1664545|1|Back at Falcon for EVA-3 closeout
+1671000|2|Solar wind collector retrieved
+1671848|2|Scott cancels a postage stamp on the Moon
+1672206|1|Hammer and feather experiment
+1673218|2|Scott drives the rover to its final parking spot
+1673524|2|Rover parked to televise liftoff
 1680804|1|EVA-3 ends
+1683000|2|Worden photographs the Gegenschein
+1690000|2|Discarding equipment before ascent
 1690707|2|P24 landmark tracking PAD
 1713723|1|Lunar lift-off
+1714434|2|Falcon enters lunar orbit
 1722940|1|Terminal phase initiation
+1730500|2|Television coverage of rendezvous
 1731107|2|Terminal phase finalisation
 1733626|1|Docking
 1770407|2|Start of LGC plugs episode
@@ -96,21 +214,39 @@
 1793001|1|LM jettison
 1794807|2|Manual Separation burn
 1810420|2|LM deorbit burn
+1810543|2|Falcon’s ascent stage runs out of fuel
 1812937|2|LM impact
 1830255|1|Crew sleep
 1924516|1|Crew wake-up
+1954500|2|Deep space observations and Gegenschein photography
+1963500|2|Ultraviolet photographs of the lunar maria
+1970000|1|Light flash experiment in lunar orbit
+1980000|2|Light flash observations end
+1993000|2|Photographing the lunar terminator
+2010000|2|Ultraviolet survey of the lunar surface
+2022000|2|Photographing the instrument booms
 2024557|1|Crew sleep
 2112505|1|Crew wake-up
+2143500|2|Orbital science photography
+2154000|2|Deep space measurements
+2160000|2|Photographing the solar corona at sunrise
+2192000|2|Final views of the terminator before orbit shaping
 2212048|2|Orbit shaping burn
 2223929|1|Subsatellite launch
 2234846|1|Trans-Earth injection
+2235107|2|Trans-Earth injection burn ends
+2242000|2|Photographing the Moon against the stars
 2284844|1|Crew sleep
 2354546|1|Crew wake-up
 2364331|2|Midcourse correction 5 cancelled
 2381454|2|Leaving the lunar sphere of influence
+2390500|2|Camera window calibration
 2415712|1|Trans-Earth EVA (Worden) begins
+2420000|2|Live television from deep space
+2420200|2|Setting up the EVA cameras
 2421442|2|Panoramic Camera film cassette retrieved
 2422125|2|Mapping Camera film cassette retrieved
+2423300|2|Worden returns inside and the hatch closes
 2423619|2|Trans-Earth EVA ends
 2481417|2|Passive Thermal Control spinup
 2522527|1|Crew sleep
@@ -119,16 +255,26 @@
 2643528|2|Start of light flash experiment
 2653648|2|End of light flash experiment
 2685947|1|Lunar eclipse
+2700000|2|Sextant photography
 2702211|1|Press conference
 2702346|2|Question 1
+2710000|2|Photographing the lunar eclipse
+2724500|2|Mass spectrometer boom retraction test
 2774401|1|Crew sleep
 2863015|2|First communication, Day 13
 2863226|1|Crew wake-up
 2900028|2|UV photography of Earth
 2915650|1|Third midcourse correction (MCC-7)
+2915712|2|Final course correction ends
 2944356|1|CM/SM separation
 2945855|1|Entry interface
 2945913|2|Communications blackout begins
+2950231|2|Communications blackout ends
+2950300|2|Recovery ship acquires Endeavour on radar
+2950645|2|Forward heat shield jettison
 2950646|2|Drogue parachutes
 2950734|2|Main parachutes
+2950954|1|Recovery crew reports a failed main parachute
 2951153|1|Splashdown
+2955100|1|Crew aboard USS Okinawa
+2964600|2|Endeavour hoisted aboard USS Okinawa

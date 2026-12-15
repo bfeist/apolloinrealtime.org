@@ -29,15 +29,16 @@ export function TocPanel({ config }: { config: MissionConfig }) {
               id={tocItemId(entry.timeId)}
               data-timeid={entry.timeId}
               key={`${entry.timeId}:${String(itemIndex)}`}
-              style={{ background: active === entry ? "#3b3b6e" : undefined }}
+              aria-current={active === entry ? "time" : undefined}
+              style={{ background: active === entry ? config.backgroundColorActive : undefined }}
               onClick={() => {
                 seek(entry.seconds);
               }}
             >
-              <span className={styles.TOCTimestamp}>
+              <span>
                 <SeekTimestamp time={entry.timeStr} />
               </span>
-              <span className={styles.TOCItem}> {entry.label}</span>
+              <span className={styles.TOCItem}>{entry.label}</span>
             </li>
           ))}
         </ul>

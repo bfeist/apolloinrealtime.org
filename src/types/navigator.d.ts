@@ -216,6 +216,7 @@ interface NavigatorPoint {
  * in structural-skeleton-only mode (all existing tests remain unaffected).
  */
 interface NavigatorOverlays {
+  crew?: CrewStatusData;
   stages?: MissionStagesData;
   videoSegments?: VideoSegmentsData;
   photos?: PhotoData;

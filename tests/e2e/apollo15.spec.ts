@@ -81,6 +81,16 @@ for (const [width, height] of [
     await expect(page.locator("#commentaryTab")).toHaveCount(0);
     await expect(page.getByTestId("mocr-timeline")).toBeVisible();
     await expect(page.locator("#historicalTime")).toHaveText("13:34:00 UTC");
+    const milestones = page.locator("#tocWrapper");
+    const current = milestones.locator('[aria-current="time"]');
+    await expect(current).toContainText("Lift-off");
+    await milestones.getByText(/find the Genesis Rock/).click();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("145:42:46");
+    await expect(current).toContainText("Genesis Rock");
+    await expect(current).toBeInViewport();
+    expect(await milestones.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await milestones.getByRole("button", { name: "Seek to 000:00:00" }).press("Enter");
+    await expect(current).toContainText("Lift-off");
     await page.locator("#btn-ch50").click();
     await expect(page.getByTestId("mocr-status")).toContainText("No audio recording");
     await page.locator("#btn-ch15").click();

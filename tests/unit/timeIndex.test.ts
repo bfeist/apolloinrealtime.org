@@ -43,7 +43,7 @@ describe("chronological mission indexes", () => {
     });
   });
 
-  it.each(["11", "13", "17"])("sorts the actual Apollo %s milestone data", (mission) => {
+  it.each(["11", "13", "15", "17"])("sorts the actual Apollo %s milestone data", (mission) => {
     const rows = parsePipeCsv(readFileSync(`public/${mission}/indexes/TOCData.csv`, "utf8"));
     const data = parseTocData(rows);
     for (const entry of data.entries) {

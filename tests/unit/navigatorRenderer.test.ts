@@ -1,4 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
+import { parsePipeCsv } from "../../src/data/csvLoader";
+import { parseCrewStatusData } from "../../src/data/crewStatusData";
+import { parseMissionStagesData } from "../../src/data/missionStagesData";
+import { a15Config } from "../../src/missions/15.config";
 import { NavigatorRenderer, NAVIGATOR_COLORS } from "../../src/engines/navigator/renderer";
 import { computeLayout, hitTestMouseClick } from "../../src/engines/navigator/layout";
 
@@ -565,6 +570,26 @@ describe("NavigatorRenderer overlay support", () => {
     r.render(0);
     // Tier 1 group should have exactly the border rect — no overlay items.
     expect(groupAt(paper, 0).children).toHaveLength(1);
+  });
+
+  it.each([1440, 366])("shows Apollo 15 surface EVAs once at %ipx", (width) => {
+    const rows = (file: string) =>
+      parsePipeCsv(readFileSync(`public/15/indexes/${file}.csv`, "utf8"));
+    const paper = makeFakePaper(width, 134);
+    const crew = parseCrewStatusData(rows("crewStatusData"), a15Config);
+    const stages = parseMissionStagesData(rows("missionStagesData"), a15Config);
+    const renderer = new NavigatorRenderer(paper, { ...a15Config, overlays: { stages, crew } });
+    renderer.mount(CANVAS);
+    renderer.render(440000);
+    renderer.render(440001);
+    const labels = groupAt(paper, 7).children.flatMap((item) =>
+      typeof item === "object" && item !== null && "content" in item ? [item.content] : [],
+    );
+    expect(labels).toEqual([
+      "Lunar Surface",
+      ...(width === 366 ? ["1", "2", "3"] : ["EVA 1", "EVA 2", "EVA 3"]),
+    ]);
+    renderer.destroy();
   });
 
   it("stages overlay: tier1Group gains children (stage ticks)", () => {

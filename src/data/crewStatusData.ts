@@ -8,7 +8,7 @@
  * from the next row's start (or the end of the mission).
  *
  * CSV schema (pipe-delimited):
- *   `startTimeStr|statusHtml`
+ *   `startTimeStr|statusHtml[|surfaceEva]`
  *
  *   startTimeStr — signed mission-time string, e.g. `"-35:17:28"`
  *   statusHtml   — status text, potentially containing HTML tags
@@ -27,7 +27,7 @@ export function parseCrewStatusData(
   rows: readonly string[][],
   options: ParseCrewStatusOptions,
 ): CrewStatusData {
-  const partial: { startTimeStr: string; startSeconds: number; statusHtml: string }[] = [];
+  const partial: Omit<CrewStatusEntry, "endSeconds" | "endTimeStr">[] = [];
 
   for (const row of rows) {
     const startTimeStr = row[0];
@@ -37,6 +37,7 @@ export function parseCrewStatusData(
       startTimeStr,
       startSeconds: timeStrToSeconds(startTimeStr),
       statusHtml: row[1] ?? "",
+      ...(row[2] && { surfaceEva: row[2] }),
     });
   }
 
@@ -45,9 +46,7 @@ export function parseCrewStatusData(
     const endSeconds = next?.startSeconds ?? options.missionDurationSeconds;
     const endTimeStr = next?.startTimeStr ?? secondsToTimeStr(options.missionDurationSeconds);
     return {
-      startTimeStr: item.startTimeStr,
-      startSeconds: item.startSeconds,
-      statusHtml: item.statusHtml,
+      ...item,
       endTimeStr,
       endSeconds,
     };

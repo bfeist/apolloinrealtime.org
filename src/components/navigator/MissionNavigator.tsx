@@ -4,6 +4,7 @@ import { NavigatorRenderer } from "../../engines/navigator/renderer.js";
 import { useMissionStore } from "../../store/missionStore.js";
 import {
   useMissionStagesData,
+  useCrewStatusData,
   useVideoSegmentData,
   useVideoClips,
   usePhotoData,
@@ -34,6 +35,7 @@ function loadPaper(missionId: string): Promise<PaperScopeLike> {
 export function MissionNavigator({ config }: { config: MissionConfig }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stages = useMissionStagesData(config);
+  const crew = useCrewStatusData(config);
   const videos = useVideoSegmentData(config);
   // A slow external video index must never delay navigation.
   const segments = useVideoClips(config).data ?? videos.data;
@@ -53,6 +55,7 @@ export function MissionNavigator({ config }: { config: MissionConfig }) {
       missionDurationSeconds: config.missionDurationSeconds,
       countdownSeconds: config.countdownSeconds,
       overlays: {
+        ...(crew.data && { crew: crew.data }),
         ...(stages.data && { stages: stages.data }),
         ...(segments && { videoSegments: segments }),
         ...(photos.data && { photos: photos.data }),
@@ -81,7 +84,17 @@ export function MissionNavigator({ config }: { config: MissionConfig }) {
       unsubscribe();
       renderer.destroy();
     };
-  }, [config, paper.data, ready, stages.data, segments, photos.data, toc.data, utterances.data]);
+  }, [
+    config,
+    paper.data,
+    ready,
+    stages.data,
+    crew.data,
+    segments,
+    photos.data,
+    toc.data,
+    utterances.data,
+  ]);
   return (
     <>
       <canvas

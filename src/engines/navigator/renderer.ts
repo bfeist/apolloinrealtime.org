@@ -77,6 +77,7 @@ export class NavigatorRenderer {
   private tier3StartSeconds = 0;
 
   private tier1Group: PaperGroup | null = null;
+  private surfaceLabels: PaperGroup | null = null;
   private tier1NavGroup: PaperGroup | null = null;
   private tier2Group: PaperGroup | null = null;
   private tier2NavGroup: PaperGroup | null = null;
@@ -143,6 +144,10 @@ export class NavigatorRenderer {
       this.tier3Group = new this.paper.Group();
       this.cursorGroup = new this.paper.Group();
       this.navCursorGroup = new this.paper.Group();
+      // Keep the short EVA labels legible above the dimming masks and GET cursor.
+      if (this.options.overlays?.stages?.stages.some((stage) => stage.name === "Lunar Surface")) {
+        this.surfaceLabels = new this.paper.Group();
+      }
 
       this.paper.view.onResize = (): void => {
         // The previous pointer belongs to the old canvas coordinate system.
@@ -201,6 +206,7 @@ export class NavigatorRenderer {
       this.tier3Group,
       this.cursorGroup,
       this.navCursorGroup,
+      this.surfaceLabels,
     ]) {
       group?.remove();
     }
@@ -524,10 +530,57 @@ export class NavigatorRenderer {
     group.addChild(line);
   }
 
+  /** Keep the bottom strip clear for film and photography ticks. */
+  private drawSurfaceOverview(
+    group: PaperGroup,
+    tier: TierLayout,
+    left: number,
+    right: number,
+    xFor: (seconds: number) => number,
+  ): void {
+    const top = tier.top + 0.5;
+    const height = tier.height * (1 - 1 / PHOTO_TICK_HEIGHT_DENOM) - 0.5;
+    const size = Math.min(11, height / 2, (right - left - 2) / 8);
+    const foreground = this.surfaceLabels ?? group;
+    const label = (content: string, x: number, y: number, color: string) => {
+      const text = new this.paper.PointText({
+        justification: "center",
+        fontFamily: FONT_FAMILY,
+        fontSize: size,
+        fontWeight: "bold",
+        fillColor: color,
+      });
+      text.content = content;
+      text.point = { x, y };
+      foreground.addChild(text);
+      return text;
+    };
+    const band = this.paper.Path.Rectangle(left, top, right - left, height);
+    band.fillColor = "#16374a";
+    group.addChild(band);
+    label("Lunar Surface", (left + right) / 2, top + height * 0.42, "#e1f5ff");
+    for (const entry of this.options.overlays?.crew?.entries ?? []) {
+      if (!entry.surfaceEva) continue;
+      const start = xFor(entry.startSeconds);
+      const end = xFor(entry.endSeconds);
+      if (start < left || end > right || end <= start) continue;
+      const bar = this.paper.Path.Rectangle(start, top + height - 1.5, end - start, 1.5);
+      bar.fillColor = "#ffc688";
+      foreground.addChild(bar);
+      const center = (start + end) / 2;
+      const text = label(`EVA ${entry.surfaceEva}`, center, top + height * 0.86, "#ffc688");
+      // Reserve one third of the surface span per moonwalk.
+      if (text.bounds.width + 4 > (right - left) / 3) text.content = entry.surfaceEva;
+      const half = text.bounds.width / 2;
+      text.point = { x: Math.max(left + half, Math.min(right - half, center)), y: text.point.y };
+    }
+  }
+
   /** Draw all three levels against their current zoom-window anchors. */
   private drawTierOverlays(layout: NavigatorLayout, tier2StartSeconds: number): void {
     const { overlays } = this.options;
     if (!overlays) return;
+    this.surfaceLabels?.removeChildren();
     const levels: [PaperGroup | null, TierLayout, number, NavigatorTier][] = [
       [this.tier1Group, layout.tier1, -layout.countdownSeconds, 1],
       [this.tier2Group, layout.tier2, tier2StartSeconds, 2],
@@ -573,10 +626,14 @@ export class NavigatorRenderer {
       for (const stage of overlays.stages?.stages ?? []) {
         if (stage.seconds > end || stage.endSeconds < start) continue;
         const x = Math.max(tier.left + 1, xFor(stage.seconds));
+        const stageRight = Math.min(right - 2, xFor(stage.endSeconds));
+        if (level === 1 && stage.name === "Lunar Surface" && stageRight > x + 2) {
+          this.drawSurfaceOverview(group, tier, x, stageRight, xFor);
+          continue;
+        }
         const rowBottom = tier.top + tier.height / (level === 3 ? 3 : 2);
         if (stage.seconds >= start)
           this.addLine(group, x, tier.top, rowBottom, NAVIGATOR_COLORS.overlayStageStroke);
-        const stageRight = Math.min(right - 2, xFor(stage.endSeconds));
         this.addLabel(
           group,
           stage.name,
@@ -617,7 +674,7 @@ export class NavigatorRenderer {
       let eventIndex = 0;
       const labelEnds = [tier.left, tier.left];
       for (const entry of overlays.toc?.entries ?? []) {
-        const row = eventIndex++ % 2;
+        const row = level === 2 ? 0 : eventIndex++ % 2;
         if (entry.seconds < start || entry.seconds > end) continue;
         const x = xFor(entry.seconds);
         const top =
