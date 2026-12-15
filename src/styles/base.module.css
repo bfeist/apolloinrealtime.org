@@ -192,16 +192,23 @@
   overflow: hidden;
   position: relative;
 }
-.missionStill {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.missionVideoEmblem {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(32%, 176px);
+  height: min(40%, 176px);
+  object-fit: contain;
+  opacity: 0.4;
+  pointer-events: none;
 }
 
 body[data-mission="15"] .airtDashboardOverlay {
-  inset: auto 0 0;
-  max-height: 100%;
-  background: rgb(8 10 14 / 85%);
+  inset: 0;
+}
+
+.missionVideoEmblem ~ .airtDashboardOverlay {
+  background: transparent;
 }
 
 .airtMonitorTop {

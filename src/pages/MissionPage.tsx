@@ -98,6 +98,10 @@ function MissionExperience({ config }: { config: MissionConfig }) {
         : false,
   );
   const dashboardVisible = override ?? (!searchVisible && !inVideo);
+  const videoEmblem =
+    config.id === "15" && !inVideo ? (
+      <img className={layout.missionVideoEmblem} src="/15/img/insignia.png" alt="" />
+    ) : null;
   const [opened, setOpened] = useState<RightTab[]>([rightTab]);
   if (!opened.includes(rightTab)) setOpened([...opened, rightTab]);
   useEffect(() => {
@@ -150,13 +154,7 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                 className={cx(layout.airtMonitor, layout.airtMonitorTop)}
                 data-testid="mission-monitor"
               >
-                {config.id === "15" && !inVideo && (
-                  <img
-                    className={layout.missionStill}
-                    src="/15/img/AS15-88-11866.webp"
-                    alt="Apollo 15 at Hadley–Apennine, NASA AS15-88-11866"
-                  />
-                )}
+                {videoEmblem}
                 {config.videoRoot ? (
                   <HostedVideo
                     root={config.videoRoot}

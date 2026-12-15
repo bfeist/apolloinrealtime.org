@@ -18,9 +18,10 @@ their existing URLs.
 The registry in [missions/index.ts](missions/index.ts) supplies both the
 Vite HTML entries and client routes. Apollo 15 starts on Mission Control and
 Transcript. Its feature flags disable commentary and telemetry. During gaps
-in footage the cover (NASA AS15-88-11866, Project Apollo Archive) returns
-behind the dashboard. The separate Photography tab follows GET using the
-shared photo index. Apollo 15 flight IDs already include the AS15 prefix.
+in footage the monitor shows a faded, centered mission insignia behind the
+status readouts. The dashboard spans the video monitor. The separate Photography tab
+follows GET using the shared photo index. Apollo 15 flight IDs already include
+the AS15 prefix.
 An empty filename selects the same supporting image layout as Apollo 17.
 The mission patch is the
 [NASA insignia](https://commons.wikimedia.org/wiki/File:Apollo_15-insignia.png).

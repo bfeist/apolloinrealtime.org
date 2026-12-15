@@ -92,7 +92,8 @@
 }
 .error {
   position: absolute;
-  inset: 0 0 auto;
+  inset: auto 0 0;
+  z-index: calc(var(--airt-z-overlay) + 1);
   padding: 4px;
   display: flex;
   justify-content: center;
