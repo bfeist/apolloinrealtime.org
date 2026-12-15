@@ -9,7 +9,7 @@ const landingMeta: MissionMeta = {
   title: "Apollo in Real Time",
   description:
     "A real-time interactive journey through the Apollo missions. Relive every moment as it occurred.",
-  ogImage: "https://apolloinrealtime.org/img/screenshot.jpg",
+  ogImage: "https://apolloinrealtime.org/img/screenshot.jpg?v=four-missions",
   ogUrl: "https://apolloinrealtime.org/",
   fbAppId: "2942541712463314",
 };

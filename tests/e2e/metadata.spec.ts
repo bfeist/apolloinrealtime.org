@@ -10,7 +10,8 @@ async function expectMetadata(page: Page, config?: MissionConfig) {
     config?.meta.description ??
     "A real-time interactive journey through the Apollo missions. Relive every moment as it occurred.";
   const canonical = config?.meta.ogUrl ?? "https://apolloinrealtime.org/";
-  const image = config?.meta.ogImage ?? "https://apolloinrealtime.org/img/screenshot.jpg";
+  const image =
+    config?.meta.ogImage ?? "https://apolloinrealtime.org/img/screenshot.jpg?v=four-missions";
   await expect(page).toHaveTitle(title);
   await expect(page.locator("head title")).toHaveCount(1);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description);
@@ -25,7 +26,8 @@ async function expectMetadata(page: Page, config?: MissionConfig) {
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", canonical);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", canonical);
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", image);
-  const preview = await page.request.get(new URL(image).pathname);
+  const { pathname, search } = new URL(image);
+  const preview = await page.request.get(`${pathname}${search}`);
   expect(preview.ok()).toBe(true);
   expect(preview.headers()["content-type"]).toMatch(/^image\//);
   await expect(page.locator('meta[property="fb:app_id"]')).toHaveAttribute(
