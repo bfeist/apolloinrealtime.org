@@ -4,6 +4,7 @@ export const a15Config: MissionConfig = {
   name: "Apollo 15",
   stopCache: false,
   mediaRoot: "https://media.apolloinrealtime.org/A15",
+  videoRoot: "https://video.apolloinrealtime.org/A15",
   fontLoaderDelay: 3,
   missionDurationSeconds: 1069165,
   countdownSeconds: 43667,
@@ -22,9 +23,11 @@ export const a15Config: MissionConfig = {
   },
   splash: {
     tagline: "The first lunar rover at Hadley–Apennine.",
-    description: "Listen to the original Mission Control recordings.",
+    description:
+      "Watch the mission with the original space-to-ground and Mission Control recordings.",
     year: "1971",
     included: [
+      "Synchronized film and television with multiple camera angles",
       "Mission Control audio and waveforms",
       "Searchable channel transcripts",
       "Mission milestones and crew status",
@@ -33,12 +36,12 @@ export const a15Config: MissionConfig = {
   meta: {
     title: "Apollo 15 in Real Time",
     description:
-      "Explore the Apollo 15 mission through synchronized Mission Control recordings, transcripts and milestones.",
+      "Watch Apollo 15 from multiple camera angles with synchronized space-to-ground audio, Mission Control recordings, photographs and transcripts.",
     ogImage: "https://apolloinrealtime.org/15/img/AS15-88-11866.webp",
     ogUrl: "https://apolloinrealtime.org/15/",
     fbAppId: "2942541712463314",
   },
-  features: { mocrviz: true, audioOnly: true },
+  features: { mocrviz: true, telemetry: false, commentary: false },
   head: {
     paperVariant: "dev",
     includeYouTubeIframeApi: false,

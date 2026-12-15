@@ -1,5 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import * as fetchers from "./dataFetchers.js";
+import { buildVideoCoverage, type VideoClip } from "../data/videoClips.js";
+import { useMissionStore } from "../store/missionStore.js";
 
 // Query keys include mission identity, so navigation cannot reuse another mission's data.
 export function useUtteranceData(config: MissionConfig) {
@@ -17,7 +19,7 @@ export function useTocData(config: MissionConfig) {
 export function useCommentaryData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "commentary"],
-    enabled: !config.features?.audioOnly,
+    enabled: config.features?.commentary !== false,
     queryFn: () => fetchers.fetchCommentaryData(config),
   });
 }
@@ -42,7 +44,7 @@ export function useCrewStatusData(config: MissionConfig) {
 export function useTelemetryData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "telemetry"],
-    enabled: !config.features?.audioOnly,
+    enabled: config.features?.telemetry !== false,
     queryFn: () => fetchers.fetchTelemetryData(config),
   });
 }
@@ -61,7 +63,24 @@ export function useVideoUrlData(config: MissionConfig) {
 export function useVideoSegmentData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "videoSegment"],
-    enabled: !config.features?.audioOnly,
+    enabled: !config.videoRoot,
     queryFn: () => fetchers.fetchVideoSegmentData(config),
+  });
+}
+
+function videoIndex(clips: VideoClip[]) {
+  return { clips, ...buildVideoCoverage(clips) };
+}
+function footageOnly(clips: VideoClip[]) {
+  return videoIndex(clips.filter((clip) => !clip.simulation));
+}
+export function useVideoClips(config: MissionConfig) {
+  const include = useMissionStore((s) => s.includeSimulations);
+  const root = config.videoRoot;
+  return useQuery({
+    queryKey: ["mission", config.id, "clips", root],
+    enabled: !!root,
+    queryFn: ({ signal }) => fetchers.fetchVideoClips(root ?? "", signal),
+    select: include ? videoIndex : footageOnly,
   });
 }

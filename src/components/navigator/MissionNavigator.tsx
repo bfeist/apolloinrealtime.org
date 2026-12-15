@@ -5,6 +5,7 @@ import { useMissionStore } from "../../store/missionStore.js";
 import {
   useMissionStagesData,
   useVideoSegmentData,
+  useVideoClips,
   usePhotoData,
   useTocData,
   useUtteranceData,
@@ -34,6 +35,8 @@ export function MissionNavigator({ config }: { config: MissionConfig }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stages = useMissionStagesData(config);
   const videos = useVideoSegmentData(config);
+  // A slow external video index must never delay navigation.
+  const segments = useVideoClips(config).data ?? videos.data;
   const photos = usePhotoData(config);
   const toc = useTocData(config);
   const utterances = useUtteranceData(config);
@@ -51,7 +54,7 @@ export function MissionNavigator({ config }: { config: MissionConfig }) {
       countdownSeconds: config.countdownSeconds,
       overlays: {
         ...(stages.data && { stages: stages.data }),
-        ...(videos.data && { videoSegments: videos.data }),
+        ...(segments && { videoSegments: segments }),
         ...(photos.data && { photos: photos.data }),
         ...(toc.data && { toc: toc.data }),
         ...(utterances.data && { utterances: utterances.data }),
@@ -78,7 +81,7 @@ export function MissionNavigator({ config }: { config: MissionConfig }) {
       unsubscribe();
       renderer.destroy();
     };
-  }, [config, paper.data, ready, stages.data, videos.data, photos.data, toc.data, utterances.data]);
+  }, [config, paper.data, ready, stages.data, segments, photos.data, toc.data, utterances.data]);
   return (
     <>
       <canvas

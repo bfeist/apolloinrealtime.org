@@ -1,6 +1,8 @@
 import sirv from "sirv";
 import react from "@vitejs/plugin-react";
-import { readFile } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { readFile, stat } from "node:fs/promises";
+import { pipeline } from "node:stream";
 import { resolve } from "node:path";
 import { defineConfig, normalizePath, type Plugin } from "vite";
 import { pageHeadTags } from "./src/app/pageMetadata.js";
@@ -68,6 +70,40 @@ const stagedMedia = (): Plugin => ({
   name: "staged-apollo-media",
   apply: (_, env) => env.command === "serve" && env.mode === "staged",
   configureServer(server) {
+    const videoRoot =
+      process.env["AIRT_A15_VIDEO"] ?? "N:/Projects/Apollo/video.apolloinrealtime.org/A15";
+    // Native players request open-ended ranges and cancel them on a seek.
+    // Close the SMB read with the response, including on canceled requests.
+    server.middlewares.use("/staged/video/A15", async (req, res) => {
+      const name = req.url?.split("?")[0]?.slice(1) ?? "";
+      if (!/^(?:videoClips(?:-no-simulations)?\.json|[\w-]+\.mp4)$/.test(name)) {
+        res.writeHead(404).end();
+        return;
+      }
+      const file = resolve(videoRoot, name);
+      const info = await stat(file).catch(() => null);
+      if (!info?.isFile()) {
+        res.writeHead(404).end();
+        return;
+      }
+      const { size } = info;
+      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+      const start = !range ? 0 : range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+      const end = range?.[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+      if (start > end) {
+        res.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
+        return;
+      }
+      res.setHeader("Content-Type", name.endsWith(".mp4") ? "video/mp4" : "application/json");
+      res.setHeader("Accept-Ranges", "bytes");
+      res.setHeader("Content-Length", end - start + 1);
+      if (range) {
+        res.statusCode = 206;
+        res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
+      }
+      if (req.method === "HEAD") res.end();
+      else if (!res.destroyed) pipeline(createReadStream(file, { start, end }), res, () => {});
+    });
     const images = sirv(
       process.env["AIRT_A15_IMAGES"] ?? "N:/Projects/Apollo/media.apolloinrealtime.org/A15/images",
       { dev: true, extensions: [] },

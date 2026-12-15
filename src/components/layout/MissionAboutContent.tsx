@@ -1,5 +1,22 @@
 import { A17_AWWWARDS_NOMINEE, A17_WEBBY_AWARD } from "../../app/a17AwardImages.js";
 import styles from "../../styles/base.module.css";
+import controls from "../../styles/controls.module.css";
+import { useMissionStore } from "../../store/missionStore.js";
+
+function SimulationPreference() {
+  const include = useMissionStore((s) => s.includeSimulations);
+  return (
+    <button
+      type="button"
+      className={controls.airtAppTab}
+      onClick={() => {
+        useMissionStore.getState().setIncludeSimulations(!include);
+      }}
+    >
+      {include ? "Hide simulations" : "Show simulations"}
+    </button>
+  );
+}
 
 /** Historical help and credits retain each mission's original wording and markup. */
 export function MissionAboutContent({ config }: { config: MissionConfig }) {
@@ -13,6 +30,18 @@ export function MissionAboutContent({ config }: { config: MissionConfig }) {
         <>
           <div className={styles.missionAboutIntro}>
             <h2>Apollo 15 in Real Time</h2>
+            <h3>Watching mission footage</h3>
+            <p>
+              Blue bars along the bottom of each timeline mark video. Brighter stretches have
+              several views. At liftoff, choose one of eight cameras or the TV broadcast. Press
+              Split to watch two angles together. Select a picture, then choose the camera to show
+              there.
+            </p>
+            <p>
+              Broadcast reconstructions are labeled SIMULATION. You can leave them out of playback
+              and the timeline for this visit.
+            </p>
+            <SimulationPreference />
             <h3>Listening to Mission Control</h3>
             <p>
               Select a channel and press Play. Choose a milestone or enter a Ground Elapsed Time to

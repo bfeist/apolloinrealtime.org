@@ -13,24 +13,10 @@
   font-size: 11px;
   box-sizing: border-box;
 }
-/* The 58-row activity plot leaves less room below it on short screens.
-   Let the host scroll to the consoles instead of clipping the lower seats. */
-@media (min-width: 701px) {
-  body[data-mission="15"] .mocrvizPanel {
-    min-height: 700px;
-  }
-  body[data-mission="15"] .mocrvizBottom {
-    grid-template-columns: minmax(260px, 49%) minmax(0, 1fr);
-  }
-  body[data-mission="15"] .mocrvizRoom {
-    max-width: 450px;
-  }
-}
-
 .mocrvizPanel[hidden] {
   display: none;
 }
-.mocrvizPanel button {
+:where(.mocrvizPanel) button {
   font: inherit;
   cursor: pointer;
 }
@@ -49,19 +35,31 @@
   grid-template-columns: minmax(340px, 450px) minmax(0, 1fr);
   gap: 5px;
   flex: 1;
+  /* Allow the transcript to scroll within the space below the timeline. */
   min-height: 0;
 }
 .mocrvizControls {
   min-width: 0;
 }
 @media (min-width: 701px) {
-  /* The 58 voice tracks need a taller canvas. Let the host scroll on
-     short screens, keeping the room controls and transcript reachable. */
-  .mocrvizPanel.apollo15 {
-    min-height: 700px;
-  }
   .apollo15 .mocrvizBottom {
-    grid-template-columns: min(53%, 450px) minmax(0, 1fr);
+    grid-template-columns: minmax(260px, 49%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  /* Keep scrolling local to the room controls on shorter monitors. */
+  .apollo15 .mocrvizControls {
+    overflow: auto;
+  }
+  .apollo15 .mocrvizRoom {
+    max-width: 450px;
+  }
+  .apollo15 .mocrvizTranscript {
+    min-height: 0;
+  }
+}
+@media (min-width: 701px) and (max-height: 950px) {
+  .apollo15 .mocrvizRoom {
+    max-width: 240px;
   }
 }
 .mocrvizRoom {
@@ -114,36 +112,28 @@
 .mocrvizChannelDescription {
   color: #999;
 }
-.mocrvizChannelDetails summary {
+.apollo15 .mocrvizControllerDetails {
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mocrvizChannelHeading {
+  margin: 4px 5px 2px;
   color: #aebac2;
-  cursor: pointer;
-  margin-bottom: 7px;
+  font: inherit;
+  font-weight: bold;
 }
 .mocrvizPanel .mocrvizChannelGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
-  gap: 3px;
+  grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+  gap: 2px;
+  margin: 0 5px 1px;
 }
 .mocrvizPanel .mocrvizChannel {
   min-width: 0;
-  padding: 4px 2px;
-  background: #242424;
-  color: #999;
-  border: 1px solid #333;
-  border-radius: 2px;
-  font-size: 9px;
-  overflow-wrap: anywhere;
-}
-.mocrvizPanel .mocrvizChannel.isSpeaking {
-  color: #eee;
-  background: #414141;
-}
-.mocrvizPanel .mocrvizChannel.isActive,
-.mocrvizPanel .mocrvizChannel.isHovered,
-.mocrvizPanel .mocrvizChannel:hover {
-  background: #7cb7e0;
-  color: #000;
-  border-color: #7cb7e0;
+  padding-inline-end: 1px;
+  font-size: 10px;
 }
 .mocrvizTranscriptPanel {
   display: flex;
@@ -310,22 +300,23 @@
 }
 .mocrvizPanel .mocrvizUtterance {
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: 6px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--airt-sp-3);
   width: 100%;
   border: 0;
-  border-bottom: 1px solid #191919;
   border-radius: 0;
-  padding: 6px 4px;
+  padding: var(--airt-transcript-cell-padding);
   text-align: left;
   color: #aaa;
   background: transparent;
-  font-size: 10px;
-  line-height: 1.45;
+  font: var(--airt-font-transcript);
 }
 .mocrvizUtterance time {
   color: #7e8c95;
   white-space: nowrap;
+}
+.mocrvizUtterance span {
+  overflow-wrap: anywhere;
 }
 .mocrvizPanel .mocrvizUtterance.isActive {
   background: #214557;
@@ -376,5 +367,13 @@
   .mocrvizTranscriptPanel {
     height: auto;
     flex: none;
+  }
+  .mocrvizPanel .mocrvizChannel {
+    min-height: 32px;
+    padding-inline-end: 2px;
+    font-size: 11px;
+  }
+  .mocrvizPanel .mocrvizChannelGrid {
+    grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
   }
 }

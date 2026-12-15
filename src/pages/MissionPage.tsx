@@ -6,6 +6,7 @@ import { MissionSplash } from "../components/layout/MissionSplash.js";
 import { MissionDialogs } from "../components/layout/MissionDialogs.js";
 import { TransportControls } from "../components/layout/TransportControls.js";
 import { MissionVideo } from "../components/video/MissionVideo.js";
+import { HostedVideo } from "../components/video/HostedVideo.js";
 import { MissionAudio } from "../components/audio/MissionAudio.js";
 import { TranscriptPanel } from "../components/transcript/index.js";
 import { TocPanel } from "../components/toc/index.js";
@@ -15,7 +16,7 @@ import { PhotoPanel } from "../components/photo/index.js";
 import { DashboardPanel } from "../components/dashboard/index.js";
 import { ChannelStrip } from "../components/mocrviz/ChannelStrip.js";
 import { useMissionStore, type RightTab } from "../store/missionStore.js";
-import { useVideoSegmentData } from "../api/useMissionData.js";
+import { useVideoClips, useVideoSegmentData } from "../api/useMissionData.js";
 import { findVideoSegmentIndex } from "../data/videoSegmentData.js";
 import { secondsToTimeStr } from "../shell/clock.js";
 import layout from "../styles/base.module.css";
@@ -65,8 +66,10 @@ export function MissionPage({ config }: { config: MissionConfig }) {
 
 /** Composition only: panels select data/time themselves rather than receiving every tick. */
 function MissionExperience({ config }: { config: MissionConfig }) {
-  const audioOnly = config.features?.audioOnly ?? false;
-  const tabs = audioOnly ? textTabs.filter((tab) => tab.id !== "commentary") : textTabs;
+  const tabs =
+    config.features?.commentary === false
+      ? textTabs.filter((tab) => tab.id !== "commentary")
+      : textTabs;
   const [splash, setSplash] = useState(() => window.location.search === "");
   const [about, setAbout] = useState(false);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
@@ -86,8 +89,13 @@ function MissionExperience({ config }: { config: MissionConfig }) {
   }, [splash, searchVisible]);
   const override = useMissionStore((s) => s.dashboardOverride);
   const videos = useVideoSegmentData(config);
+  const hosted = useVideoClips(config);
   const inVideo = useMissionStore((s) =>
-    videos.data ? findVideoSegmentIndex(videos.data, s.seconds) >= 0 : false,
+    hosted.data
+      ? hosted.data.union.some(({ start, end }) => start <= s.seconds && s.seconds < end)
+      : videos.data
+        ? findVideoSegmentIndex(videos.data, s.seconds) >= 0
+        : false,
   );
   const dashboardVisible = override ?? (!searchVisible && !inVideo);
   const [opened, setOpened] = useState<RightTab[]>([rightTab]);
@@ -137,21 +145,27 @@ function MissionExperience({ config }: { config: MissionConfig }) {
         <div className={layout.airtApp} role="application" aria-label={config.name} inert={splash}>
           <MissionHeader config={config} />
           <main className={layout.airtMain}>
-            <section
-              className={layout.airtLeft}
-              aria-label={
-                audioOnly ? "Mission status and transcript" : "Mission video and transcript"
-              }
-            >
+            <section className={layout.airtLeft} aria-label="Mission video and transcript">
               <div
                 className={cx(layout.airtMonitor, layout.airtMonitorTop)}
                 data-testid="mission-monitor"
               >
-                {audioOnly ? (
+                {config.id === "15" && !inVideo && (
                   <img
                     className={layout.missionStill}
                     src="/15/img/AS15-88-11866.webp"
                     alt="Apollo 15 at Hadley–Apennine, NASA AS15-88-11866"
+                  />
+                )}
+                {config.videoRoot ? (
+                  <HostedVideo
+                    root={config.videoRoot}
+                    clips={hosted.data?.clips}
+                    failed={hosted.isError}
+                    retry={() => {
+                      void hosted.refetch();
+                    }}
+                    hidden={splash || searchVisible}
                   />
                 ) : (
                   <MissionVideo config={config} />

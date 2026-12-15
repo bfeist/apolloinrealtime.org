@@ -143,10 +143,9 @@ test("a failed reel leaves the clock running and retry rejoins current GET", asy
 
 test("blocked playback offers a user gesture and preserves the mission clock", async ({ page }) => {
   await page.addInitScript(() => {
-    const original = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "play");
-    if (!original) throw new Error("Missing browser playback API");
-    HTMLMediaElement.prototype.play = function () {
-      Object.defineProperty(HTMLMediaElement.prototype, "play", original);
+    // The muted camera can start before the soundtrack. Block only the audio gesture.
+    HTMLAudioElement.prototype.play = function () {
+      Reflect.deleteProperty(HTMLAudioElement.prototype, "play");
       return Promise.reject(new DOMException("Gesture required", "NotAllowedError"));
     };
   });

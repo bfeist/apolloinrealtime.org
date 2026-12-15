@@ -10,9 +10,10 @@ import { SeekTimestamp } from "../transcript/SeekTimestamp.js";
 import { cx } from "../../styles/classNames.js";
 
 export function SearchPanel({ config }: { config: MissionConfig }) {
-  const label = config.features?.audioOnly
-    ? "Search transcript and photos"
-    : "Search transcript, commentary, photos";
+  const label =
+    config.features?.commentary === false
+      ? "Search transcript and photos"
+      : "Search transcript, commentary, photos";
   const utterances = useUtteranceData(config).data;
   const commentary = useCommentaryData(config).data;
   const photos = usePhotoData(config).data;

@@ -1,6 +1,61 @@
 import { expect, test } from "@playwright/test";
 import { timeStrToSeconds } from "../../src/shell/clock.js";
 
+test("Apollo 15 desktop channel rows fit and stay still on hover", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/15/?t=251:18:54&ch=22");
+  const additional = page.getByRole("region", { name: "Additional Mission Control channels" });
+  const lastChannel = additional.getByRole("button", { name: "HR2 VOX", exact: true });
+  await expect(lastChannel).toBeInViewport({ ratio: 1 });
+  const host = page.locator("#mocrviz-host");
+  expect(await host.evaluate((element) => element.scrollHeight - element.clientHeight)).toBe(0);
+
+  const initialTop = (await additional.boundingBox())?.y;
+  await additional.getByRole("button", { name: "MOCR DYN", exact: true }).hover();
+  const name = page.getByTestId("mocr-channel-name");
+  await expect(name).toHaveText("MOCR DYN");
+  expect((await additional.boundingBox())?.y).toBe(initialTop);
+  const description = page.getByTitle("Flight dynamics conference loop for FIDO, RETRO and GUIDO", {
+    exact: true,
+  });
+  await expect(description).toHaveCSS("text-overflow", "ellipsis");
+  expect(await description.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(
+    true,
+  );
+  await expect(lastChannel).toBeInViewport({ ratio: 1 });
+});
+
+test("Apollo 15 room controls cover every channel without a console marker", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/15/?t=000:00:36");
+  const additional = page.getByRole("region", { name: "Additional Mission Control channels" });
+  await expect(additional).toBeVisible();
+
+  const allIds = await page
+    .getByRole("region", { name: "Mission Control channels", exact: true })
+    .getByRole("button")
+    .evaluateAll((buttons) => buttons.map((button) => button.id.replace("btn-ch", "")));
+  const roomIds = await page
+    .getByTestId("mocr-console")
+    .evaluateAll((buttons) => buttons.map((button) => button.getAttribute("data-channel-id")));
+  const additionalIds = await additional
+    .getByRole("button")
+    .evaluateAll((buttons) => buttons.map((button) => button.getAttribute("data-channel-id")));
+  expect(additionalIds).toEqual(allIds.filter((id) => !roomIds.includes(id)));
+
+  const channel = additional.getByRole("button", { name: "HR2 VOX", exact: true });
+  await channel.click();
+  await expect(channel).toBeInViewport();
+  await expect(channel).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#btn-ch60")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Mission Control Audio Channel: HR2 VOX")).toBeVisible();
+
+  await additional.getByRole("button", { name: "GUIDO-R", exact: true }).click();
+  await expect(channel).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByTestId("mocr-audio")).toHaveAttribute("src", /_CH22\.mp3$/);
+  await expect(page.locator("#missionElapsedTime")).toHaveValue("000:00:36");
+});
+
 for (const [width, height] of [
   [1440, 900],
   [768, 1024],
@@ -62,6 +117,35 @@ test("Apollo 15 starts shared recovery timestamps at splashdown", async ({ page 
   const active = page.locator("#uttid2951153");
   await expect(active).toContainText("Splashdown. Mark splashdown.");
   await expect(active).toBeInViewport();
+});
+
+test("Apollo 15 can scroll the channel transcript independently", async ({ page }) => {
+  const transcript = Array.from({ length: 120 }, (_, second) => {
+    const minute = Math.floor(second / 60);
+    const seconds = String(second % 60).padStart(2, "0");
+    return `0000${String(minute)}${seconds}|Transcript line ${String(second)}`;
+  }).join("\n");
+  await page.route("**/transcripts/CH15_transcript.txt", (route) =>
+    route.fulfill({ contentType: "text/plain", body: transcript }),
+  );
+  await page.goto("/15/?t=000:00:36&ch=15");
+  const active = page.locator('[data-testid="mocr-utterance"][aria-current="true"]');
+  const host = page.locator("#mocrviz-host");
+  const transcriptTop = () => active.locator("..").evaluate((list) => list.scrollTop);
+
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await active.hover();
+    const before = await transcriptTop();
+    const hostBefore = await host.evaluate((element) => element.scrollTop);
+    await page.mouse.wheel(0, 160);
+    await expect.poll(transcriptTop).toBeGreaterThan(before);
+    await expect(host).toHaveJSProperty("scrollTop", hostBefore);
+  }
 });
 
 test("Apollo 15 About shows the tape archive and the complete transcript download", async ({

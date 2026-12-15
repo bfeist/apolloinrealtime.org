@@ -26,7 +26,7 @@ export function DashboardPanel({ config }: { config: MissionConfig }) {
   const telemetry = useTelemetryData(config);
   if (stages.isError || crew.isError || telemetry.isError)
     return <>failed to load dashboard data</>;
-  if (!stages.data || !crew.data || (!config.features?.audioOnly && !telemetry.data))
+  if (!stages.data || !crew.data || (config.features?.telemetry !== false && !telemetry.data))
     return <>Loading mission status...</>;
   const stage = stages.data.stages[findStageIndex(stages.data, seconds)];
   return (

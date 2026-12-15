@@ -1,5 +1,11 @@
 # Serving Apollo video with nginx
 
+The HLS example below covers the proposed legacy mission pilot. Apollo 15
+uses a [separate MP4 collection](../README.md#apollo-15-media) at `/A15/`.
+Its future video server must support cross-origin manifest reads, JSON and
+MP4 content types and byte-range seeking. The sample location below does
+not serve these paths.
+
 Start the [Apollo 13 pilot](08-self-hosted-video.md#apollo-13-pilot) with
 prepackaged static HLS on the existing InterServer machine. Do all encoding
 offline. Serve files directly from the staged media tree. The first question

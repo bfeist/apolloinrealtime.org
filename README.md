@@ -29,7 +29,7 @@ the story in the voices of the people who lived it.
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | **Apollo 11** | The first landing on the Moon. Follow the mission that carried Neil Armstrong, Buzz Aldrin, and Michael Collins from launch through humanity's first steps on another world and home again. | **[Relive 1969](https://apolloinrealtime.org/11/)** |
 | **Apollo 13** | The third lunar landing attempt became a fight to bring Jim Lovell, Jack Swigert, and Fred Haise safely home after an oxygen-tank explosion crippled their spacecraft.                      | **[Relive 1970](https://apolloinrealtime.org/13/)** |
-| **Apollo 15** | The first lunar rover. Listen to Mission Control as David Scott and James Irwin explore Hadley–Apennine while Alfred Worden orbits the Moon. | [Local preview](#apollo-15-media) |
+| **Apollo 15** | The first lunar rover. Watch the launch from nine angles and follow Scott and Irwin at Hadley–Apennine with the original mission audio. | [Local preview](#apollo-15-media) |
 | **Apollo 17** | The last Apollo landing on the Moon and the program's longest lunar-surface expedition, flown by Gene Cernan, Harrison Schmitt, and Ron Evans.                                              | **[Relive 1972](https://apolloinrealtime.org/17/)** |
 
 Start one minute before launch, join a mission in progress at its corresponding
@@ -101,11 +101,26 @@ The website ships its published indexes and mission assets from `public/`.
 
 ### Apollo 15 media
 
-Run `npm run dev:staged` to preview local Apollo 15 photographs, audio,
+Run `npm run dev:staged` to preview local Apollo 15 video, photographs, audio,
 waveforms, channel activity and transcripts before publishing. Under
 `N:/Projects/Apollo/media.apolloinrealtime.org/A15/`, the server reads
 `images` and `MOCR_audio`. Override those directories with `AIRT_A15_IMAGES`
 and `AIRT_A15_AUDIO`. Ordinary development and static builds use the public media host.
+
+Open [liftoff](http://localhost:5173/15/?t=000:00:00) and choose a camera
+or TV. Press **Split**, select a picture, then choose a camera for that side.
+Blue bars along the bottom of each navigator tier show footage. Overlapping
+views make the bars brighter. When footage runs out, the audio continues
+over Mission Status. Broadcast simulations are labeled and can be hidden
+under **How to explore**.
+
+The staged video directory is `N:/Projects/Apollo/video.apolloinrealtime.org/A15`.
+Set `AIRT_A15_VIDEO` to override that directory. Both JSON indexes and all
+294 MP4s sit directly inside it. Vite serves them under `/staged/video/A15/`
+with byte ranges. Ordinary development and builds default to
+`https://video.apolloinrealtime.org/A15/`. Set `VITE_VIDEO_ORIGIN` before
+starting Vite or building to change the origin without the mission suffix.
+The video collection stays outside Git and the build. Publishing it is separate.
 
 Open [a docking photograph](http://localhost:5173/15/?img=AS15-91-12329)
 or select Photography. The processing repository's `scripts/airt15/photos.py`

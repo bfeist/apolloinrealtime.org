@@ -1,0 +1,118 @@
+.host {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  color: var(--airt-fg-primary);
+  background: var(--airt-bg-monitor);
+  container-type: size;
+}
+.host[data-expanded="true"] {
+  position: fixed;
+  z-index: var(--airt-z-modal);
+}
+.panes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 2px;
+}
+.pane {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+}
+.panes[data-split="true"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.panes p {
+  place-self: center;
+}
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.panes[data-split="true"] .picture[aria-pressed="true"],
+.picture:focus-visible {
+  outline: 2px solid var(--airt-accent-hi);
+  outline-offset: -2px;
+}
+.simulation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--airt-bg-monitor);
+  color: var(--airt-fg-primary);
+  padding: 2px 6px;
+  font: var(--airt-fs-sm) var(--airt-font-oswald);
+  pointer-events: none;
+}
+.actions {
+  display: flex;
+  justify-content: end;
+  gap: 2px;
+}
+.cameras {
+  flex: 1;
+}
+.actions button {
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  height: auto;
+  padding: 3px 5px;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.cameras[data-numbered="true"] button {
+  padding-inline: 0;
+}
+.actions button[data-video-action] {
+  min-width: 32px;
+}
+.host:not(:has(.cameras)) .actions {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+@media (hover: hover) {
+  .host:not(:has(.cameras)):not(:hover, :focus-within) .actions {
+    opacity: 0;
+  }
+}
+.error {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background: var(--airt-bg-page);
+  color: var(--airt-fg-primary);
+  font: 14px var(--airt-font-oswald);
+}
+@container (width < 520px) {
+  .cameras button span {
+    display: none;
+  }
+  .actions button {
+    min-height: 30px;
+  }
+}
+@container (aspect-ratio < 1/1) {
+  .panes[data-split="true"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+}

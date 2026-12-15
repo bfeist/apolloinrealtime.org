@@ -1,5 +1,8 @@
 # Self-hosted video from overlapping Premiere sources
 
+Apollo 15 already uses [direct MP4 playback](../src/README.md) with a separate
+soundtrack. The following proposal concerns Apollo 11, 13 and 17.
+
 **Proposal.** Let viewers follow a camera through cuts in the original edit,
 watch two simultaneous views, or follow the edited sequence. Every view shares
 one mission clock and one soundtrack. Use the Premiere timelines to recover

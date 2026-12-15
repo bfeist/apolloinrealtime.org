@@ -16,6 +16,8 @@ interface MissionConfig {
   stopCache: boolean;
   /** Root URL of the media CDN (`cMediaCdnRoot`). KeyCDN variants stripped. */
   mediaRoot: string;
+  /** Directory containing videoClips.json and silent MP4s. Omit for YouTube. */
+  videoRoot?: string;
   /** LPI image mirror root (`cLPIImageRoot`). A13 only. */
   lpiImageRoot?: string;
   /** ALSJ image mirror root (`cALSJImageRoot`). A13 only. */
@@ -64,7 +66,7 @@ interface MissionConfig {
   splash: MissionSplashConfig;
 
   // --- Feature flags ---
-  /** Per-mission feature flags. Currently only `mocrviz` (typed MOCR audio panel). */
+  /** Per-mission feature flags. */
   features?: MissionFeatures;
 
   // --- HTML head ---
@@ -84,8 +86,9 @@ interface MissionSplashConfig {
 interface MissionFeatures {
   /** Mount the typed MOCRviz audio panel. True for A11/A13/A15. */
   mocrviz?: boolean;
-  /** Audio playback without mission video, telemetry or commentary. */
-  audioOnly?: boolean;
+  /** The legacy missions include both indexes by default. */
+  telemetry?: boolean;
+  commentary?: boolean;
 }
 
 /** Mission-specific meta tag values. Drives the shared head template. */

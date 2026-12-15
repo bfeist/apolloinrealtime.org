@@ -147,6 +147,8 @@ Inspect production with MOCR Audio open on both A11 and A13. Preserve:
   positions and catalog.
 - Selection through the room and channel controls, with a clear selected
   role and description.
+- Apollo 15 also shows a grid below the room for selectable channels without
+  a console marker.
 - Real audio waveform, current playhead, and seek behavior tied to mission
   GET and tape offsets.
 - Channel activity over time based on actual activity data.

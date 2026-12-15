@@ -22,6 +22,8 @@ interface MissionState {
   listenToProgramme: () => void;
   searchVisible: boolean;
   dashboardOverride: boolean | null;
+  includeSimulations: boolean;
+  setIncludeSimulations: (include: boolean) => void;
   initialize: (config: MissionConfig, search: string) => void;
   tick: () => void;
   seek: (seconds: number, photoId?: string) => void;
@@ -57,6 +59,10 @@ export const useMissionStore = create<MissionState>((set) => ({
   },
   searchVisible: false,
   dashboardOverride: null,
+  includeSimulations: true,
+  setIncludeSimulations: (includeSimulations) => {
+    set({ includeSimulations });
+  },
   initialize(config, search) {
     mission = config;
     const link = parseDeepLink(search);
@@ -83,14 +89,14 @@ export const useMissionStore = create<MissionState>((set) => ({
       seekRevision: 0,
       photoSeek: null,
       rightTab:
-        linkedChannel === null &&
-        (!config.features?.audioOnly || new URLSearchParams(search).get("img"))
+        linkedChannel === null && (config.id !== "15" || new URLSearchParams(search).get("img"))
           ? "photo"
           : "mocr",
       textTab: "transcript",
       selectedChannel: linkedChannel ?? catalog?.defaultChannel ?? null,
       listening: linkedChannel === null ? "programme" : "channel",
       searchVisible: false,
+      includeSimulations: true,
       dashboardOverride: null,
     });
   },

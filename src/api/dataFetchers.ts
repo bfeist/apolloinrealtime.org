@@ -9,6 +9,14 @@ import { loadTelemetryData } from "../data/telemetryData.js";
 import { loadOrbitData } from "../data/orbitData.js";
 import { loadVideoUrlData } from "../data/videoUrlData.js";
 import { loadVideoSegmentData } from "../data/videoSegmentData.js";
+import { parseVideoClips } from "../data/videoClips.js";
+
+export async function fetchVideoClips(root: string, signal: AbortSignal) {
+  const response = await fetch(`${root}/videoClips.json`, { signal });
+  if (!response.ok) throw new Error("Video index unavailable");
+  return parseVideoClips(await response.json());
+}
+
 export const fetchUtteranceData = (config: MissionConfig) => loadUtteranceData(`/${config.id}/`);
 export const fetchTocData = (config: MissionConfig) => loadTocData(`/${config.id}/`);
 export const fetchCommentaryData = (config: MissionConfig) => loadCommentaryData(`/${config.id}/`);

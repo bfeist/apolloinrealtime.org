@@ -1,5 +1,6 @@
 import { Activity, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styles from "./MocrvizPanel.module.css";
+import layout from "../../styles/base.module.css";
 import { cx } from "../../styles/classNames.js";
 import { findTapeForGet, recordingOrigin } from "../../data/tapeRangesData.js";
 import { channelsFor, type MissionChannels } from "./channels.js";
@@ -151,6 +152,37 @@ function MissionControl({
   const info = catalog.all.find((entry) => entry.id === displayChannel);
   const speaking = activity.at(seconds);
   const consoles = useMemo(() => consolesFor(mission), [mission]);
+  const otherChannels = useMemo(() => {
+    if (mission !== "15") return [];
+    const consoleChannels = new Set(consoles.map(({ id }) => id));
+    return catalog.available
+      .filter((id) => !consoleChannels.has(id))
+      .map((id) => catalog.all.find((entry) => entry.id === id))
+      .filter((entry) => entry !== undefined);
+  }, [catalog, consoles, mission]);
+
+  function channelButtonProps(id: number) {
+    return {
+      "aria-pressed": channel === id,
+      "data-hovered": hovered === id || undefined,
+      onClick: () => {
+        if (catalog.available.includes(id)) selectChannel(id);
+      },
+      onPointerEnter: () => {
+        hover(id);
+      },
+      onPointerLeave: () => {
+        hover(null);
+      },
+      onFocus: () => {
+        hover(id);
+      },
+      onBlur: () => {
+        hover(null);
+      },
+    };
+  }
+
   const failedAudio = !!audioError && audioError === audio.current?.src;
   const status = failedAudio
     ? "Audio could not be loaded. Select another channel or mission time."
@@ -233,29 +265,13 @@ function MissionControl({
                   )}
                   data-channel-id={id}
                   data-testid="mocr-console"
-                  data-hovered={hovered === id || undefined}
                   aria-label={`Channel ${String(id)}, ${entry?.label ?? label}`}
-                  aria-pressed={channel === id}
+                  {...channelButtonProps(id)}
                   title={`${entry?.label ?? label}: ${entry?.description ?? ""}`}
                   style={{
                     left: `${String((x / 746) * 100)}%`,
                     top: `${String(((y - 68) / 419) * 100)}%`,
                     width: `${String(((small ? 30 : 44) / 746) * 100)}%`,
-                  }}
-                  onClick={() => {
-                    if (catalog.available.includes(id)) selectChannel(id);
-                  }}
-                  onPointerEnter={() => {
-                    hover(id);
-                  }}
-                  onPointerLeave={() => {
-                    hover(null);
-                  }}
-                  onFocus={() => {
-                    hover(id);
-                  }}
-                  onBlur={() => {
-                    hover(null);
                   }}
                 >
                   {label}
@@ -263,12 +279,40 @@ function MissionControl({
               );
             })}
           </div>
-          <div className={styles.mocrvizControllerDetails}>
+          <div
+            className={styles.mocrvizControllerDetails}
+            title={mission === "15" ? info?.description : undefined}
+          >
             <span className={styles.mocrvizChannelName} data-testid="mocr-channel-name">
               {labels.get(displayChannel) ?? ""}
             </span>
             : <span className={styles.mocrvizChannelDescription}>{info?.description ?? ""}</span>
           </div>
+          {otherChannels.length > 0 && (
+            <section aria-label="Additional Mission Control channels">
+              <h3 className={styles.mocrvizChannelHeading}>Additional channels</h3>
+              <div className={styles.mocrvizChannelGrid}>
+                {otherChannels.map(({ id, label, description }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={cx(
+                      styles.mocrvizChannel,
+                      layout.thirtybtnChannel,
+                      channel === id && layout.isActive,
+                      speaking?.includes(id) && layout.isSpeaking,
+                      hovered === id && layout.isHovered,
+                    )}
+                    data-channel-id={id}
+                    title={`${label}: ${description}`}
+                    {...channelButtonProps(id)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
         </section>
         <ChannelTranscript
           key={`${mission}/${String(channel)}`}

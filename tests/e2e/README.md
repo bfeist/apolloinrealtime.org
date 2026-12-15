@@ -1,6 +1,6 @@
 # Browser verification
 
-Run `npm run test:e2e` to exercise the landing page and Apollo 11, 13, and 17.
+Run `npm run test:e2e` to exercise the landing page and Apollo 11, 13, 15 and 17.
 Playwright starts Vite or reuses the server on port 5173. Run a single file
 with `npx playwright test routing.spec.ts`. Use `npx playwright show-report`
 to inspect failures and their traces.
@@ -39,6 +39,14 @@ backgrounding, foregrounding and a network interruption. Verify desktop Safari
 separately from Playwright WebKit.
 
 ### Live recordings and sustained playback
+
+For Apollo 15 video, run `npm run dev:staged` with the
+[video and audio shares](../../README.md#apollo-15-media) mounted. In another
+terminal, set `$env:AIRT_LIVE_MEDIA = "1"` and run
+`npx playwright test apollo15-video --trace=off`. This uses installed Chrome
+for H.264 playback, checks every file with a range request, and measures
+camera sync against the soundtrack. Set `AIRT_VIDEO_SOAK_SECONDS` to extend
+the first sample of the 1,761-second EVA 2 clip (for example, 900).
 
 These opt-in runs use wall time. Disable tracing for long runs to avoid
 collecting hours of snapshots and media traffic.

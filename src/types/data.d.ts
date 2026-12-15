@@ -75,6 +75,8 @@ interface VideoSegment {
 
 interface VideoSegmentsData {
   readonly segments: readonly VideoSegment[];
+  /** Overlapping camera placements share a translucent timeline strip. */
+  readonly layered?: boolean;
 }
 
 // ── photoData ─────────────────────────────────────────────────────────────────

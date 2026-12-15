@@ -38,6 +38,12 @@ and `/{N}/MOCRviz/` are case-sensitive. Preserve photo identifiers, filenames,
 attribution, and source links. Do not add KeyCDN URLs or CDN-switching logic to
 the typed app.
 
+Apollo 15 uses the separate video root `https://video.apolloinrealtime.org/A15/`.
+The v1 manifest has `baseUrl: "./"` and bare MP4 filenames. Each file sits beside
+`videoClips.json`. The player filters the nine flagged simulations locally.
+`videoClips-no-simulations.json` is a verification reference. See the
+[local preview](../README.md#apollo-15-media) and [player contract](../src/README.md).
+
 ## Mission data processing
 
 [AIRT-data-processing](https://github.com/bfeist/AIRT-data-processing) preserves mission-specific inputs, editorial decisions, branch variants, and historical processing scripts. Its source manifests identify each archived file by source commit, path, and blob.

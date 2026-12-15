@@ -540,6 +540,11 @@ export class NavigatorRenderer {
       const right = tier.left + tier.width;
       const xFor = (seconds: number): number =>
         tier.left + (seconds - start) * tier.pixelsPerSecond;
+      // The Apollo 17 fill is #010047. Composite the same depth of blue per
+      // camera over black so overlapping footage becomes brighter.
+      const layer = overlays.videoSegments?.layered
+        ? new this.paper.Color(0, 0, 1, 71 / 255)
+        : null;
       for (const segment of overlays.videoSegments?.segments ?? []) {
         const left = Math.max(tier.left + 1, xFor(segment.startSeconds));
         const segmentRight = Math.min(right - 1, xFor(segment.endSeconds));
@@ -551,12 +556,17 @@ export class NavigatorRenderer {
           segmentRight - left,
           Math.max(1, height - 1),
         );
-        rect.fillColor = segment.extra
-          ? NAVIGATOR_COLORS.overlayVideo3dFill
-          : NAVIGATOR_COLORS.overlayVideoFill;
-        rect.strokeColor = segment.extra
-          ? NAVIGATOR_COLORS.overlayVideo3dStroke
-          : NAVIGATOR_COLORS.overlayVideoStroke;
+        if (layer) {
+          rect.fillColor = layer;
+          rect.strokeColor = NAVIGATOR_COLORS.overlayVideoStroke;
+        } else {
+          rect.fillColor = segment.extra
+            ? NAVIGATOR_COLORS.overlayVideo3dFill
+            : NAVIGATOR_COLORS.overlayVideoFill;
+          rect.strokeColor = segment.extra
+            ? NAVIGATOR_COLORS.overlayVideo3dStroke
+            : NAVIGATOR_COLORS.overlayVideoStroke;
+        }
         group.addChild(rect);
       }
       if (level > 1) this.drawTimeTicks(group, tier, start, end, layout, level);

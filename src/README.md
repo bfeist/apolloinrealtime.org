@@ -16,9 +16,9 @@ their existing URLs.
    and the effects that connect media or canvas engines to React.
 
 The registry in [missions/index.ts](missions/index.ts) supplies both the
-Vite HTML entries and client routes. Apollo 15 uses `features.audioOnly` to start
-on Mission Control and Transcript. It skips unavailable video, commentary and telemetry
-queries. The fixed cover (NASA AS15-88-11866, Project Apollo Archive) stays
+Vite HTML entries and client routes. Apollo 15 starts on Mission Control and
+Transcript. Its feature flags disable commentary and telemetry. During gaps
+in footage the cover (NASA AS15-88-11866, Project Apollo Archive) returns
 behind the dashboard. The separate Photography tab follows GET using the
 shared photo index. Apollo 15 flight IDs already include the AS15 prefix.
 An empty filename selects the same supporting image layout as Apollo 17.
@@ -39,6 +39,23 @@ a channel or following a valid channel link switches listening mode. Returning
 to the programme preserves the console selection. Only the active audio element
 plays while the other cues the next cut. The MOCR panel still drives its own
 audio for Apollo 11 and 13.
+
+Setting `videoRoot` selects [HostedVideo](components/video/HostedVideo.tsx)
+in place of the YouTube player. The [manifest adapter](data/videoClips.ts)
+validates `videoClips.json`. TanStack Query caches the full collection and
+derives the current selection using the simulation preference in Zustand.
+The dashboard follows the union of the selected intervals. The navigator
+draws the original overlapping placements on each tier.
+
+Each [camera](components/video/clipPlayback.ts) subscribes to fractional GET.
+It is active for `start <= GET < end` and seeks to
+`offset + (GET - start) * rate`. At the current 1× mission speed, the native
+playback rate is the clip rate. Explicit seeks and pauses cue the exact
+position. During playback, correct drift above 180 ms at most once a second
+when the camera is ready. Muted players release their sources when hidden
+or replaced. A failed camera can retry independently of the soundtrack.
+The first real camera by start time wins ties against simulations. Manual
+choices persist while covered. Split view mounts at most two streams.
 
 For Apollo 15 the recording index gives each mapped channel its own coverage
 ranges and file offsets. Audio and waveform use the same origin, computed as

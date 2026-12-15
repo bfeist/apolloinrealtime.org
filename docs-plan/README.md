@@ -90,8 +90,11 @@ another. Future missions opt in only when real datasets are available.
   cleanup. Do not rebuild panels with DOM factories, legacy app scripts,
   jQuery, peaks.js, or legacy-global shims. Paper.js remains vendored for the
   navigator. Keep dependencies pinned and deploy only static HTML/CSS/JS.
-- `videoURLData.csv` describes media files; `videoSegmentData.csv` describes
-  actual footage intervals and controls dashboard visibility.
+- Apollo 11, 13 and 17 use `videoURLData.csv` for YouTube recordings and
+  `videoSegmentData.csv` for footage intervals. Apollo 15 uses
+  `A15/videoClips.json` for synchronized, silent MP4s with camera selection
+  and split view. The union of visible clips controls automatic dashboard
+  visibility. The navigator draws overlapping cameras separately.
 - The shell owns available space. Media aspect ratios cannot enlarge grid tracks;
   scrollable descendants use zero minimum sizes and the grid prevents content
   width from causing overflow.
@@ -103,7 +106,7 @@ another. Future missions opt in only when real datasets are available.
 - Preserve `/{11,13,17}/` routes, GET/channel links, media paths, metadata, and
   share previews. Keep one shared style system with explicit mission differences.
   The separate mobile apps, A13 `spacecraft_dev`, and A17 `nominee` remain retired.
-- Apollo 8, 9, 10, 12, 14, 15, and 16 are separate future work. Additional missions
+- Apollo 8, 9, 10, 12, 14, and 16 are separate future work. Additional missions
   require real datasets and recordings; pipeline modernization is also separate.
 - Vite route normalization applies only to application routes. Development
   endpoints such as `/@vite/client` must survive.
