@@ -1,5 +1,6 @@
 import sirv from "sirv";
 import react from "@vitejs/plugin-react";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { createReadStream } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { pipeline } from "node:stream";
@@ -65,6 +66,38 @@ const trailingSlashRedirect = (): Plugin => ({
   },
 });
 
+// Native players cancel open-ended byte ranges on each seek. Close the SMB
+// file with the response so replacing a reel cannot leave a stale stream open.
+async function streamStagedFile(
+  req: IncomingMessage,
+  res: ServerResponse,
+  file: string,
+  contentType: string,
+) {
+  const info = await stat(file).catch(() => null);
+  if (!info?.isFile()) {
+    res.writeHead(404).end();
+    return;
+  }
+  const { size } = info;
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+  const start = !range ? 0 : range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range?.[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+  if (start > end) {
+    res.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
+    return;
+  }
+  res.setHeader("Content-Type", contentType);
+  res.setHeader("Accept-Ranges", "bytes");
+  res.setHeader("Content-Length", end - start + 1);
+  if (range) {
+    res.statusCode = 206;
+    res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
+  }
+  if (req.method === "HEAD") res.end();
+  else if (!res.destroyed) pipeline(createReadStream(file, { start, end }), res, () => {});
+}
+
 // Opt-in local playback, including byte-range seeking. Never bundle the media share.
 const stagedMedia = (): Plugin => ({
   name: "staged-apollo-media",
@@ -72,37 +105,18 @@ const stagedMedia = (): Plugin => ({
   configureServer(server) {
     const videoRoot =
       process.env["AIRT_A15_VIDEO"] ?? "N:/Projects/Apollo/video.apolloinrealtime.org/A15";
-    // Native players request open-ended ranges and cancel them on a seek.
-    // Close the SMB read with the response, including on canceled requests.
     server.middlewares.use("/staged/video/A15", async (req, res) => {
       const name = req.url?.split("?")[0]?.slice(1) ?? "";
       if (!/^(?:videoClips(?:-no-simulations)?\.json|[\w-]+\.mp4)$/.test(name)) {
         res.writeHead(404).end();
         return;
       }
-      const file = resolve(videoRoot, name);
-      const info = await stat(file).catch(() => null);
-      if (!info?.isFile()) {
-        res.writeHead(404).end();
-        return;
-      }
-      const { size } = info;
-      const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
-      const start = !range ? 0 : range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
-      const end = range?.[1] && range[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
-      if (start > end) {
-        res.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
-        return;
-      }
-      res.setHeader("Content-Type", name.endsWith(".mp4") ? "video/mp4" : "application/json");
-      res.setHeader("Accept-Ranges", "bytes");
-      res.setHeader("Content-Length", end - start + 1);
-      if (range) {
-        res.statusCode = 206;
-        res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
-      }
-      if (req.method === "HEAD") res.end();
-      else if (!res.destroyed) pipeline(createReadStream(file, { start, end }), res, () => {});
+      await streamStagedFile(
+        req,
+        res,
+        resolve(videoRoot, name),
+        name.endsWith(".mp4") ? "video/mp4" : "application/json",
+      );
     });
     const images = sirv(
       process.env["AIRT_A15_IMAGES"] ?? "N:/Projects/Apollo/media.apolloinrealtime.org/A15/images",
@@ -122,16 +136,15 @@ const stagedMedia = (): Plugin => ({
     const root =
       process.env["AIRT_A15_AUDIO"] ??
       "N:/Projects/Apollo/media.apolloinrealtime.org/A15/MOCR_audio";
-    const sg = sirv(process.env["AIRT_A15_SG_AUDIO"] ?? resolve(root, "../SG_audio"), {
-      dev: true,
-      extensions: [],
-    });
-    server.middlewares.use("/staged/A15/SG_audio", (req, res) => {
-      if (!/^\/[a-zA-Z0-9_-]+\.mp3$/.test(req.url ?? "")) {
+    const sgRoot = process.env["AIRT_A15_SG_AUDIO"] ?? resolve(root, "../SG_audio");
+    server.middlewares.use("/staged/A15/SG_audio", async (req, res) => {
+      const name = req.url?.split("?")[0]?.slice(1) ?? "";
+      if (!/^[a-zA-Z0-9_-]+\.mp3$/.test(name)) {
         res.writeHead(404).end();
         return;
       }
-      sg(req, res);
+      res.setHeader("Cache-Control", "no-store");
+      await streamStagedFile(req, res, resolve(sgRoot, name), "audio/mpeg");
     });
     const serve = sirv(root, { dev: true, extensions: [] });
     server.middlewares.use("/staged/A15/MOCR_audio", (req, res) => {
