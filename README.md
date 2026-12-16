@@ -101,11 +101,25 @@ The website ships its published indexes and mission assets from `public/`.
 
 ### Apollo 15 media
 
-Run `npm run dev:staged` to preview local Apollo 15 video, photographs, audio,
+Run `npm run dev:staged` to preview local Apollo 15 video, photographs, terrain, audio,
 waveforms, channel activity and transcripts before publishing. Under
 `N:/Projects/Apollo/media.apolloinrealtime.org/A15/`, the server reads
-`images` and `MOCR_audio`. Override those directories with `AIRT_A15_IMAGES`
-and `AIRT_A15_AUDIO`. Ordinary development and static builds use the public media host.
+`images`, `surface` and `MOCR_audio`. Override those directories with `AIRT_A15_IMAGES`,
+`AIRT_A15_SURFACE` and `AIRT_A15_AUDIO`. Ordinary development and static builds use the public media host.
+
+Staged mode also serves Apollo 11 terrain and crew from the sibling
+`A11/surface` directory (override with `AIRT_A11_SURFACE`). Both surface
+folders include `horizon/results.json` and a regional height grid.
+
+Open [Tranquility Base](http://localhost:5173/11/?t=110:00:00&view=surface)
+or [Elbow Crater](http://localhost:5173/15/?t=122:17:00&view=surface)
+in a WebGL 2 browser. Use the mission timeline or GET field to move between
+moonwalks. Drag to orbit and use the wheel or pinch to zoom. On Apollo 11 the camera follows Armstrong after his descent. On Apollo 15 it follows
+Falcon until the rover appears, then follows the rover. Click or tap a vehicle
+or crew member to follow it. With the terrain focused, press Enter to cycle
+through visible objects or Escape to resume automatic tracking. Reset view
+also restores the original angle and zoom.
+Scott's marker has a red stripe and Irwin's has a white stripe.
 
 Open [liftoff](http://localhost:5173/15/?t=000:00:00) and choose a camera
 or TV. Press **Split**, select a picture, then choose a camera for that side.

@@ -57,6 +57,7 @@ export const a11Config: MissionConfig = {
   },
   features: {
     mocrviz: true,
+    surface: true,
   },
   head: {
     paperVariant: "min",

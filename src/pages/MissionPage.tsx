@@ -33,6 +33,7 @@ const SpacecraftPanel = lazy(() =>
   import("../components/spacecraft/index.js").then((m) => ({ default: m.SpacecraftPanel })),
 );
 const TraversePanel = lazy(() => import("../components/geosamples/TraversePanel.js"));
+const SurfacePanel = lazy(() => import("../components/surface/SurfacePanel.js"));
 const SamplesPanel = lazy(() =>
   import("../components/samples/index.js").then((m) => ({ default: m.SamplesPanel })),
 );
@@ -132,13 +133,15 @@ function MissionExperience({ config }: { config: MissionConfig }) {
       state.rightTab === "photo" && state.photoSeek?.seconds === state.seconds
         ? `&img=${encodeURIComponent(state.photoSeek.photoId)}`
         : "";
+    const view = state.rightTab === "surface" ? "&view=surface" : "";
     setShareUrl(
-      `${url.origin}/${config.id}/?t=${secondsToTimeStr(state.seconds)}${channel}${photo}`,
+      `${url.origin}/${config.id}/?t=${secondsToTimeStr(state.seconds)}${channel}${photo}${view}`,
     );
   };
   const rightTabs: { id: RightTab; label: string }[] = [
     { id: "photo", label: "Photography" },
     ...(config.features?.mocrviz ? [{ id: "mocr" as const, label: "Mission Control Audio" }] : []),
+    ...(config.features?.surface ? [{ id: "surface" as const, label: "Lunar Surface" }] : []),
     ...(config.id === "13" ? [{ id: "spacecraft" as const, label: "Spacecraft" }] : []),
     ...(config.samples ? [{ id: "samples" as const, label: "Astromaterial Samples" }] : []),
   ];
@@ -326,6 +329,11 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                     </Suspense>
                   )}
                 </div>
+                {config.features?.surface && rightTab === "surface" && (
+                  <Suspense fallback="Loading lunar surface…">
+                    <SurfacePanel config={config} />
+                  </Suspense>
+                )}
                 {config.id === "13" && (
                   <div
                     id="spacecraft-host"

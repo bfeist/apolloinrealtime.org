@@ -236,6 +236,8 @@ interface NavigatorRendererOptions {
    * target mission-time in seconds. Optional — omit for a read-only display.
    */
   onSeek?: (seconds: number) => void;
+  /** GET under the preview cursor, or null when the cursor disappears. */
+  onHover?: (seconds: number | null) => void;
   /**
    * Mission data arrays to render as overlays on top of the structural
    * skeleton. When absent the renderer draws tier borders, nav boxes, and

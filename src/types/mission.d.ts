@@ -86,6 +86,7 @@ interface MissionSplashConfig {
 interface MissionFeatures {
   /** Mount the typed MOCRviz audio panel. True for A11/A13/A15. */
   mocrviz?: boolean;
+  surface?: boolean;
   /** The legacy missions include both indexes by default. */
   telemetry?: boolean;
   commentary?: boolean;

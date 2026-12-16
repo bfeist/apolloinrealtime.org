@@ -51,6 +51,12 @@
   flex: 0 1 auto;
   white-space: nowrap;
 }
+@media (max-width: 360px) {
+  :global(body[data-mission="15"]) .airtAppTab {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
 .airtTab:is(:hover, :active, .isActive),
 .airtAppTab:is(:hover, :active, .isActive, .selected) {
   background-color: #7bbfd8;

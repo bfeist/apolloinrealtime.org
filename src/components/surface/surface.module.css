@@ -1,0 +1,93 @@
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  color: white;
+  background: var(--airt-bg-monitor);
+  font: 12px/1.45 var(--airt-font-mono);
+  scroll-margin-top: 48px;
+}
+.panel button {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  background: var(--airt-bg-surface-hi);
+  border: 1px solid var(--airt-border-hi);
+  border-radius: 3px;
+}
+.panel button:hover,
+.panel button:focus-visible {
+  border-color: var(--airt-accent-hi);
+  color: var(--airt-accent-hi);
+}
+.scene:not([hidden]) {
+  display: contents;
+}
+.message,
+.idle,
+.view {
+  flex: 1;
+  position: relative;
+}
+.message,
+.idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  gap: 6px;
+}
+.idle {
+  background-size: cover;
+  background-position: center;
+  text-shadow: 0 2px 3px black;
+}
+.idle p {
+  margin: 0;
+  font-size: 14px;
+}
+.terrain,
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.terrain {
+  cursor: grab;
+  touch-action: none;
+}
+.terrain:active {
+  cursor: grabbing;
+}
+.overlay,
+.warning {
+  pointer-events: none;
+}
+.warning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 6px 12px;
+  background: linear-gradient(115deg, #000d, #0008 75%, transparent);
+  text-shadow: 0 1px 3px #000;
+}
+.controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+.controls button {
+  width: 36px;
+  height: 36px;
+  font: 22px/1 var(--airt-font-sans);
+  background: #111c;
+}

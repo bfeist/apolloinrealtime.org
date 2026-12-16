@@ -118,6 +118,24 @@ const stagedMedia = (): Plugin => ({
         name.endsWith(".mp4") ? "video/mp4" : "application/json",
       );
     });
+    for (const mission of ["A11", "A15"]) {
+      const surface = sirv(
+        process.env[`AIRT_${mission}_SURFACE`] ??
+          `N:/Projects/Apollo/media.apolloinrealtime.org/${mission}/surface`,
+        { dev: true, extensions: [] },
+      );
+      server.middlewares.use(`/staged/${mission}/surface`, (req, res) => {
+        if (
+          !/^\/(?:(?:map|crew|rover)\.json|horizon\/(?:results\.json|(?:small|fine)\.i16\.gz)|(?:valley|detail)\/(?:overview|\d+_\d+)\.(?:jpg|u16))$/.test(
+            req.url ?? "",
+          )
+        ) {
+          res.writeHead(404).end();
+          return;
+        }
+        surface(req, res);
+      });
+    }
     const images = sirv(
       process.env["AIRT_A15_IMAGES"] ?? "N:/Projects/Apollo/media.apolloinrealtime.org/A15/images",
       { dev: true, extensions: [] },

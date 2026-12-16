@@ -349,7 +349,8 @@ describe("NavigatorRenderer", () => {
 
   it("clears hover when the pointer leaves the page", () => {
     const paper = makeFakePaper(A13.width, A13.height);
-    const renderer = new NavigatorRenderer(paper, A13);
+    const onHover = vi.fn();
+    const renderer = new NavigatorRenderer(paper, { ...A13, onHover });
     renderer.mount(CANVAS);
     paper.lastTool?.onMouseMove?.({ point: { x: 500, y: 5 } });
     expect(groupAt(paper, 6).children.length).toBeGreaterThan(0);
@@ -359,6 +360,7 @@ describe("NavigatorRenderer", () => {
     expect(listener).toBeTypeOf("function");
     listener?.({ relatedTarget: null } as MouseEvent);
 
+    expect(onHover).toHaveBeenLastCalledWith(null);
     expect(groupAt(paper, 6).children).toHaveLength(0);
   });
 
@@ -760,7 +762,13 @@ describe("navigator detail and zoom navigation", () => {
   it("hover redraws zoomed data, preserves the preview on clock ticks, and seeks the visible detail", () => {
     const paper = makeFakePaper(A13.width, A13.height);
     const onSeek = vi.fn();
-    const r = new NavigatorRenderer(paper, { ...A13, onSeek, overlays: { toc: makeToc() } });
+    const onHover = vi.fn();
+    const r = new NavigatorRenderer(paper, {
+      ...A13,
+      onSeek,
+      onHover,
+      overlays: { toc: makeToc() },
+    });
     r.mount(CANVAS);
     const layout = computeLayout(A13);
     const point = {
@@ -769,6 +777,7 @@ describe("navigator detail and zoom navigation", () => {
     };
     expect(labelsIn(paper, 4)).not.toContain("Orbit");
     paper.lastTool?.onMouseMove?.({ point });
+    expect(onHover).toHaveBeenLastCalledWith(expect.closeTo(7200, 4));
     expect(labelsIn(paper, 4)).toContain("Orbit");
     expect(labelsIn(paper, 4)).not.toContain("Launch");
     paper.lastTool?.onMouseMove?.({
@@ -776,8 +785,11 @@ describe("navigator detail and zoom navigation", () => {
     });
     r.render(1);
     expect(labelsIn(paper, 4)).toContain("Orbit");
+    expect(onHover).toHaveBeenLastCalledWith(expect.closeTo(7200, 4));
+    expect(onSeek).not.toHaveBeenCalled();
     paper.lastTool?.onMouseUp?.({ point: { x: layout.tier3.width / 2, y: layout.tier3.top + 5 } });
     expect(onSeek.mock.calls[0]?.[0]).toBeCloseTo(7200, 4);
+    expect(onHover).toHaveBeenLastCalledWith(null);
   });
 
   it("clamps clicks in the whole-mission margins to valid mission time", () => {

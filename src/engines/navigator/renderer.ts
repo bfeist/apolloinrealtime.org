@@ -224,7 +224,7 @@ export class NavigatorRenderer {
     this._project?.remove();
     this._project = null;
     this._view = null;
-    this.hoverPoint = null;
+    this.clearHover();
     this.mounted = false;
   }
 
@@ -260,6 +260,7 @@ export class NavigatorRenderer {
     this.drawCursor(layout, this.currentSeconds, this.cursorGroup, NAVIGATOR_COLORS.cursor, false);
     this.drawCursor(layout, hit.seconds, this.navCursorGroup, NAVIGATOR_COLORS.navCursor, true);
     this.paper.view.draw();
+    this.options.onHover?.(hit.seconds);
   }
 
   private handleMouseUp(point: { x: number; y: number }): void {
@@ -270,14 +271,20 @@ export class NavigatorRenderer {
       -layout.countdownSeconds,
       Math.min(layout.missionDurationSeconds, hit.seconds),
     );
-    this.hoverPoint = null;
+    this.clearHover();
+    this.navCursorGroup?.removeChildren();
     this.render(seconds);
     this.options.onSeek?.(seconds);
-    this.handleMouseLeave();
+  }
+
+  private clearHover(): void {
+    if (!this.hoverPoint) return;
+    this.hoverPoint = null;
+    this.options.onHover?.(null);
   }
 
   private handleMouseLeave(): void {
-    this.hoverPoint = null;
+    this.clearHover();
     this.navCursorGroup?.removeChildren();
     this.render(this.currentSeconds);
   }

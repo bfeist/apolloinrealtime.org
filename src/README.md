@@ -64,6 +64,64 @@ segment start GET minus offset in the retimed file. This keeps both aligned
 when a recording spans a break. Speech activity uses one-second bins measured
 from the first covered GET. See [local media preview](../README.md#apollo-15-media).
 
+## Apollo 11 and 15 lunar surface
+
+Only Apollo 11 and 15 enable `features.surface`. Apollo 11 uses the single
+crew status interval starting at GET 109:19:18, the On the Surface stage,
+and `A11/surface/{map,crew}.json`. Its detail layer includes the overview.
+Armstrong and Aldrin appear at the ladder and porch calls at 109:22:50
+and 109:40:27. The camera follows Armstrong by default. Eagle shares the
+generic lunar module model with Falcon. Apollo 17 awaits retiming.
+
+[Regional terrain](components/surface/horizon.ts) reads each site's
+`surface/horizon/results.json` and `small.i16.gz` (11) or `fine.i16.gz` (15).
+These come from `MISSION_DATA/<id>/catalog/horizon` and `.local/horizon/<id>`
+in AIRT-data-processing. The LOLA and SELENE regional heights extend the
+curved LROC foreground in a separate render pass. Missing regional data
+leaves the local terrain available with a warning.
+
+### Apollo 15
+
+[SurfacePanel](components/surface/SurfacePanel.tsx) uses the crew status
+index for the three surface EVAs and the stage index for landing and ascent.
+`&view=surface` restores the panel alongside GET and any selected listening
+channel. The panel follows the shared mission timeline and has no local seek controls.
+Hovering any navigator tier previews its cursor time on the surface alone.
+Leaving the navigator restores the current GET, including elapsed playback
+time. A click seeks the mission as usual.
+
+[Tracks](components/surface/tracks.ts) use the LROC reconstruction in
+`MISSION_DATA/15/catalog/surface/` in AIRT-data-processing. The app index
+`public/15/indexes/surfaceCrew.json` is a verbatim copy of `crew.json`
+from commit `f0f6d0e`. The rover and map manifest live under `A15/surface/`
+on the media host. All tracks already use GET seconds. The transcript and
+milestones supply descent cutoffs because the first fixes include time in
+Falcon. Each visible leg interpolates independently. Irwin has no timed EVA 2
+track. The orbit target defaults to Falcon until the rover is visible, then
+tracks the rover even when parked. A click or tap selects a marker to follow.
+The viewer retains the selection during timeline previews and temporarily
+uses the default target while the selected track is hidden. Moving the pivot
+preserves the chosen angle and zoom. Escape clears the selection, and Reset
+view also restores the original orbit.
+
+The lazy Three.js viewer uses east, up and south in metres. TanStack Query
+loads the valley overview and nearby LROC terrain and orthophoto tiles.
+The viewer loads 0.5 m imagery around the orbit target at every angle and
+zoom. Each tile refines the valley independently. Its 2 m elevation data blends
+back into the valley at exposed edges because the two LROC surveys differ by
+several metres. Beyond detailed coverage the viewer uses 1.2 m valley imagery
+locally and the overview out to the valley boundary. White dashed tracks and 3D markers sample the displayed
+terrain and share its depth buffer. Ground rings mark Falcon and the rover.
+Scott wears a red stripe and Irwin a white one. Only the compass and scale use
+the 2D overlay. Credit NASA/GSFC/Arizona
+State University, [LROC](https://lroc.im-ldi.com/featured_sites/apollo-15/temporal-traverse).
+
+The two vehicle GLBs in `public/15/models/` are simplified, vertex-colored
+versions of the Apollo 3D archive's SketchUp `rover.obj` and
+`lunarlandernofoil_carbajal.3ds`. Run [vehicles.mjs](../scripts/surface/vehicles.mjs)
+with Node to regenerate them. The procedural markers remain as loading and
+error fallbacks. Vehicle and crew symbols enlarge at valley scale for visibility.
+
 ## State and data are separate
 
 [`store/missionStore.ts`](store/missionStore.ts) holds the selected mission

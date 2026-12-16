@@ -5,11 +5,13 @@ import { missionElapsedToGet, missionGetToElapsed } from "../app/missionTime.js"
 import { timeIdToSeconds } from "../shell/clock.js";
 import { channelsFor } from "../components/mocrviz/channels.js";
 
-export type RightTab = "photo" | "mocr" | "spacecraft" | "samples";
+export type RightTab = "photo" | "mocr" | "spacecraft" | "samples" | "surface";
 export type TextTab = "transcript" | "toc" | "commentary";
 
 interface MissionState {
   seconds: number;
+  hoverSeconds: number | null;
+  setHoverSeconds: (seconds: number | null) => void;
   playing: boolean;
   realtime: boolean;
   muted: boolean;
@@ -45,6 +47,10 @@ const currentGet = (): number =>
   mission ? missionElapsedToGet(mission, clock.value) : clock.value;
 export const useMissionStore = create<MissionState>((set) => ({
   seconds: 0,
+  hoverSeconds: null,
+  setHoverSeconds(hoverSeconds) {
+    set((state) => (state.hoverSeconds === hoverSeconds ? state : { hoverSeconds }));
+  },
   playing: false,
   realtime: false,
   muted: false,
@@ -81,17 +87,19 @@ export const useMissionStore = create<MissionState>((set) => ({
     const catalog = channelsFor(config.id);
     const linkedChannel =
       link.channel !== null && catalog?.available.includes(link.channel) ? link.channel : null;
+    const params = new URLSearchParams(search);
+    const surface =
+      config.features?.surface && params.get("view") === "surface" && !params.get("img");
+    const showPhoto = linkedChannel === null && (config.id !== "15" || params.get("img"));
     set({
       seconds: currentGet(),
+      hoverSeconds: null,
       playing: false,
       realtime: link.seek?.kind === "rt",
       muted: false,
       seekRevision: 0,
       photoSeek: null,
-      rightTab:
-        linkedChannel === null && (config.id !== "15" || new URLSearchParams(search).get("img"))
-          ? "photo"
-          : "mocr",
+      rightTab: surface ? "surface" : showPhoto ? "photo" : "mocr",
       textTab: "transcript",
       selectedChannel: linkedChannel ?? catalog?.defaultChannel ?? null,
       listening: linkedChannel === null ? "programme" : "channel",

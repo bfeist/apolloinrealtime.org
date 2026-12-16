@@ -65,6 +65,10 @@ export function MissionNavigator({ config }: { config: MissionConfig }) {
       onSeek: (seconds) => {
         useMissionStore.getState().seek(seconds);
       },
+      onHover: (seconds) => {
+        const state = useMissionStore.getState();
+        if (state.rightTab === "surface" || seconds === null) state.setHoverSeconds(seconds);
+      },
     });
     try {
       renderer.mount(canvas.current);

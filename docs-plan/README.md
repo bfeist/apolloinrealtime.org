@@ -101,6 +101,13 @@ another. Future missions opt in only when real datasets are available.
 - MOCR audio, waveform, activity, room coordinates, and transcripts use the
   correct mission roots and original data. The faded 746×419 room image must be
   paired with its matching positions.
+- Apollo 11's Lunar Surface tab follows Armstrong and Aldrin at Tranquility
+  Base. Regional terrain extends to the horizon on Apollo 11 and 15.
+  Apollo 17's surface viewer remains disabled pending retiming.
+- Apollo 15's Lunar Surface tab tracks reconstructed moonwalks and rover
+  travel on LROC terrain at the current GET. The camera follows Falcon until
+  rover deployment, then the rover. Selecting a marker follows that object.
+  Irwin's second traverse lacks timing and is omitted.
 - MOCRviz, spacecraft, and samples are lazy right-column panels. Apollo 17
   biometrics use the shared GET inside the dashboard.
 - Preserve `/{11,13,17}/` routes, GET/channel links, media paths, metadata, and
