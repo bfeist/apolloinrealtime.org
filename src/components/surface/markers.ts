@@ -49,7 +49,7 @@ function roverHeading(frame: Frame) {
   return 0;
 }
 
-export function makeMarkers() {
+export function makeMarkers(landerYaw: number) {
   const group = new Group();
   const sun = new DirectionalLight(0xffffff, 2.3);
   sun.position.set(5, 7, 3);
@@ -181,7 +181,7 @@ export function makeMarkers() {
           up,
           Number.isFinite(normal.lengthSq()) ? normal.normalize() : up,
         );
-        if (name === "Rover") model.rotateY(roverHeading(frame));
+        model.rotateY(name === "Rover" ? roverHeading(frame) : landerYaw);
 
         // Conform the outline to the same surface as the feet and wheels.
         const ring = rings[name];
