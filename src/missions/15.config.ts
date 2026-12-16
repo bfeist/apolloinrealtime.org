@@ -2,6 +2,8 @@
 export const a15Config: MissionConfig = {
   id: "15",
   name: "Apollo 15",
+  samples: "traverse",
+  sampleMetadata: true,
   stopCache: false,
   mediaRoot: "https://media.apolloinrealtime.org/A15",
   videoRoot: "https://video.apolloinrealtime.org/A15",
@@ -31,6 +33,7 @@ export const a15Config: MissionConfig = {
       "Mission Control audio and waveforms",
       "Searchable channel transcripts",
       "Mission milestones and crew status",
+      "Lunar samples linked to crew bag announcements",
     ],
   },
   meta: {

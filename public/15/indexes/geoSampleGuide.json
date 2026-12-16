@@ -1,0 +1,232 @@
+{
+  "introduction": "On three moonwalks at Hadley–Apennine, Dave Scott and Jim Irwin sampled the slopes of Hadley Delta and the edge of Hadley Rille. At Spur Crater, Scott asked Irwin to make bag 196 a special one. It held the Genesis Rock, a piece of the Moon’s ancient crust.",
+  "catalogNote": "The mission inventory includes bag residues and unclassified records. The crew usually called out the small documented bag number. For example, bag 196 traveled inside sample collection bag (SCB) 3.",
+  "highlights": {
+    "15015": {
+      "name": "Glass-coated breccia",
+      "keywords": "window rock"
+    },
+    "15016": {
+      "name": "Seatbelt Basalt",
+      "keywords": "seat belt Rhysling"
+    },
+    "15017": {
+      "name": "Glass sphere",
+      "keywords": "aggie"
+    },
+    "15058": {
+      "name": "Jim’s pink rock",
+      "keywords": "Irwin ALSEP"
+    },
+    "15059": {
+      "name": "Black glass-coated breccia",
+      "keywords": "Irwin ALSEP"
+    },
+    "15415": {
+      "name": "Genesis Rock",
+      "keywords": "anorthosite plagioclase white clast"
+    },
+    "15421": {
+      "name": "Soil fraction from 15420",
+      "keywords": "Spur Crater"
+    },
+    "15422": {
+      "name": "Soil fraction from 15420",
+      "keywords": "Spur Crater"
+    },
+    "15423": {
+      "name": "Soil fraction from 15420",
+      "keywords": "Spur Crater"
+    },
+    "15424": {
+      "name": "Soil fraction from 15420",
+      "keywords": "Spur Crater"
+    },
+    "15555": {
+      "name": "Great Scott",
+      "keywords": "Hadley Rille basalt"
+    },
+    "15469": {
+      "name": "Renumbered 15465,1"
+    },
+    "15477": {
+      "name": "Renumbered 15475,1"
+    },
+    "15478": {
+      "name": "Renumbered 15475,2"
+    }
+  },
+  "stops": [
+    {
+      "key": "contingency",
+      "eva": 1,
+      "title": "Falcon · Contingency sample",
+      "description": "Irwin gathered soil and rock fragments close to the lunar module before the crew unpacked the rover.",
+      "samples": [
+        "15020"
+      ]
+    },
+    {
+      "key": "elbow",
+      "eva": 1,
+      "title": "Station 1 · Elbow Crater",
+      "description": "At the first geology stop, the crew sampled basalt and the soil around it near the bend in Hadley Rille.",
+      "sites": [
+        "1"
+      ]
+    },
+    {
+      "key": "george",
+      "eva": 1,
+      "title": "Station 2 · St. George Crater",
+      "description": "The astronauts sampled a boulder and the soil at its base, then drove a pair of core tubes into the slope.",
+      "sites": [
+        "2"
+      ]
+    },
+    {
+      "key": "rhysling",
+      "eva": 1,
+      "title": "Station 3 · Rhysling Crater",
+      "description": "Scott spotted a basalt full of gas cavities. He stopped to adjust his seatbelt and picked up the rock on the way back to Falcon.",
+      "sites": [
+        "3"
+      ]
+    },
+    {
+      "key": "return",
+      "eva": 1,
+      "title": "Falcon · Return from the first drive",
+      "description": "Scott retrieved the large glass-coated rock he had spotted through the lunar module window.",
+      "samples": [
+        "15015"
+      ]
+    },
+    {
+      "key": "lm",
+      "eva": 2,
+      "title": "Falcon · Before the second drive",
+      "description": "The small glass sphere near the lunar module went into bag 162 with fragments found nearby.",
+      "bags": [
+        "162"
+      ]
+    },
+    {
+      "key": "front",
+      "eva": 2,
+      "title": "Station 6 · Apennine Front",
+      "description": "On the slopes of Hadley Delta the crew collected loose rocks, dug a trench and sealed material from its bottom in a special environmental sample container (SESC).",
+      "sites": [
+        "6"
+      ]
+    },
+    {
+      "key": "boulder",
+      "eva": 2,
+      "title": "Station 6A · Green boulder",
+      "description": "Scott and Irwin stopped on a steep slope to collect a chip and soil beside a boulder with a green tint.",
+      "sites": [
+        "6A"
+      ]
+    },
+    {
+      "key": "spur",
+      "eva": 2,
+      "title": "Station 7 · Spur Crater",
+      "description": "A white fragment perched on a clod caught the crew’s attention. That fragment became sample 15415. The crew also used a rake to collect dozens of small rocks here.",
+      "sites": [
+        "7"
+      ]
+    },
+    {
+      "key": "dune",
+      "eva": 2,
+      "title": "Station 4 · Dune Crater",
+      "description": "Back on the mare, the astronauts chipped a large basalt boulder. The collection time for the loose rock 15498 remains uncertain.",
+      "sites": [
+        "4"
+      ]
+    },
+    {
+      "key": "alsep",
+      "eva": 2,
+      "title": "Station 8 · ALSEP site",
+      "description": "Irwin collected a pink rock and a black one near the experiments. The crew sampled a trench and drilled a deep core that they would recover the next day.",
+      "sites": [
+        "8"
+      ],
+      "samples": [
+        "15059"
+      ]
+    },
+    {
+      "key": "core",
+      "eva": 3,
+      "title": "Station 8 · Deep core recovery",
+      "description": "The crew extracted the drill string and marked the top of the core. The six sections preserve a sequence of soil layers.",
+      "samples": [
+        "15001"
+      ]
+    },
+    {
+      "key": "scarp",
+      "eva": 3,
+      "title": "Station 9 · Scarp Crater",
+      "description": "On the drive to the rille, the crew stopped to investigate a small fresh crater and sampled clods and soil around its rim.",
+      "sites": [
+        "9"
+      ]
+    },
+    {
+      "key": "rille",
+      "eva": 3,
+      "title": "Station 9A · Hadley Rille",
+      "description": "Scott and Irwin sampled exposed basalt, raked smaller fragments and drove a double core. The 9.6 kg basalt known as Great Scott came from this stop.",
+      "sites": [
+        "9A"
+      ]
+    },
+    {
+      "key": "engine",
+      "eva": 3,
+      "title": "Falcon · Descent engine",
+      "description": "Irwin scooped up the surface layer beneath the engine bell so researchers could look for traces of exhaust.",
+      "samples": [
+        "15013"
+      ]
+    },
+    {
+      "key": "other",
+      "eva": 0,
+      "title": "Other returns",
+      "description": "These records have no confirmed collection time. They include material left in the larger collection bags, two loose rocks and unclassified entries in NASA’s inventory. NASA lists Dune Crater for 15498. The crew may have picked up 15558 at Station 9 or near Falcon.",
+      "samples": [
+        "15281",
+        "15561",
+        "15951",
+        "15954",
+        "15955",
+        "15956",
+        "15957",
+        "15498",
+        "15558"
+      ]
+    }
+  ],
+  "notes": {
+    "15013": "The Lunar Sample Compendium corrects a mix-up in the early records. This soil came from under Falcon’s engine. Sample 15014 came from the Station 8 trench.",
+    "15018": "NASA lists Station 8. The rock catalog places this glass with the rest of bag 162 near Falcon.",
+    "15019": "NASA lists Station 8. The rock catalog places this breccia with the rest of bag 162 near Falcon.",
+    "15059": "Irwin photographed this rock near the ALSEP instruments at Station 8. NASA’s inventory lists the lunar module.",
+    "15259": "The 1971 inventory, rock catalog and geology transcript place this fragment in bag 192. NASA’s online record lists bag 190.",
+    "15445": "The crew called out bag 171. The 1971 inventory and rock catalog place it in SCB 6. NASA’s online record lists SCB 5.",
+    "15469": "This fragment broke off 15465 in transit. The laboratory renumbered it 15465,1. Its mass is included with the parent rock.",
+    "15477": "The laboratory renumbered this fragment of 15475 as 15475,1. Its mass is included with the parent rock.",
+    "15478": "The laboratory renumbered this fragment of 15475 as 15475,2. Its mass is included with the parent rock.",
+    "15498": "The catalog assigns this rock to Dune Crater. The crew’s reference to a large rock could describe 15499 instead.",
+    "15558": "The crew may have picked up this breccia at Station 9 or near Falcon. No specific collection time is known.",
+    "15566": "NASA’s photographs identify fragments 15565,1 and 15565,2 from the material left in SCB 2.",
+    "15567": "NASA’s photographs identify fragment 15565,3 from the material left in SCB 2.",
+    "15587": "NASA’s photographs identify fragment 15565,13 from the material left in SCB 2."
+  }
+}

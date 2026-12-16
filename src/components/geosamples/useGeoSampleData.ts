@@ -2,7 +2,7 @@ import { parseTraverseGuide } from "./traverse.js";
 import { useQuery } from "@tanstack/react-query";
 import { loadCsv } from "../../data/csvLoader.js";
 import { parseSamplePublications } from "../samples/data.js";
-import { parseGeoSampleBags, parseGeoSampleDetail } from "./data.js";
+import { parseGeoSampleBags, parseGeoSampleDetail, parseMetadata } from "./data.js";
 
 export function useGeoSampleIndex(config: MissionConfig) {
   return useQuery({
@@ -10,10 +10,15 @@ export function useGeoSampleIndex(config: MissionConfig) {
     queryFn: async ({ signal }) => {
       const root = `/${config.id}/indexes/`;
       const options: LoadCsvOptions = { fetchFn: (url) => fetch(url, { signal }) };
-      const [bags, catalog, papers] = await Promise.all([
+      const [bags, catalog, papers, metadata] = await Promise.all([
         loadCsv(`${root}geoData.csv`, options),
         loadCsv(`${root}geoCompendiumData.csv`, options).catch(() => []),
         loadCsv(`${root}paperData.csv`, options).catch(() => []),
+        config.sampleMetadata
+          ? fetch(root + "geoSampleMetadata.json", { signal })
+              .then(async (response): Promise<unknown> => (response.ok ? response.json() : null))
+              .catch(() => null)
+          : null,
       ]);
       const parsedBags = parseGeoSampleBags(bags);
       const byTimeId = new Map<string, (typeof parsedBags)[number][]>();
@@ -22,7 +27,15 @@ export function useGeoSampleIndex(config: MissionConfig) {
         atTime.push(bag);
         byTimeId.set(bag.timeId, atTime);
       }
+      const publications = parseSamplePublications(papers);
+      const publicationCounts = new Map<string, number>();
+      for (const paper of publications) {
+        for (const id of paper.samples) {
+          publicationCounts.set(id, (publicationCounts.get(id) ?? 0) + 1);
+        }
+      }
       return {
+        metadata: parseMetadata(metadata),
         bags: parsedBags,
         byTimeId,
         rows: bags,
@@ -31,7 +44,8 @@ export function useGeoSampleIndex(config: MissionConfig) {
           samples,
           type ?? "compendium",
         ]),
-        papers: parseSamplePublications(papers),
+        papers: publications,
+        publicationCounts,
       };
     },
     enabled: config.samples === "traverse",
@@ -57,9 +71,10 @@ export function useTraverseData(config: MissionConfig) {
   });
 }
 
-export function useGeoSampleDetail(sample: string) {
+export function useGeoSampleDetail(sample: string, enabled = true) {
   return useQuery({
     queryKey: ["lunarSampleDetail", sample],
+    enabled,
     queryFn: async ({ signal }) => {
       const response = await fetch(
         `https://curator.jsc.nasa.gov/rest/lunarapi/samples/sampledetails/${encodeURIComponent(sample)}`,

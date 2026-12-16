@@ -199,9 +199,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.contents table tr :is(th, td):last-child {
+.contents table tr :is(th, td):nth-last-child(-n + 2) {
   width: 11ch;
   text-align: right;
+}
+.contents table tr :is(th, td):last-child {
+  width: 1%;
+  white-space: nowrap;
 }
 .contents table thead th:nth-child(n) {
   color: #84b8d9;
@@ -292,7 +296,7 @@
   .contents table tr :is(th, td):first-child {
     width: 9ch;
   }
-  .contents table tr :is(th, td):last-child {
+  .contents table tr :is(th, td):nth-child(4) {
     width: 8ch;
   }
 }

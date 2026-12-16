@@ -21,6 +21,7 @@ interface Stop {
 export interface TraverseGuide {
   introduction: string;
   catalogNote: string;
+  notes?: Record<string, string>;
   highlights: Record<string, { name: string; keywords?: string }>;
   stops: Stop[];
 }
@@ -40,6 +41,9 @@ function validateGuide(guide: unknown): asserts guide is TraverseGuide {
     !isRecord(guide) ||
     typeof guide.introduction !== "string" ||
     typeof guide.catalogNote !== "string" ||
+    (guide.notes !== undefined &&
+      (!isRecord(guide.notes) ||
+        Object.values(guide.notes).some((note) => typeof note !== "string"))) ||
     !isRecord(guide.highlights) ||
     Object.values(guide.highlights).some(
       (h) =>

@@ -6,6 +6,7 @@ import layout from "../../styles/base.module.css";
 import searchStyles from "../search/SearchPanel.module.css";
 import controls from "../../styles/controls.module.css";
 import shared from "../samples/SamplesPanel.module.css";
+import type { CatalogEntry } from "./data.js";
 import { SampleCard } from "./GeoSampleOverlay.js";
 import { buildTraverse, type Collection, type Specimen } from "./traverse.js";
 import { useTraverseData, useGeoSampleDetail, useGeoSampleIndex } from "./useGeoSampleData.js";
@@ -34,15 +35,17 @@ function countSamples(collections: Pick<Collection, "samples">[]) {
 
 function SampleDescription({
   id,
+  entry,
   subtype,
   fallback,
 }: {
   id: string;
+  entry: CatalogEntry | undefined;
   subtype: string;
   fallback: string;
 }) {
-  const { data } = useGeoSampleDetail(id);
-  const description = data?.description.trim();
+  const { data } = useGeoSampleDetail(id, !entry);
+  const description = (entry?.detail ?? data)?.description.trim();
   const text =
     [subtype, description === subtype ? "" : description].filter(Boolean).join(" - ") || fallback;
   return (
@@ -54,10 +57,14 @@ function SampleDescription({
 
 function ContainerRows({
   collection,
+  metadata,
+  publicationCounts,
   matches,
   show,
 }: {
   collection: Collection;
+  metadata: ReadonlyMap<string, CatalogEntry>;
+  publicationCounts: ReadonlyMap<string, number>;
   matches: Specimen[];
   show: (sample: Specimen, button: HTMLButtonElement) => void;
 }) {
@@ -155,6 +162,7 @@ function ContainerRows({
                   <th>Material</th>
                   <th>Description</th>
                   <th>Mass (g)</th>
+                  <th>Publications</th>
                 </tr>
               </thead>
               <tbody>
@@ -174,10 +182,12 @@ function ContainerRows({
                       <td>{material || "Unclassified"}</td>
                       <SampleDescription
                         id={sample.id}
+                        entry={metadata.get(sample.id)}
                         subtype={subtype ?? ""}
                         fallback={name ?? (material ? "—" : "Mission index only")}
                       />
                       <td>{sample.grams || "—"}</td>
+                      <td>{publicationCounts.get(sample.id)}</td>
                     </tr>
                   );
                 })}
@@ -235,6 +245,7 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
       </p>
     );
   if (!index.data || !inventory.data) return <p>Loading lunar samples…</p>;
+  const metadata = index.data.metadata;
   const evas = [...new Set(groups.map((g) => g.eva))];
   const materials = [
     ...new Set(
@@ -259,7 +270,17 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
           collection: c,
           samples: c.samples.filter((s) => {
             if (material && s.material.split(" · ")[0] !== material) return false;
-            const entry = [g.title, c.label, c.time, s.id, s.site, s.material, s.name, s.keywords]
+            const entry = [
+              g.title,
+              c.label,
+              c.time,
+              s.id,
+              s.site,
+              s.material,
+              s.name,
+              s.keywords,
+              metadata.get(s.id)?.detail.landmark,
+            ]
               .join(" ")
               .toLowerCase()
               .replace(/(station|bag)\s+(\d)/g, "$1$2");
@@ -394,6 +415,8 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
                   <ContainerRows
                     key={collection.label + (collection.samples[0]?.id ?? "") + query + material}
                     collection={collection}
+                    metadata={metadata}
+                    publicationCounts={index.data.publicationCounts}
                     matches={samples}
                     show={show}
                   />
@@ -470,6 +493,8 @@ export default function TraversePanel({ config }: { config: MissionConfig }) {
             <SampleCard
               config={config}
               sample={selected.id}
+              entry={metadata.get(selected.id)}
+              note={inventory.data.guide.notes?.[selected.id]}
               catalog={index.data.catalog}
               papers={index.data.papers}
               hasPhotos={!!selected.photo}

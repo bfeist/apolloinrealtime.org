@@ -418,6 +418,8 @@ body[data-mission="15"] .airtDashboardOverlay {
 .airtRight {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
   grid-template-rows: auto minmax(0, 1fr);
   gap: var(--airt-sp-2);
   min-width: 0;
@@ -428,6 +430,17 @@ body[data-mission="15"] .airtDashboardOverlay {
 .airtRightTabs {
   display: flex;
   gap: 2px;
+}
+@container (max-width: 510px) {
+  .airtRightTabs:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .airtRightTabs:has(> :nth-child(4)) > button {
+    align-items: center;
+    padding-block: 0;
+    white-space: normal;
+  }
 }
 .airtRightBody {
   position: relative;

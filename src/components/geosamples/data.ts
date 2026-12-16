@@ -3,6 +3,7 @@ import { timeStrToTimeId } from "../../shell/clock.js";
 export interface GeoSampleBag {
   readonly timeId: string;
   readonly timeStr: string;
+  readonly containerLabel?: string;
   readonly bagNumber: string;
   readonly matchText: string;
   readonly weight: string;
@@ -38,6 +39,11 @@ export function parseGeoSampleBags(rows: readonly string[][]): GeoSampleBag[] {
     if (!MISSION_TIME.test(timeStr) || !bagNumber || !matchText || samples.length === 0) return [];
     return [
       {
+        ...(row[1]?.startsWith("Core tube")
+          ? { containerLabel: row[1] }
+          : row[1] === "SESC"
+            ? { containerLabel: "SESC " + bagNumber }
+            : {}),
         timeId: timeStrToTimeId(timeStr),
         timeStr,
         bagNumber,
@@ -98,6 +104,28 @@ function detailValue(record: Readonly<Record<string, unknown>>, key: string): st
   return typeof value === "string" || typeof value === "number" || typeof value === "boolean"
     ? String(value)
     : "";
+}
+
+export interface CatalogEntry {
+  detail: GeoSampleDetail;
+  hasPage: boolean;
+  hasPhotos: boolean;
+}
+
+export function parseMetadata(value: unknown) {
+  const entries = new Map<string, CatalogEntry>();
+  if (!value || typeof value !== "object" || Array.isArray(value)) return entries;
+  for (const [id, row] of Object.entries(value as Record<string, unknown>)) {
+    const record = recordFromUnknown([row]);
+    const detail = parseGeoSampleDetail([row]);
+    if (!record || !detail || id !== record.GENERIC) continue;
+    entries.set(id, {
+      detail,
+      hasPage: record.HASPAGE !== false,
+      hasPhotos: record.HASPHOTOS !== false,
+    });
+  }
+  return entries;
 }
 
 /** Normalize NASA's array-wrapped lunar sample API response. */

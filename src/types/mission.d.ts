@@ -11,6 +11,9 @@ interface MissionConfig {
   name: string;
   samples?: "collections" | "traverse";
 
+  /** Mission API snapshot for returns without a NASA specimen page. */
+  sampleMetadata?: boolean;
+
   // --- App control flags ---
   /** Disable browser caching of CSV/asset requests (`cStopCache`). */
   stopCache: boolean;

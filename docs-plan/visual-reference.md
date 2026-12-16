@@ -121,7 +121,7 @@ and a vertical thumbnail rail at its far right. Select thumbnails and seek
 through time to verify that both the image and selection follow GET. The
 rail must remain scrollable while the image retains its aspect ratio.
 
-Apollo 17 adds Astromaterial Samples beside Photography in the unified app.
+Apollo 15 and 17 include Astromaterial Samples alongside Photography.
 Place the Apollo 17 Lunar Samples introduction first, then the search and
 filters inside an orange border, followed by the EVA list. Use the left
 search panel’s heading and input styles.

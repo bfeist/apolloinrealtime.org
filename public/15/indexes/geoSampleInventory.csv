@@ -1,0 +1,481 @@
+sample|site|material|grams|firstPhoto
+15001|8|Core · Unsieved|232.800|S72-34095
+15002|8|Core · Unsieved|210.100|S72-30757
+15003|8|Core · Unsieved|223.000|S72-44653
+15004|8|Core · Unsieved|227.900|S72-31814
+15005|8|Core · Unsieved|239.100|S72-16220
+15006|8|Core · Unsieved|210.600|S72-35647
+15007|2|Core · Unsieved|768.200|S74-25727
+15008|2|Core · Unsieved|510.200|S74-25730
+15009|6|Core · Unsieved|622.000|S74-25735
+15010|9A|Core · Unsieved|740.400|S74-25980
+15011|9A|Core · Unsieved|660.700|S74-25976
+15012|6|Soil · Unsieved|312.200|S78-38353
+15013|LM|Soil · Unsieved|296.200|
+15014|8|Special|333.200|
+15015|LM|Breccia · Regolith|4770.000|S71-43303
+15016|3|Basalt · Olivine|923.700|S71-45477
+15017|LM|Breccia · Glass|9.800|S71-43662
+15018|8|Breccia · Unclassified|5.700|
+15019|8|Breccia · Agglomerate|1.200|S71-43664
+15020|LM|Soil · Unsieved|88.700|
+15021|LM|Soil · <1 mm|503.000|S71-48893
+15022|LM|Soil · 1-2 mm|10.000|
+15023|LM|Soil · 2-4 mm|5.000|
+15024|LM|Soil · 4-10 mm|3.600|S71-60102
+15025|LM|Breccia · Regolith|77.300|S70-44867
+15026|LM|Breccia · Regolith|1.100|S71-43040
+15027|LM|Breccia · Regolith|51.000|S71-43633
+15028|LM|Breccia · Regolith|59.400|S71-43639
+15030|8|Soil · Unsieved|75.300|
+15031|8|Soil · <1 mm|207.800|S71-48891
+15032|8|Soil · 1-2 mm|7.000|
+15033|8|Soil · 2-4 mm|6.600|
+15034|8|Soil · 4-10 mm|7.000|S71-59954
+15040|8|Soil · Unsieved|113.400|
+15041|8|Soil · <1 mm|269.600|S71-48889
+15042|8|Soil · 1-2 mm|5.100|
+15043|8|Soil · 2-4 mm|2.800|
+15044|8|Soil · 4-10 mm|1.500|S71-60104
+15058|8|Basalt · Pigeonite|2672.000|S71-44200
+15059|LM|Breccia · Regolith|1149.000|S71-44212
+15065|1|Basalt · Pigeonite|1475.000|S71-42924
+15070|1|Soil · Unsieved|51.300|
+15071|1|Soil · <1 mm|100.700|S71-55416
+15072|1|Soil · 1-2 mm|3.000|
+15073|1|Soil · 2-4 mm|1.400|
+15074|1|Soil · 4-10 mm|1.300|S71-60103
+15075|1|Basalt · Pigeonite|809.300|S71-43094
+15076|1|Basalt · Pigeonite|400.500|S71-42957
+15080|1|Soil · Unsieved|73.500|
+15081|1|Soil · <1 mm|106.900|S71-55411
+15082|1|Soil · 1-2 mm|2.000|
+15083|1|Soil · 2-4 mm|1.800|
+15084|1|Soil · 4-10 mm|1.100|S71-60101
+15085|1|Basalt · Pigeonite|471.300|S71-43088
+15086|1|Breccia · Regolith|216.500|S71-43076
+15087|1|Basalt · Pigeonite|5.700|S71-43070
+15088|1|Breccia · Regolith|1.800|S71-43082
+15090|2|Soil · Unsieved|39.300|
+15091|2|Soil · <1 mm|162.900|S71-49501
+15092|2|Soil · 1-2 mm|2.700|
+15093|2|Soil · 2-4 mm|0.600|
+15095|2|Breccia · Unstudied|25.500|S71-42918
+15100|2|Soil · Unsieved|281.000|
+15101|2|Soil · <1 mm|637.600|S71-49500
+15102|2|Soil · 1-2 mm|12.200|
+15103|2|Soil · 2-4 mm|4.100|
+15104|2|Soil · 4-10 mm|1.500|S72-15968
+15105|2|Basalt · Olivine|5.600|S71-43408
+15115|2|Basalt · Pigeonite|4.000|S71-47390
+15116|2|Basalt · Pigeonite|7.200|S71-48754
+15117|2|Basalt · Pigeonite|23.300|S71-48764
+15118|2|Basalt · Pigeonite|27.600|S71-47388
+15119|2|Basalt · Olivine|14.100|S71-48774
+15125|2|Basalt · Pigeonite|6.500|S71-47387
+15135|2|Breccia · Regolith|1.600|S71-48782
+15145|2|Breccia · Regolith|15.100|S71-47389
+15146|2|Breccia · Regolith|1.000|S71-56161
+15147|2|Breccia · Regolith|3.700|S71-49329
+15148|2|Breccia · Regolith|3.000|S71-49321
+15200|2|Soil · Unsieved|7.700|
+15201|2|Soil · <1 mm|18.300|
+15202|2|Soil · 1-2 mm|0.400|
+15203|2|Soil · 2-4 mm|0.200|
+15204|2|Soil · 4-10 mm|0.100|S72-15498
+15205|2|Breccia · Regolith|337.300|S71-42981
+15206|2|Breccia · Impact Melt|92.000|S71-43190
+15210|2|Soil · Unsieved|221.200|
+15211|2|Soil · <1 mm|163.500|S71-53158
+15212|2|Soil · 1-2 mm|3.600|
+15213|2|Soil · 2-4 mm|2.400|S72-16213
+15214|2|Soil · 4-10 mm|0.200|S72-15482
+15220|2|Soil · Unsieved|160.500|
+15221|2|Soil · <1 mm|290.000|S71-49499
+15222|2|Soil · 1-2 mm|2.400|
+15223|2|Soil · 2-4 mm|5.800|
+15224|2|Soil · 4-10 mm|7.000|S71-59956
+15230|2|Soil · Unsieved|99.100|
+15231|2|Soil · <1 mm|233.900|S71-49498
+15232|2|Soil · 1-2 mm|5.200|
+15233|2|Soil · 2-4 mm|3.800|
+15234|2|Soil · 4-10 mm|1.800|S72-15957
+15240|6|Soil · Unsieved|67.100|
+15241|6|Soil · <1 mm|197.400|S71-49497
+15242|6|Soil · 1-2 mm|18.900|
+15243|6|Soil · 2-4 mm|31.800|
+15244|6|Soil · 4-10 mm|32.600|S72-15122
+15245|6|Breccia · Regolith|115.500|S71-47904
+15250|6|Soil · Unsieved|207.000|
+15251|6|Soil · <1 mm|380.900|S71-48890
+15252|6|Soil · 1-2 mm|8.300|
+15253|6|Soil · 2-4 mm|4.000|
+15254|6|Soil · 4-10 mm|1.200|S71-60100
+15255|6|Breccia · Regolith|240.400|S71-44511
+15256|6|Basalt · Olivine|201.000|S71-44499
+15257|6|Breccia · Regolith|22.500|S71-45814
+15259|6|Breccia · Regolith|0.700|S71-44956
+15260|6|Soil · Unsieved|172.200|
+15261|6|Soil · <1 mm|416.600|S71-48910
+15262|6|Soil · 1-2 mm|9.000|
+15263|6|Soil · 2-4 mm|6.700|
+15264|6|Soil · 4-10 mm|4.500|S71-59952
+15265|6|Breccia · Regolith|314.100|S71-44152
+15266|6|Breccia · Regolith|271.400|S71-44170
+15267|6|Breccia · Regolith|1.800|S71-44222
+15268|6|Breccia · Regolith|11.000|S71-44826
+15269|6|Breccia · Regolith|6.000|S71-45826
+15270|6|Soil · Unsieved|319.000|
+15271|6|Soil · <1 mm|798.300|S71-48887
+15272|6|Soil · 1-2 mm|20.700|
+15273|6|Soil · 2-4 mm|13.700|
+15274|6|Soil · 4-10 mm|4.400|S71-60099
+15281|6|Residue|107.000|
+15282|6|Residue|9.700|
+15283|6|Residue|13.300|
+15284|6|Residue|38.200|S72-15112
+15285|6|Breccia · Regolith|264.200|S71-44505
+15286|6|Breccia · Agglomerate|34.600|S71-44796
+15287|6|Breccia · Regolith|44.900|S71-44533
+15288|6|Breccia · Regolith|70.500|S71-44497
+15289|6|Breccia · Regolith|24.100|S71-44830
+15290|6|Soil · Unsieved|55.000|
+15291|6|Soil · <1 mm|169.000|S71-48912
+15292|6|Soil · 1-2 mm|5.400|
+15293|6|Soil · 2-4 mm|6.700|
+15294|6|Soil · 4-10 mm|10.200|S72-15116
+15295|6|Breccia · Regolith|947.300|S71-44078
+15297|6|Breccia · Regolith|34.900|S71-51834
+15298|6|Breccia · Regolith|1731.000|S71-43044
+15299|6|Breccia · Regolith|1692.000|S70-44851
+15300|7|Soil · Unsieved|390.700|
+15301|7|Soil · <1 mm|810.200|S71-48906
+15302|7|Soil · 1-2 mm|23.200|
+15303|7|Soil · 2-4 mm|12.700|S71-49009
+15304|7|Soil · 4-10 mm|7.300|S71-59946
+15305|7|Soil · Unsieved|0.000|S71-43050
+15306|7|Breccia · Regolith|134.200|S70-44849
+15307|7|Breccia · Glass|1.300|S71-43036
+15308|7|Breccia · Impact Melt|1.700|S71-43065
+15310|7|Soil · Unsieved|140.600|
+15311|7|Soil · <1 mm|295.000|S71-49011
+15312|7|Soil · 1-2 mm|10.100|
+15313|7|Soil · 2-4 mm|9.800|
+15314|7|Soil · 4-10 mm|8.400|S71-59948
+15315|7|Breccia · Regolith|35.600|S71-49365
+15316|7|Breccia · Regolith|6.100|S71-49341
+15317|7|Breccia · Regolith|0.600|S71-49361
+15318|7|Breccia · Regolith|5.400|S71-49010
+15319|7|Breccia · Regolith|8.000|S71-49379
+15320|7|Breccia · Regolith|4.700|S71-49375
+15321|7|Breccia · Regolith|0.300|S71-49692
+15322|7|Breccia · Regolith|8.400|S71-49615
+15323|7|Breccia · Regolith|4.400|S71-49667
+15324|7|Breccia · Regolith|32.300|S71-59559
+15325|7|Breccia · Regolith|57.800|S76-26840
+15326|7|Breccia · Regolith|2.500|S71-49603
+15327|7|Breccia · Impact Melt|12.400|S71-49791
+15328|7|Breccia · Regolith|0.300|S71-49511
+15329|7|Breccia · Regolith|2.200|S71-49515
+15330|7|Breccia · Regolith|57.800|S71-49593
+15331|7|Breccia · Regolith|2.600|S71-49655
+15332|7|Breccia · Agglomerate|2.300|S71-49519
+15333|7|Breccia · Regolith|0.300|
+15334|7|Breccia · Regolith|7.500|S71-49807
+15335|7|Breccia · Regolith|6.000|S71-49663
+15336|7|Breccia · Regolith|0.200|
+15337|7|Breccia · Regolith|4.300|S71-49799
+15338|7|Breccia · Regolith|11.100|S71-49651
+15339|7|Breccia · Regolith|0.400|S71-49607
+15340|7|Breccia · Agglomerate|0.900|S71-49507
+15341|7|Breccia · Regolith|1.600|S71-57458
+15342|7|Breccia · Regolith|7.500|S71-49619
+15343|7|Breccia · Regolith|6.900|S71-49589
+15344|7|Breccia · Regolith|7.900|S71-49599
+15345|7|Breccia · Agglomerate|12.300|S71-49505
+15346|7|Breccia · Regolith|3.100|S71-49679
+15347|7|Breccia · Regolith|3.200|S71-47545
+15348|7|Breccia · Regolith|0.300|S71-49671
+15349|7|Breccia · Regolith|2.300|S71-49713
+15350|7|Breccia · Regolith|2.900|S71-49693
+15351|7|Breccia · Regolith|4.200|S71-49697
+15352|7|Breccia · Regolith|2.900|S71-49675
+15353|7|Breccia · Regolith|10.600|S71-49705
+15354|7|Breccia · Regolith|0.300|S71-49709
+15355|7|Breccia · Regolith|5.200|S71-49683
+15356|7|Breccia · Impact Melt|2.000|S71-49371
+15357|7|Breccia · Impact Melt|11.800|S71-49351
+15358|7|Breccia · Impact Melt|14.600|S71-49345
+15359|7|Breccia · Impact Melt|4.200|S71-49795
+15360|7|Breccia · Regolith|9.300|S71-49659
+15361|7|Crustal · Cataclastic|0.900|S71-49337
+15362|7|Crustal · Cataclastic|4.200|S71-57948
+15363|7|Crustal · Cataclastic|0.500|S71-49523
+15364|7|Breccia · Fragmental|1.500|S71-49611
+15365|7|Breccia · Clod|2.900|S71-49178
+15366|7|Breccia · Clod|3.300|S71-49148
+15367|7|Breccia · Clod|1.100|S71-49045
+15368|7|Breccia · Clod|0.400|S71-49086
+15369|7|Breccia · Clod|2.500|S71-49164
+15370|7|Breccia · Clod|2.900|S71-49152
+15371|7|Breccia · Clod|0.500|S71-49174
+15372|7|Breccia · Clod|0.800|S71-49041
+15373|7|Breccia · Clod|0.600|S71-49082
+15374|7|Breccia · Clod|1.000|S71-49190
+15375|7|Breccia · Clod|0.400|S71-49094
+15376|7|Breccia · Clod|1.000|S71-49090
+15377|7|Breccia · Clod|0.500|S71-49156
+15378|7|Breccia · Regolith|3.300|S71-49078
+15379|7|Basalt · Olivine|64.300|S71-49168
+15380|7|Basalt · Olivine|5.200|S71-49038
+15381|7|Basalt · Olivine|0.300|S71-49054
+15382|7|Basalt · KREEP|3.200|S71-49160
+15383|7|Breccia · Agglomerate|1.400|S71-49132
+15384|7|Basalt · Olivine|1.400|S71-49128
+15385|7|Basalt · Olivine|8.700|S71-49186
+15386|7|Basalt · KREEP|7.500|S71-49182
+15387|7|Basalt · Olivine|2.000|S71-49050
+15388|7|Basalt · Pigeonite|9.000|S71-49194
+15389|7|Breccia · Agglomerate|2.800|S71-49144
+15390|7|Breccia · Agglomerate|3.500|S71-49140
+15391|7|Breccia · Agglomerate|0.300|S71-49124
+15392|7|Breccia · Glass|0.400|S71-49136
+15400|6A|Soil · Unsieved|47.500|
+15401|6A|Soil · <1 mm|86.400|S71-55385
+15402|6A|Soil · 1-2 mm|4.800|
+15403|6A|Soil · 2-4 mm|6.100|
+15404|6A|Soil · 4-10 mm|7.900|S71-60098
+15405|6A|Breccia · Impact Melt|513.100|S71-44120
+15410|7|Soil · Unsieved|56.200|
+15411|7|Soil · <1 mm|103.300|S71-55382
+15412|7|Soil · 1-2 mm|7.100|
+15413|7|Soil · 2-4 mm|6.700|
+15414|7|Soil · 4-10 mm|4.000|S71-60561
+15415|7|Crustal · Anorthosite|269.400|S71-42953
+15417|7|Breccia · Regolith|1.300|S71-43885
+15418|7|Breccia · Impact Melt|1141.000|S70-44860
+15419|7|Breccia · Regolith|17.700|S71-43649
+15421|7|Soil · <1 mm|254.700|S71-55387
+15422|7|Soil · 1-2 mm|15.900|
+15423|7|Soil · 2-4 mm|18.300|
+15424|7|Soil · 4-10 mm|19.500|
+15425|7|Breccia · Clod|136.300|S71-43588
+15426|7|Breccia · Clod|223.600|S71-43584
+15427|7|Breccia · Clod|115.900|S71-52753
+15431|7|Soil · <1 mm|475.700|
+15432|7|Soil · 1-2 mm|39.700|
+15433|7|Soil · 2-4 mm|31.200|
+15434|7|Soil · 4-10 mm|51.600|S72-15109
+15435|7|Breccia · Regolith|206.800|S71-48931
+15436|7|Breccia · Impact Melt|3.500|S78-25485
+15437|7|Crustal · Anorthosite|1.000|S71-59874
+15445|7|Breccia · Impact Melt|287.200|S71-44113
+15455|7|Breccia · Impact Melt|937.200|S71-43889
+15459|7|Breccia · Regolith|5854.000|S71-44176
+15465|7|Breccia · Regolith|376.000|S71-44188
+15466|7|Breccia · Regolith|119.200|S71-44182
+15467|7|Breccia · Regolith|1.100|S71-44910
+15468|7|Breccia · Regolith|1.300|S71-44914
+15469||Unclassified|0.000|S71-44906
+15470|4|Soil · Unsieved|82.200|
+15471|4|Soil · <1 mm|153.000|
+15472|4|Soil · 1-2 mm|6.100|
+15473|4|Soil · 2-4 mm|4.500|
+15474|4|Soil · 4-10 mm|4.700|S71-60559
+15475|4|Basalt · Pigeonite|406.800|S71-44226
+15476|4|Basalt · Pigeonite|266.300|S71-44164
+15477||Unclassified|0.000|S71-44244
+15478||Unclassified|0.000|S71-44238
+15485|4|Basalt · Pigeonite|104.900|S71-44232
+15486|4|Basalt · Pigeonite|46.800|S71-44250
+15495|4|Basalt · Pigeonite|908.900|S71-44206
+15498|4|Breccia · Regolith|2340.000|S71-44194
+15499|4|Basalt · Pigeonite|2024.000|S71-44159
+15500|9|Soil · Unsieved|24.800|
+15501|9|Soil · <1 mm|103.000|
+15502|9|Soil · 1-2 mm|4.400|
+15503|9|Soil · 2-4 mm|3.800|
+15504|9|Soil · 4-10 mm|4.100|S72-15493
+15505|9|Breccia · Regolith|1147.000|S71-44461
+15506|9|Breccia · Regolith|22.900|S71-44527
+15507|9|Breccia · Glass|3.900|S71-44521
+15508|9|Breccia · Regolith|1.400|S71-44808
+15510|9|Soil · Unsieved|72.300|
+15511|9|Soil · <1 mm|193.100|
+15512|9|Soil · 1-2 mm|4.900|
+15513|9|Soil · 2-4 mm|4.400|
+15514|9|Soil · 4-10 mm|1.100|S71-60557
+15515|9|Breccia · Clod|144.700|S71-48925
+15528|9A|Breccia · Regolith|4.700|S71-43645
+15529|9A|Basalt · Olivine|1531.000|S71-42930
+15530|9A|Soil · Unsieved|138.000|
+15531|9A|Soil · <1 mm|136.000|S71-49495
+15532|9A|Soil · 1-2 mm|6.300|
+15533|9A|Soil · 2-4 mm|5.400|
+15534|9A|Soil · 4-10 mm|6.000|S71-60105
+15535|9A|Basalt · Olivine|404.400|S71-44479
+15536|9A|Basalt · Olivine|317.200|S71-44485
+15537|9A|Basalt · Olivine|1.900|S71-44523
+15538|9A|Basalt · Olivine|2.600|S71-44806
+15545|9A|Basalt · Olivine|746.600|S71-44820
+15546|9A|Basalt · Olivine|27.800|S71-44922
+15547|9A|Basalt · Olivine|20.100|S71-44946
+15548|9A|Basalt · Olivine|3.300|S71-44918
+15555|9A|Basalt · Olivine|9614.000|S71-43390
+15556|9A|Basalt · Olivine|1542.000|S71-43323
+15557|9A|Basalt · Olivine|2518.000|S70-44844
+15558|9|Breccia · Regolith|1333.000|S71-43329
+15561|9A|Residue|112.500|
+15562|9A|Residue|20.600|
+15563|9A|Residue|30.400|
+15564|9A|Residue|50.000|S72-15484
+15565|9A|Breccia · Regolith|822.600|S71-42963
+15566||Unclassified|0.000|S71-42963
+15567||Unclassified|0.000|S71-43017
+15587||Unclassified|0.000|S71-42975
+15595|9A|Basalt · Pigeonite|237.600|S71-44491
+15596|9A|Basalt · Pigeonite|224.800|S71-44467
+15597|9A|Basalt · Pigeonite|145.700|S71-44455
+15598|9A|Basalt · Olivine|135.700|S71-44473
+15600|9A|Soil · Unsieved|417.500|
+15601|9A|Soil · <1 mm|802.000|S71-49493
+15602|9A|Soil · 1-2 mm|32.900|
+15603|9A|Soil · 2-4 mm|25.500|
+15604|9A|Soil · 4-10 mm|21.500|S71-59953
+15605|9A|Basalt · Olivine|6.100|S71-44942
+15606|9A|Basalt · Olivine|10.100|S71-44938
+15607|9A|Basalt · Olivine|14.800|S71-44932
+15608|9A|Basalt · Pigeonite|1.200|S71-44964
+15609|9A|Basalt · Olivine|1.100|S71-44960
+15610|9A|Basalt · Olivine|1.500|S71-44928
+15612|9A|Basalt · Olivine|5.900|S71-49066
+15613|9A|Basalt · Olivine|1.000|S71-49074
+15614|9A|Basalt · Olivine|9.700|S71-49070
+15615|9A|Basalt · Olivine|1.700|S71-49062
+15616|9A|Basalt · Olivine|8.000|S71-49120
+15617|9A|Basalt · Olivine|3.100|S71-49058
+15618|9A|Basalt · Olivine|0.800|S71-49112
+15619|9A|Basalt · Olivine|0.600|S71-49108
+15620|9A|Basalt · Olivine|6.600|S71-49116
+15621|9A|Basalt · Olivine|1.600|S71-49098
+15622|9A|Basalt · Olivine|29.500|S71-49102
+15623|9A|Basalt · Olivine|3.000|S71-49313
+15624|9A|Basalt · Olivine|0.200|S71-49325
+15625|9A|Basalt · Olivine|0.500|S71-49317
+15626|9A|Basalt · Olivine|0.600|S71-49130
+15627|9A|Basalt · Olivine|0.400|S71-49271
+15628|9A|Basalt · Olivine|0.400|S71-49279
+15629|9A|Basalt · Olivine|0.400|S71-49275
+15630|9A|Basalt · Olivine|23.200|S71-49265
+15632|9A|Basalt · Olivine|2.300|S71-49295
+15633|9A|Basalt · Olivine|7.400|S71-49291
+15634|9A|Basalt · Olivine|5.200|S71-49287
+15635|9A|Basalt · Olivine|0.500|S71-49283
+15636|9A|Basalt · Olivine|336.700|S71-49299
+15637|9A|Basalt · Olivine|0.900|S71-49305
+15638|9A|Basalt · Olivine|3.600|S71-49559
+15639|9A|Basalt · Olivine|7.000|S71-49551
+15640|9A|Basalt · Olivine|0.500|S71-49563
+15641|9A|Basalt · Olivine|6.900|S71-49555
+15642|9A|Basalt · Olivine|1.900|S71-49575
+15643|9A|Basalt · Olivine|17.900|S71-49781
+15644|9A|Basalt · Olivine|0.400|S71-49777
+15645|9A|Basalt · Olivine|0.500|S71-49567
+15647|9A|Basalt · Olivine|58.200|S71-49579
+15648|9A|Basalt · Olivine|9.100|S71-49773
+15649|9A|Basalt · Olivine|6.200|S71-49585
+15650|9A|Basalt · Olivine|3.400|S71-49547
+15651|9A|Basalt · Olivine|1.600|S71-49769
+15652|9A|Basalt · Olivine|0.700|S71-49787
+15653|9A|Basalt · Olivine|0.400|S71-49571
+15654|9A|Basalt · Olivine|0.200|S71-49765
+15655|9A|Basalt · Olivine|0.400|S71-49741
+15656|9A|Basalt · Olivine|0.200|S71-49735
+15658|9A|Basalt · Olivine|11.600|S71-56340
+15659|9A|Basalt · Olivine|12.600|S71-49751
+15660|9A|Basalt · Olivine|8.900|S71-49535
+15661|9A|Basalt · Olivine|5.900|S71-49527
+15662|9A|Basalt · Olivine|4.900|S71-49731
+15663|9A|Basalt · Olivine|10.300|S71-49717
+15664|9A|Basalt · Olivine|7.400|S71-49539
+15665|9A|Basalt · Olivine|10.200|S71-49739
+15666|9A|Basalt · Pigeonite|3.900|S71-49757
+15667|9A|Basalt · Pigeonite|1.100|S71-49584
+15668|9A|Basalt · Olivine|15.100|S71-49725
+15669|9A|Basalt · Olivine|4.400|S71-49543
+15670|9A|Basalt · Olivine|2.000|S71-49761
+15671|9A|Basalt · Olivine|6.100|S71-49721
+15672|9A|Basalt · Olivine|21.400|S71-49816
+15673|9A|Basalt · Olivine|5.900|S71-49845
+15674|9A|Basalt · Olivine|35.700|S71-49360
+15675|9A|Basalt · Olivine|34.500|S71-49822
+15676|9A|Basalt · Olivine|25.300|S71-49861
+15677|9A|Basalt · Olivine|6.400|S71-49849
+15678|9A|Basalt · Olivine|7.500|S71-49857
+15679|9A|Basalt · Olivine|0.700|S71-49853
+15680|9A|Basalt · Olivine|0.300|S71-49827
+15681|9A|Basalt · Olivine|0.300|S71-49867
+15682|9A|Basalt · Pigeonite|50.600|S71-49357
+15683|9A|Basalt · Olivine|22.000|S71-49355
+15684|9A|Breccia · Agglomerate|1.400|S71-49356
+15685|9A|Breccia · Regolith|0.800|S71-49875
+15686|9A|Breccia · Regolith|0.900|S71-49871
+15687|9A|Breccia · Agglomerate|1.400|S71-49359
+15688|9A|Breccia · Agglomerate|5.300|S71-49841
+15689|9A|Breccia · Regolith|2.800|S71-49358
+15695|9A|Basalt · Olivine|10.700|S75-33962
+15696|9A|Basalt · Olivine|12.800|S75-33958
+15697|9A|Basalt · Olivine|4.100|S75-33964
+15698|9A|Breccia · Glass|3.900|S75-33960
+15901|1|Residue|13.600|
+15902|1|Residue|4.500|
+15903|1|Residue|2.700|
+15904|2|Residue|1.200|
+15906|2|Residue|2.800|
+15907|2|Residue|5.300|
+15908|2|Residue|1.200|
+15909|2|Residue|1.700|
+15910|2|Residue|4.900|
+15911|2|Residue|4.800|
+15912|LM|Residue|8.100|
+15916|6|Residue|3.200|
+15917|6|Residue|26.600|
+15918|6|Residue|14.500|
+15923||Unclassified|0.000|
+15924|7|Residue|2.700|
+15925|7|Residue|0.800|
+15926|7|Residue|12.400|
+15927|7|Residue|20.100|
+15931|4|Residue|1.700|
+15932|4|Residue|20.500|
+15933|4|Residue|15.900|S71-56568
+15936|9|Residue|6.700|
+15937|9|Residue|1.700|
+15938|9A|Residue|16.600|
+15939|9A|Residue|4.200|
+15940|9A|Residue|3.500|
+15941|9A|Residue|10.000|
+15942|9A|Residue|58.800|
+15943|9A|Residue|1.700|
+15951|EVA 1|Residue|30.000|
+15954|EVA 1|Residue|89.300|
+15955|EVA 2|Residue|8.600|
+15956|EVA 2|Residue|98.500|
+15957|EVA 3|Residue|75.500|
+15959||Unclassified|5.800|
+15973||Unclassified|0.000|
+15980||Unclassified|0.000|
+15981||Unclassified|0.000|
+15982||Unclassified|0.000|
+15983||Unclassified|0.000|
+15984||Unclassified|0.000|
+15985||Unclassified|0.000|
+15990||Unclassified|0.000|
+15991||Unclassified|0.000|
+15992||Unclassified|0.000|
+15993||Unclassified|0.000|
+15994||Unclassified|0.000|
+15995||Unclassified|0.000|
+15996||Unclassified|0.000|
+15997||Unclassified|0.000|
+15998||Unclassified|0.000|

@@ -152,7 +152,7 @@ Fetched data follows the pattern used by `../issirt`: typed fetchers in
 in another. Components render query loading/error states and derive current
 entries from query data plus GET. Do not copy query results into Zustand.
 Specialized sample, biometric, and MOCR queries live alongside those components.
-Apollo 17's transcript geology links join `geoData.csv` to utterances by time ID
+Apollo 15 and 17 transcript geology links join `geoData.csv` to utterances by time ID
 and literal transcript token. The geology overlay reuses the local sample photo,
 compendium, and paper indexes while fetching current specimen metadata from
 NASA's lunar sample API through TanStack Query.
@@ -166,6 +166,15 @@ search keywords and ordered stops. Bag assignments take precedence over the
 first sample number, then its NASA site. The required `other` stop catches
 unmatched entries. EVA zero denotes unassigned returns. Filters use only
 populated stops and inventory materials.
+
+Apollo 15 uses the processing repository's `scripts/samples/refresh.py 15`.
+With `sampleMetadata: true`, `geoSampleMetadata.json` supplies the NASA
+mission snapshot when live details are missing. Independent photo and page
+flags keep photographs accessible for residues with no individual record.
+The guide can supply `notes` keyed by sample number for lab renumberings
+and differences between NASA and the mission record. A time without a
+transcript phrase enables a jump from the sample browser only. The
+**Other returns** group collects records without a defensible time.
 
 The CSV files remain under `public/<id>/indexes/`. For Apollo 17,
 `traverse.ts` groups all rows of `geoData.csv` by EVA, stop and container,

@@ -45,11 +45,14 @@ export function sampleCatalogLinks(
   ];
   for (const row of rows) {
     const applicable: readonly string[] = row[1]?.match(/\b\d{5}\b/g) ?? [];
-    if (!applicable.includes(sample) || !/^\d{5}$/.test(row[0] ?? "")) continue;
+    if (!applicable.includes(sample)) continue;
     const document = row[0] ?? "";
-    if (row[2] === "compendium")
+    if (
+      row[2] === "compendium" &&
+      (/^(?:\d{5}[a-z]?|Drive_tubes)$/i.test(document) || document === "A" + mission + "drill")
+    )
       links.push({ label: "Lunar Sample Compendium (PDF)", url: `${CURATOR}/lsc/${document}.pdf` });
-    else if (row[2] === "catalog")
+    else if (row[2] === "catalog" && /^(?:part[1-3]\/)?\d{5}$/i.test(document))
       links.push({
         label: "Lunar Sample Information Catalog (PDF)",
         url: `${CURATOR}/catalogs/apollo${mission}/${document}.pdf`,

@@ -1,8 +1,8 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { sampleCatalogLinks, samplePhotoUrls, type SamplePublication } from "../samples/data.js";
 import { useSamplePhotos } from "../samples/useSamplesData.js";
-import type { GeoSampleBag, GeoSampleDetail } from "./data.js";
-import { useGeoSampleDetail, useGeoSampleIndex } from "./useGeoSampleData.js";
+import type { CatalogEntry, GeoSampleBag, GeoSampleDetail } from "./data.js";
+import { useGeoSampleDetail, useGeoSampleIndex, useTraverseData } from "./useGeoSampleData.js";
 import styles from "./GeoSampleOverlay.module.css";
 
 function ExternalLink({ url, children }: { url: string; children: ReactNode }) {
@@ -49,6 +49,8 @@ function SampleInfoTable({ detail }: { detail: GeoSampleDetail }) {
 }
 
 export function SampleCard({
+  entry,
+  note,
   hasPhotos = true,
   config,
   sample,
@@ -59,35 +61,49 @@ export function SampleCard({
   sample: string;
   catalog: readonly string[][];
   papers: readonly SamplePublication[];
+  entry: CatalogEntry | undefined;
+  note: string | undefined;
   hasPhotos?: boolean;
 }) {
-  const details = useGeoSampleDetail(sample);
-  const photos = useSamplePhotos(config, sample, hasPhotos);
+  const details = useGeoSampleDetail(sample, entry?.hasPage ?? true);
+  const detail = details.data ?? entry?.detail;
+  const photos = useSamplePhotos(config, sample, entry?.hasPhotos ?? hasPhotos);
   const links = sampleCatalogLinks(catalog, sample, config.id);
+  if (entry && !entry.hasPage) links.shift();
   const references = papers.filter((paper) => paper.samples.includes(sample));
   return (
     <section className={styles.sampleFrame} data-testid={`geosample-${sample}`}>
       <h3 className={styles.sampleTitle}>Sample {sample}</h3>
+      {note && <p className={styles.dataMessage}>{note}</p>}
       <div className={styles.sampleSubtitle}>Sample Information</div>
-      <table className={styles.sampleInfoTable}>
-        <tbody>
-          <tr>
-            <td>External links</td>
-            <td colSpan={3}>
-              {links.map((link, index) => (
-                <span key={link.url}>
-                  {index > 0 && " - "}
-                  <ExternalLink url={link.url}>
-                    {index === 0 ? "Lunar Sample Curation Info" : link.label}
-                  </ExternalLink>
-                </span>
-              ))}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      {details.data ? (
-        <SampleInfoTable detail={details.data} />
+      {links.length > 0 && (
+        <table className={styles.sampleInfoTable}>
+          <tbody>
+            <tr>
+              <td>External links</td>
+              <td colSpan={3}>
+                {links.map((link, index) => (
+                  <span key={link.url}>
+                    {index > 0 && " - "}
+                    <ExternalLink url={link.url}>
+                      {link.label === "NASA sample curation record"
+                        ? "Lunar Sample Curation Info"
+                        : link.label}
+                    </ExternalLink>
+                  </span>
+                ))}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      )}
+      {entry && !entry.hasPage && (
+        <p className={styles.dataMessage}>
+          NASA mission inventory record. No individual curation page is available.
+        </p>
+      )}
+      {detail ? (
+        <SampleInfoTable detail={detail} />
       ) : details.isError ? (
         <p className={styles.dataMessage}>Sample information is currently unavailable.</p>
       ) : null}
@@ -157,6 +173,7 @@ export function GeoSampleOverlay({
   onClose: () => void;
 }) {
   const index = useGeoSampleIndex(config);
+  const inventory = useTraverseData(config);
   const closeRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     closeRef.current?.focus();
@@ -176,7 +193,9 @@ export function GeoSampleOverlay({
       data-testid="geosample-overlay"
     >
       <header className={styles.header}>
-        <h2 id="geosample-title">Geology Sample Information - Bag: {bag.bagNumber}</h2>
+        <h2 id="geosample-title">
+          Geology Sample Information - {bag.containerLabel ?? "Bag: " + bag.bagNumber}
+        </h2>
         <button
           ref={closeRef}
           className={styles.closeButton}
@@ -199,6 +218,8 @@ export function GeoSampleOverlay({
               key={sample}
               config={config}
               sample={sample}
+              entry={index.data.metadata.get(sample)}
+              note={inventory.data?.guide.notes?.[sample]}
               catalog={index.data.catalog}
               papers={index.data.papers}
             />

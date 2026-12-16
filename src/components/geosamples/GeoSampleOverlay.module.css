@@ -72,6 +72,7 @@
 }
 
 .sampleFrame {
+  overflow-wrap: anywhere;
   margin: 5px;
   padding: 0;
   overflow: hidden;
@@ -204,6 +205,8 @@
 
 .geoPapersTable td:first-child,
 .geoPapersTable th:first-child {
+  width: 6ch;
+  white-space: nowrap;
   border-left: 0;
 }
 
