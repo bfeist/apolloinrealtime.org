@@ -9,7 +9,7 @@
   font: 12px/1.45 var(--airt-font-mono);
   scroll-margin-top: 48px;
 }
-.panel button {
+.view button {
   cursor: pointer;
   color: inherit;
   font: inherit;
@@ -17,8 +17,8 @@
   border: 1px solid var(--airt-border-hi);
   border-radius: 3px;
 }
-.panel button:hover,
-.panel button:focus-visible {
+.view button:hover,
+.view button:focus-visible {
   border-color: var(--airt-accent-hi);
   color: var(--airt-accent-hi);
 }
@@ -47,8 +47,14 @@
   text-shadow: 0 2px 3px black;
 }
 .idle p {
-  margin: 0;
+  margin: 0 0 6px;
   font-size: 14px;
+}
+.idle button {
+  cursor: pointer;
+  align-items: center;
+  padding: 0 16px;
+  height: 38px;
 }
 .terrain,
 .overlay {

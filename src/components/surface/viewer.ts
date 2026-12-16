@@ -27,8 +27,7 @@ export function createViewer(
   controls.maxDistance = 9500;
   controls.rotateSpeed = 0.65;
   const terrain = makeTerrain(surface, renderer.capabilities.getMaxAnisotropy());
-  // Eagle's ladder faces west (-X). The shared LM mesh has its ladder on +Z.
-  const markers = makeMarkers(surface.walking ? -Math.PI / 2 : 0);
+  const markers = makeMarkers();
   const trails = makeTrails();
   terrain.scene.add(markers.group, trails.group);
   let frame: Frame | undefined;

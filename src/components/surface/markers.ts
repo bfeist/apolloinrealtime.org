@@ -49,7 +49,7 @@ function roverHeading(frame: Frame) {
   return 0;
 }
 
-export function makeMarkers(landerYaw: number) {
+export function makeMarkers() {
   const group = new Group();
   const sun = new DirectionalLight(0xffffff, 2.3);
   sun.position.set(5, 7, 3);
@@ -181,7 +181,8 @@ export function makeMarkers(landerYaw: number) {
           up,
           Number.isFinite(normal.lengthSq()) ? normal.normalize() : up,
         );
-        model.rotateY(name === "Rover" ? roverHeading(frame) : landerYaw);
+        // Turn the shared LM ladder from +Z to west (-X) for both Eagle and Falcon.
+        model.rotateY(name === "Rover" ? roverHeading(frame) : -Math.PI / 2);
 
         // Conform the outline to the same surface as the feet and wheels.
         const ring = rings[name];

@@ -7,6 +7,27 @@ import {
 import { a15Config } from "../../src/missions/15.config.js";
 import { timeStrToSeconds } from "../../src/shell/clock.js";
 
+for (const [mission, from, eva, start, width, height] of [
+  ["11", "150:00:00", "", "109:19:18", 390, 844],
+  ["15", "100:00:00", " 1", "119:39:17", 1024, 768],
+  ["15", "130:00:00", " 2", "142:14:48", 390, 844],
+  ["15", "200:00:00", " 3", "163:18:14", 1440, 900],
+] as const) {
+  test(`Apollo ${mission} jumps from ${from} to EVA${eva}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(`/${mission}/?t=${from}&view=surface`);
+    const jumps = page.getByRole("button", { name: /^Jump to beginning of EVA/i });
+    await expect(jumps).toHaveCount(mission === "11" ? 1 : 3);
+    for (const jump of await jumps.all()) await expect(jump).toBeInViewport({ ratio: 1 });
+    await page
+      .getByRole("button", { name: new RegExp(`^Jump to beginning of EVA${eva}$`, "i") })
+      .click();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue(start);
+    await expect(page.locator("#surfaceTab")).toHaveAttribute("aria-selected", "true");
+    await expect(jumps).toHaveCount(0);
+  });
+}
+
 test("timeline hover previews the rover without seeking or pausing the mission", async ({
   page,
 }) => {
@@ -78,7 +99,7 @@ test("a shared surface link keeps the audio channel and fits the phone screen", 
   await expect(page.locator("#surfaceTab")).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("No moonwalk in progress at this time.")).toBeInViewport();
   const surface = page.getByRole("region", { name: "Hadley–Apennine" });
-  await expect(surface.getByRole("button")).toHaveCount(0);
+  await expect(surface.getByRole("button")).toHaveCount(3);
   await expect(surface.getByRole("navigation")).toHaveCount(0);
   await page.locator("#shareBtn").click();
   await expect(page.locator("#shareUrl")).toHaveValue(/15\/?\?t=130:00:00&ch=22&view=surface$/);

@@ -2,6 +2,8 @@ import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import { useCrewStatusData, useMissionStagesData } from "../../api/useMissionData.js";
 import { findCrewStatusIndex } from "../../data/crewStatusData.js";
 import { useMissionStore } from "../../store/missionStore.js";
+import { cx } from "../../styles/classNames.js";
+import controls from "../../styles/controls.module.css";
 import styles from "./surface.module.css";
 
 const SurfaceView = lazy(() => import("./SurfaceView.js"));
@@ -19,6 +21,7 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
   );
   const statusAt = (seconds: number) => crew.data?.entries[findCrewStatusIndex(crew.data, seconds)];
   const live = useMissionStore((s) => statusAt(s.seconds));
+  const seek = useMissionStore((s) => s.seek);
   const preview = useMissionStore((s) => s.hoverSeconds);
   const status = preview === null ? live : statusAt(preview);
   const before = useMissionStore(
@@ -77,6 +80,22 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
                     ? "The crew has left the lunar surface."
                     : "No moonwalk in progress at this time."}
           </p>
+          {landing &&
+            status &&
+            !crew.error &&
+            !stages.error &&
+            crew.data?.entries.filter(evaAt).map((entry) => (
+              <button
+                key={entry.startSeconds}
+                type="button"
+                className={cx(controls.airtActionBtn, controls.airtActionBtnLabeled)}
+                onClick={() => {
+                  seek(entry.startSeconds);
+                }}
+              >
+                Jump to beginning of EVA{!walking && <> {entry.surfaceEva}</>}
+              </button>
+            ))}
         </div>
       )}
     </section>
