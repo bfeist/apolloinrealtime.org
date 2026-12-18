@@ -17,7 +17,10 @@ their existing URLs.
 
 The registry in [missions/index.ts](missions/index.ts) supplies both the
 Vite HTML entries and client routes. Apollo 15 starts on Mission Control and
-Transcript. Its feature flags disable commentary and telemetry. During gaps
+Transcript. Commentary is disabled. The dashboard uses the PAO distance and velocity
+index, switching to a Moon reference at 063:55:20 and back to Earth at
+238:14:54. Between lunar orbit insertion and trans-Earth injection it shows
+Endeavour’s revolution number from `orbitData.csv`, including during the surface stay. During gaps
 in footage the monitor shows a faded, centered mission insignia behind the
 status readouts. The dashboard spans the video monitor. The separate Photography tab
 follows GET using the shared photo index. Apollo 15 flight IDs already include

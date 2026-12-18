@@ -35,8 +35,7 @@ export function frameOfReferenceAt(
  * Picks the most recent entry with `prev <= currentSeconds` whose field
  * is not NaN, and the next entry with `next > currentSeconds` whose
  * field is not NaN, and linearly interpolates between them. Returns
- * `null` if either bracketing sample is missing or the segment is
- * degenerate (`startSeconds === endSeconds`).
+ * `null` before the first reading and holds the value after the last.
  *
  * Pure function — exported for unit testing.
  */

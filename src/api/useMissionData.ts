@@ -48,9 +48,10 @@ export function useTelemetryData(config: MissionConfig) {
     queryFn: () => fetchers.fetchTelemetryData(config),
   });
 }
-export function useOrbitData(config: MissionConfig) {
+export function useOrbitData(config: MissionConfig, enabled = true) {
   return useQuery({
     queryKey: ["mission", config.id, "orbit"],
+    enabled,
     queryFn: () => fetchers.fetchOrbitData(config),
   });
 }

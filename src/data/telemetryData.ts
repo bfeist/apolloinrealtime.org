@@ -11,10 +11,10 @@
  *   `startTimeStr|velocityEarth|distanceEarth|distanceMoon|velocityMoon`
  *
  *   startTimeStr  — signed mission-time string, e.g. `"-35:17:28"`
- *   velocityEarth — velocity relative to Earth (miles per hour)
+ *   velocityEarth — velocity relative to Earth (feet per second)
  *   distanceEarth — distance relative to Earth (nautical miles)
  *   distanceMoon  — distance relative to Moon (nautical miles)
- *   velocityMoon  — velocity relative to Moon (miles per hour)
+ *   velocityMoon  — velocity relative to Moon (feet per second)
  *
  * End times are backfilled from the next record's start time, or the end
  * of the mission.
