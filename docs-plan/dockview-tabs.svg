@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="860" height="252" viewBox="0 0 860 252" role="img" aria-labelledby="title desc">
+  <title id="title">Apollo 15 right panel, from one view to two</title>
+  <desc id="desc">Three studies at button scale. The current Photography tab stays blue.
+    A small six-dot grip appears at the left of each movable tab. After moving Lunar
+    Surface to the right, both groups have a blue selected button. A divider separates them.</desc>
+  <defs>
+    <filter id="inset" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceAlpha"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+      <feMorphology operator="dilate" radius="3"/>
+      <feGaussianBlur stdDeviation="3.5"/>
+      <feOffset dx="-1" dy="-1" result="edge"/>
+      <feFlood flood-color="black" flood-opacity=".25"/>
+      <feComposite in2="edge" operator="in"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="over"/>
+    </filter>
+    <g id="dots" fill="#18191a">
+      <circle cx="6" cy="14" r="1"/><circle cx="10" cy="14" r="1"/>
+      <circle cx="6" cy="18" r="1"/><circle cx="10" cy="18" r="1"/>
+      <circle cx="6" cy="22" r="1"/><circle cx="10" cy="22" r="1"/>
+    </g>
+    <g id="photo"><text textLength="73" lengthAdjust="spacingAndGlyphs" y="20">PHOTOGRAPHY</text></g>
+    <g id="mocr"><text textLength="122" lengthAdjust="spacingAndGlyphs" y="20">MISSION CONTROL AUDIO</text></g>
+    <g id="surface"><text textLength="78" lengthAdjust="spacingAndGlyphs" y="20">LUNAR SURFACE</text></g>
+    <g id="samples"><text textLength="125" lengthAdjust="spacingAndGlyphs" y="20">ASTROMATERIAL SAMPLES</text></g>
+    <g id="pair">
+      <rect width="97" height="38" fill="#7bbfd8" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#dots" opacity=".45"/><use xlink:href="#photo" x="16"/>
+      <rect x="99" width="147" height="38" fill="#8e8e8e" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#dots" x="99" opacity=".45"/><use xlink:href="#mocr" x="115"/>
+    </g>
+    <g id="sampleTab">
+      <rect width="150" height="38" fill="#8e8e8e" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#dots" opacity=".45"/><use xlink:href="#samples" x="16"/>
+    </g>
+  </defs>
+  <rect width="860" height="252" rx="5" fill="#101112"/>
+  <g font-family="Arial, sans-serif" font-size="14" fill="#e2e3e4">
+    <text x="18" y="43">Today</text>
+    <text x="18" y="109">On the grip</text>
+    <text x="18" y="175">After the drop</text>
+  </g>
+  <g font-family="Oswald, Arial, sans-serif" font-size="13" fill="#000">
+    <g transform="translate(142 18)">
+      <rect width="89" height="38" fill="#7bbfd8" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#photo" x="8"/>
+      <rect x="91" width="139" height="38" fill="#8e8e8e" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#mocr" x="99"/>
+      <rect x="232" width="95" height="38" fill="#8e8e8e" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#surface" x="240"/>
+      <rect x="329" width="142" height="38" fill="#8e8e8e" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#samples" x="337"/>
+    </g>
+    <g transform="translate(142 84)">
+      <use xlink:href="#pair"/>
+      <rect x="248" width="103" height="38" fill="#8e8e8e" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#dots" x="248"/><use xlink:href="#surface" x="264"/>
+      <use xlink:href="#sampleTab" x="353"/>
+      <path d="M256 29v21h182l8 10m-8 -2 8 2 1 -8" fill="none" stroke="#7bbfd8" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(142 150)">
+      <use xlink:href="#pair"/>
+      <use xlink:href="#sampleTab" x="248"/>
+      <path d="M414 0v86" stroke="#555" stroke-width="2"/>
+      <rect x="425" width="103" height="38" fill="#7bbfd8" rx="4" filter="url(#inset)"/>
+      <use xlink:href="#dots" x="425" opacity=".45"/><use xlink:href="#surface" x="441"/>
+      <rect x="609" y="5" width="91" height="28" rx="3" fill="#1e1e1e" stroke="#7bbfd8"/>
+      <text x="619" y="24" fill="#7bbfd8" textLength="71" lengthAdjust="spacingAndGlyphs">Return to tabs</text>
+      <g fill="#000" stroke="#303335">
+        <rect y="46" width="403" height="40" rx="3"/>
+        <rect x="425" y="46" width="275" height="40" rx="3"/>
+      </g>
+      <g fill="#bdbfc3" font-family="monospace" font-size="12">
+        <text x="13" y="71">AS15-85-11416  ·  Elbow Crater</text>
+        <text x="438" y="71">EVA 1  ·  Hadley–Apennine</text>
+      </g>
+    </g>
+  </g>
+</svg>
