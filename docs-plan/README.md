@@ -92,7 +92,7 @@ another. Future missions opt in only when real datasets are available.
   navigator. Keep dependencies pinned and deploy only static HTML/CSS/JS.
 - Apollo 11, 13 and 17 use `videoURLData.csv` for YouTube recordings and
   `videoSegmentData.csv` for footage intervals. Apollo 15 uses
-  `A15/videoClips.json` for synchronized, silent MP4s with camera selection
+  `A15/video/videoClips.json` for synchronized, silent MP4s with camera selection
   and split view. The union of visible clips controls automatic dashboard
   visibility. The navigator draws overlapping cameras separately.
 - The shell owns available space. Media aspect ratios cannot enlarge grid tracks;
@@ -156,6 +156,11 @@ of the state/data flow.
 The [self-hosted video proposal](08-self-hosted-video.md) explores simultaneous
 camera views recovered from Premiere, starting with Apollo 13 launch. It does
 not change the current playback contract.
+
+The [Dockview proposal](10-dockview.md) uses Apollo 15 to explore how a
+visitor could keep two views open together while the mission plays.
+It includes a [tab study](dockview-tabs.svg) and leaves the current
+layout contract in place.
 
 When browser or source behavior contradicts prose, investigate the live evidence
 and correct the documentation. Git retains removed historical analyses and

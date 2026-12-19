@@ -283,10 +283,7 @@ The existing `media.apolloinrealtime.org` host is Cloudflare-proxied. A
 public image request returned HTTP 206 with CORS headers. Verify media
 requests separately. [Cloudflare's CDN terms](https://www.cloudflare.com/service-specific-terms-application-services/)
 require qualifying services for video delivery outside Enterprise arrangements.
-Confirm the account terms before using that route. If needed, evaluate a
-DNS-only `video.apolloinrealtime.org` pointing to InterServer, or a CDN
-that permits video. A new hostname requires an explicit change to the
-current media URL convention, DNS, TLS and nginx configuration.
+Confirm the account terms before using that route.
 
 Keep the existing staging tree under
 `N:\Projects\Apollo\media.apolloinrealtime.org`. Use a versioned path such

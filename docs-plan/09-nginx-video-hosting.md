@@ -1,10 +1,9 @@
 # Serving Apollo video with nginx
 
 The HLS example below covers the proposed legacy mission pilot. Apollo 15
-uses a [separate MP4 collection](../README.md#apollo-15-media) at `/A15/`.
-Its future video server must support cross-origin manifest reads, JSON and
-MP4 content types and byte-range seeking. The sample location below does
-not serve these paths.
+uses a [separate MP4 collection](../README.md#apollo-15-media) at `/A15/video/`.
+Keep cross-origin reads, JSON and MP4 content types and byte-range seeking
+enabled for that directory. The HLS location below covers other missions.
 
 Start the [Apollo 13 pilot](08-self-hosted-video.md#apollo-13-pilot) with
 prepackaged static HLS on the existing InterServer machine. Do all encoding
@@ -223,16 +222,10 @@ cause stalls, try an SSD copy of the event or leave home delivery disabled.
 
 ## Candidate nginx configuration
 
-This example assumes approval for a DNS-only video hostname and a valid
-certificate. Keep existing media routing unchanged until the delivery
-decision in [Storage and delivery](08-self-hosted-video.md#storage-and-delivery)
-is settled. Check whether the same files would also be reachable through
-the Cloudflare-proxied media host before publishing.
-
-Include this in the existing `http` context. Adapt paths and retain the
-host's TLS and security settings. This listener uses the syntax for the
-installed nginx 1.24.0. On nginx 1.25.1 and later use `listen 443 ssl;` and
-`http2 on;` per the [HTTP/2 module documentation](https://nginx.org/en/docs/http/ngx_http_v2_module.html).
+Merge the HLS location into the existing media server and put the log
+format in the `http` context. Preserve other routes, TLS settings and
+access logs. Check the [delivery requirements](08-self-hosted-video.md#storage-and-delivery)
+before publishing the pilot.
 The packaging convention uses simple filenames such as `init.m4a`,
 `init.mp4` and `seg-0001.m4s`. The location excludes other paths.
 
@@ -241,16 +234,9 @@ log_format apollo_hls '$time_iso8601 $uri $status $body_bytes_sent '
                       '$request_time $server_protocol $connection_requests';
 
 server {
-    listen 443 ssl http2;
-    server_name video.apolloinrealtime.org;
-    ssl_certificate     /etc/letsencrypt/live/video.apolloinrealtime.org/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/video.apolloinrealtime.org/privkey.pem;
-    root /var/www/html/media.apolloinrealtime.org;
-    access_log /var/log/nginx/apollo-hls.log apollo_hls buffer=32k flush=5s;
-
-    location / { return 404; }
-
+    # Existing media.apolloinrealtime.org server
     location ~ ^/A(11|13|17)/video/v[0-9]+/([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(m3u8|m4s|mp4|m4a|json)$ {
+        access_log /var/log/nginx/apollo-hls.log apollo_hls buffer=32k flush=5s;
         types {
             application/vnd.apple.mpegurl m3u8;
             video/iso.segment             m4s;
@@ -320,7 +306,7 @@ Run `nginx -t` with the complete configuration before any approved reload.
 On an isolated pilot, substitute real release paths and check from off-host.
 
 ```sh
-base=https://video.apolloinrealtime.org/A13/video/v1
+base=https://media.apolloinrealtime.org/A13/video/v1
 curl --http2 --compressed -sS -D - -o /dev/null "$base/master.m3u8"
 curl --http2 -sS -D - -o /dev/null -H 'Origin: https://apolloinrealtime.org' \
   -r 0-9 "$base/480p/seg-0001.m4s"

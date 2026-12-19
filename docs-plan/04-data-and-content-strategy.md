@@ -38,7 +38,7 @@ and `/{N}/MOCRviz/` are case-sensitive. Preserve photo identifiers, filenames,
 attribution, and source links. Do not add KeyCDN URLs or CDN-switching logic to
 the typed app.
 
-Apollo 15 uses the separate video root `https://video.apolloinrealtime.org/A15/`.
+Apollo 15 uses the video root `https://media.apolloinrealtime.org/A15/video/`.
 The v1 manifest has `baseUrl: "./"` and bare MP4 filenames. Each file sits beside
 `videoClips.json`. The player filters the nine flagged simulations locally.
 `videoClips-no-simulations.json` is a verification reference. See the

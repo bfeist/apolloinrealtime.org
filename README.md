@@ -101,15 +101,11 @@ The website ships its published indexes and mission assets from `public/`.
 
 ### Apollo 15 media
 
-Run `npm run dev:staged` to preview local Apollo 15 video, photographs, terrain, audio,
-waveforms, channel activity and transcripts before publishing. Under
-`N:/Projects/Apollo/media.apolloinrealtime.org/A15/`, the server reads
-`images`, `surface` and `MOCR_audio`. Override those directories with `AIRT_A15_IMAGES`,
-`AIRT_A15_SURFACE` and `AIRT_A15_AUDIO`. Ordinary development and static builds use the public media host.
-
-Staged mode also serves Apollo 11 terrain and crew from the sibling
-`A11/surface` directory (override with `AIRT_A11_SURFACE`). Both surface
-folders include `horizon/results.json` and a regional height grid.
+Run `npm run dev:staged` to serve the entire media tree at `/staged/`.
+Every mission uses the same paths as on `https://media.apolloinrealtime.org/`.
+Set `AIRT_MEDIA_ROOT` to override `N:/Projects/Apollo/media.apolloinrealtime.org`.
+All files support single byte ranges, including MP3s and MP4s. Ordinary
+development and static builds use the public host.
 
 Open [Tranquility Base](http://localhost:5173/11/?t=110:00:00&view=surface)
 or [Elbow Crater](http://localhost:5173/15/?t=122:17:00&view=surface)
@@ -128,12 +124,8 @@ views make the bars brighter. When footage runs out, the audio continues
 over Mission Status. Broadcast simulations are labeled and can be hidden
 under **How to explore**.
 
-The staged video directory is `N:/Projects/Apollo/video.apolloinrealtime.org/A15`.
-Set `AIRT_A15_VIDEO` to override that directory. Both JSON indexes and all
-294 MP4s sit directly inside it. Vite serves them under `/staged/video/A15/`
-with byte ranges. Ordinary development and builds default to
-`https://video.apolloinrealtime.org/A15/`. Set `VITE_VIDEO_ORIGIN` before
-starting Vite or building to change the origin without the mission suffix.
+Both JSON indexes and all 294 MP4s sit directly inside `A15/video/`.
+Vite serves them under `/staged/A15/video/` in staged mode.
 The video collection stays outside Git and the build. Publishing it is separate.
 
 Open [a docking photograph](http://localhost:5173/15/?img=AS15-91-12329)
@@ -145,9 +137,7 @@ times in the captions. Keep the full case-sensitive ID, including any suffix.
 The app and tests use `public/15/indexes/sgAudio.json` for the soundtrack.
 To regenerate it from the catalog, run `uv run python scripts/airt15/sg_media.py --index-only`
 in AIRT-data-processing. Include the generated JSON with the website.
-The staged server reads the SG MP3s from
-the sibling of `MOCR_audio`. Set `AIRT_A15_SG_AUDIO` to override the SG directory.
-Both audio directories support byte-range requests.
+The staged server reads MP3s from `A15/SG_audio/` and `A15/MOCR_audio/`.
 
 Open [launch with space-to-ground](http://localhost:5173/15/?t=-00:01:00) or
 [landing](http://localhost:5173/15/?t=104:42:20&ch=15) and press Play.
