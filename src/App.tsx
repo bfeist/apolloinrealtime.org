@@ -10,17 +10,7 @@ import { useMissionStore } from "./store/missionStore.js";
 const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
   { path: "/index.html", element: <LandingPage /> },
-  ...missionConfigs.flatMap((mission) => {
-    const staged = import.meta.env.DEV && import.meta.env.MODE === "staged";
-    const origin = staged
-      ? "/staged/video"
-      : (import.meta.env.VITE_VIDEO_ORIGIN as string | undefined);
-    const config = {
-      ...mission,
-      ...(staged && mission.id === "15" && { mediaRoot: "/staged/A15" }),
-      ...(mission.videoRoot &&
-        origin && { videoRoot: `${origin.replace(/\/$/, "")}/A${mission.id}` }),
-    };
+  ...missionConfigs.flatMap((config) => {
     const route = {
       loader: ({ request }: { request: Request }) => {
         useMissionStore.getState().initialize(config, new URL(request.url).search);

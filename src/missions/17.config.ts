@@ -1,3 +1,5 @@
+import { mediaOrigin } from "./media.js";
+
 // Apollo 17 mission config. Extracted from `public/17/index.js` (lines 1-22)
 // from the original site. Media URLs use the shared media host.
 //
@@ -12,7 +14,7 @@ export const a17Config: MissionConfig = {
   stopCache: false,
   cdnEnabled: false,
   offline: false,
-  mediaRoot: "https://media.apolloinrealtime.org/A17",
+  mediaRoot: `${mediaOrigin}/A17`,
 
   missionDurationSeconds: 1100980,
   countdownSeconds: 9442,

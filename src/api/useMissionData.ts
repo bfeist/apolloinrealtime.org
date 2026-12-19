@@ -64,7 +64,7 @@ export function useVideoUrlData(config: MissionConfig) {
 export function useVideoSegmentData(config: MissionConfig) {
   return useQuery({
     queryKey: ["mission", config.id, "videoSegment"],
-    enabled: !config.videoRoot,
+    enabled: !config.hostedVideo,
     queryFn: () => fetchers.fetchVideoSegmentData(config),
   });
 }
@@ -77,11 +77,11 @@ function footageOnly(clips: VideoClip[]) {
 }
 export function useVideoClips(config: MissionConfig) {
   const include = useMissionStore((s) => s.includeSimulations);
-  const root = config.videoRoot;
+  const root = `${config.mediaRoot}/video`;
   return useQuery({
     queryKey: ["mission", config.id, "clips", root],
-    enabled: !!root,
-    queryFn: ({ signal }) => fetchers.fetchVideoClips(root ?? "", signal),
+    enabled: !!config.hostedVideo,
+    queryFn: ({ signal }) => fetchers.fetchVideoClips(root, signal),
     select: include ? videoIndex : footageOnly,
   });
 }

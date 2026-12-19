@@ -158,9 +158,9 @@ function MissionExperience({ config }: { config: MissionConfig }) {
                 data-testid="mission-monitor"
               >
                 {videoEmblem}
-                {config.videoRoot ? (
+                {config.hostedVideo ? (
                   <HostedVideo
-                    root={config.videoRoot}
+                    root={`${config.mediaRoot}/video`}
                     clips={hosted.data?.clips}
                     failed={hosted.isError}
                     retry={() => {

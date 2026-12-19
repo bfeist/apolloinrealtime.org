@@ -23,6 +23,30 @@ async function position(page: Page, file: string, offset: number) {
     .toBeCloseTo(offset, 1);
 }
 
+test("deep links and channel switches seek into MP3s with byte ranges", async ({ page }) => {
+  // Ignore the initial bytes=0- metadata probe. Verify the browser's actual seek.
+  async function expectSeek(file: string, action: () => Promise<unknown>) {
+    const [response] = await Promise.all([
+      page.waitForResponse(
+        (r) =>
+          r.url().endsWith("/" + file) &&
+          /^bytes=[1-9]\d*-/.test(r.request().headers().range ?? ""),
+      ),
+      action(),
+    ]);
+    const start = response.request().headers().range?.slice(6).split("-")[0] ?? "";
+    expect(response.status()).toBe(206);
+    expect(response.headers()["content-range"]).toMatch(new RegExp("^bytes " + start + "-"));
+  }
+
+  await expectSeek("A15_SG_608-AAA.mp3", () => page.goto("/15/?t=001:00:00"));
+  await position(page, "608-AAA", 12140.086);
+  await expectSeek("A15_T510073_CH15.mp3", () =>
+    page.getByRole("button", { name: "Listen to CH15" }).click(),
+  );
+  await expect(page.getByTestId("mocr-audio")).toHaveJSProperty("seeking", false);
+});
+
 test("programme starts from the splash, switches channels and stays live through photography", async ({
   page,
 }) => {

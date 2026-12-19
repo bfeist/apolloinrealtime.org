@@ -1,3 +1,5 @@
+import { mediaOrigin } from "./media.js";
+
 // Apollo 11 mission config. Extracted from `public/11/index.js` (lines 1-30)
 // from the original site. Media URLs use the shared media host.
 export const a11Config: MissionConfig = {
@@ -6,7 +8,7 @@ export const a11Config: MissionConfig = {
 
   samples: "collections",
   stopCache: false,
-  mediaRoot: "https://media.apolloinrealtime.org/A11",
+  mediaRoot: `${mediaOrigin}/A11`,
   lpiCdnRoot: "https://www.lpi.usra.edu",
   webCdnRoot: "",
   youtubeSDorHD: 0,

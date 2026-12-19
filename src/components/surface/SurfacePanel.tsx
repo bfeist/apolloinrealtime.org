@@ -30,10 +30,7 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
   const after = useMissionStore(
     (s) => !!landing && (s.hoverSeconds ?? s.seconds) >= landing.endSeconds,
   );
-  const root =
-    import.meta.env.DEV && import.meta.env.MODE === "staged"
-      ? `/staged/A${config.id}/surface`
-      : config.mediaRoot + "/surface";
+  const root = config.mediaRoot + "/surface";
   // Apollo 11 has one walking interval and predates the numbered EVA column.
   const evaAt = (entry: typeof live) =>
     walking ? (entry?.startTimeStr === "109:19:18" ? "1" : undefined) : entry?.surfaceEva;

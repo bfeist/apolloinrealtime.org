@@ -44,7 +44,7 @@ to the programme preserves the console selection. Only the active audio element
 plays while the other cues the next cut. The MOCR panel still drives its own
 audio for Apollo 11 and 13.
 
-Setting `videoRoot` selects [HostedVideo](components/video/HostedVideo.tsx)
+Setting `hostedVideo` to true selects [HostedVideo](components/video/HostedVideo.tsx)
 in place of the YouTube player. The [manifest adapter](data/videoClips.ts)
 validates `videoClips.json`. TanStack Query caches the full collection and
 derives the current selection using the simulation preference in Zustand.

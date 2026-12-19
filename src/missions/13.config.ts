@@ -1,3 +1,5 @@
+import { mediaOrigin } from "./media.js";
+
 // Apollo 13 mission config. Extracted from `public/13/index.js` (lines 1-35)
 // from the original site. Media URLs use the shared media host.
 export const a13Config: MissionConfig = {
@@ -5,9 +7,9 @@ export const a13Config: MissionConfig = {
   name: "Apollo 13",
 
   stopCache: false,
-  mediaRoot: "https://media.apolloinrealtime.org/A13",
-  lpiImageRoot: "https://media.apolloinrealtime.org/A13/images/lpi_mirror",
-  alsjImageRoot: "https://media.apolloinrealtime.org/A13/images/alsj_mirror",
+  mediaRoot: `${mediaOrigin}/A13`,
+  lpiImageRoot: `${mediaOrigin}/A13/images/lpi_mirror`,
+  alsjImageRoot: `${mediaOrigin}/A13/images/alsj_mirror`,
   webCdnRoot: "",
   youtubeSDorHD: 0,
 

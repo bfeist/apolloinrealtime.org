@@ -1,3 +1,5 @@
+import { mediaOrigin } from "./media.js";
+
 // Recording bounds from MISSION_DATA/15/catalog/historical_delivery.tsv.
 export const a15Config: MissionConfig = {
   id: "15",
@@ -5,8 +7,8 @@ export const a15Config: MissionConfig = {
   samples: "traverse",
   sampleMetadata: true,
   stopCache: false,
-  mediaRoot: "https://media.apolloinrealtime.org/A15",
-  videoRoot: "https://video.apolloinrealtime.org/A15",
+  mediaRoot: `${mediaOrigin}/A15`,
+  hostedVideo: true,
   fontLoaderDelay: 3,
   missionDurationSeconds: 1069165,
   countdownSeconds: 43667,

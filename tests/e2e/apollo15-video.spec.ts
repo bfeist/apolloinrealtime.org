@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { parseVideoClips, type VideoClip } from "../../src/data/videoClips.js";
 import { secondsToTimeStr } from "../../src/shell/clock.js";
 
-const root = "/staged/video/A15";
+const root = "/staged/A15/video";
 if (process.env.AIRT_LIVE_MEDIA) test.use({ channel: "chrome" });
 const camera = (page: Page, name: string) =>
   page.getByRole("group", { name: "Cameras" }).getByRole("button", { name, exact: true });
@@ -16,7 +16,7 @@ async function seek(page: Page, get: number) {
 
 test("a failed index can be retried without resetting the mission", async ({ page }) => {
   let offline = true;
-  await page.route("**/A15/videoClips.json", (route) =>
+  await page.route("**/A15/video/videoClips.json", (route) =>
     offline
       ? route.abort()
       : route.fulfill({

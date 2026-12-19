@@ -19,8 +19,8 @@ interface MissionConfig {
   stopCache: boolean;
   /** Root URL of the media CDN (`cMediaCdnRoot`). KeyCDN variants stripped. */
   mediaRoot: string;
-  /** Directory containing videoClips.json and silent MP4s. Omit for YouTube. */
-  videoRoot?: string;
+  /** Use the mission's video/ collection. Omit for YouTube. */
+  hostedVideo?: boolean;
   /** LPI image mirror root (`cLPIImageRoot`). A13 only. */
   lpiImageRoot?: string;
   /** ALSJ image mirror root (`cALSJImageRoot`). A13 only. */
