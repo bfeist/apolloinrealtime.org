@@ -111,11 +111,19 @@ test("replay cuts, rapid seeks, fallback, automatic return and gaps", async ({ p
   const label = page.getByTestId("audio-source");
   const control = page.locator("#playPauseBtn");
   await seek(page, "107:31:07");
-  await position(page, "561-AAA", 1220.001);
+  await position(page, "626-TR3", 6402.615);
+  await seek(page, "109:58:12");
+  await position(page, "626-TR3", 15227.615);
+  await seek(page, "110:01:02");
+  await position(page, "626-AAA", 15397.615);
+  await seek(page, "133:48:48");
+  await position(page, "630-TR4", 15777.674);
+  await seek(page, "149:40:46");
+  await position(page, "574-AAA", 913.154);
   await control.click();
   await expect
     .poll(() => sg.evaluate((a: HTMLAudioElement) => a.currentTime))
-    .toBeGreaterThanOrEqual(1289.403);
+    .toBeGreaterThanOrEqual(1291.375);
   await control.click();
   await seek(page, "192:53:27");
   await position(page, "582-AAA", 5879.05);

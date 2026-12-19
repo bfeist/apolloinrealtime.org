@@ -68,11 +68,20 @@ test("listening intent is independent of the visible panel and highlighted conso
 });
 
 const edit = "public/15/indexes/sgAudio.json";
-test("the prepared edit jumps within reel 561 at fractional GET", () => {
+test("live Falcon audio continues across the former reel 561 replay cut", () => {
   const rows = parseSchedule(JSON.parse(readFileSync(edit, "utf8")), a15Config);
   const before = findActiveSegment(rows, 387069.049);
   const after = findActiveSegment(rows, 387069.05);
+  expect(before?.file).toBe("SG_audio/A15_SG_626-TR3.mp3");
+  expect(after).toBe(before);
+});
+
+test("the prepared edit jumps within reel 574 at fractional GET", () => {
+  const rows = parseSchedule(JSON.parse(readFileSync(edit, "utf8")), a15Config);
+  const before = findActiveSegment(rows, 538847.899);
+  const after = findActiveSegment(rows, 538847.9);
+  expect(before?.file).toBe("SG_audio/A15_SG_574-AAA.mp3");
   expect(before?.file).toBe(after?.file);
   expect(before).not.toBe(after);
-  expect(after).toMatchObject({ offset: 1289.403, kind: "sg", start: 387069.05 });
+  expect(after).toMatchObject({ offset: 1291.375, kind: "sg", start: 538847.9 });
 });

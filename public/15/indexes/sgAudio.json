@@ -56,17 +56,113 @@
     },
     {
       "start": 14920.656,
-      "end": 25645.323,
+      "end": 15140.078,
       "file": "SG_audio/A15_SG_541-AAA.mp3",
       "offset": 7.87,
       "kind": "sg",
       "timing": "transcript"
     },
     {
+      "start": 15140.078,
+      "end": 15310.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 990.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 15310.078,
+      "end": 18950.078,
+      "file": "SG_audio/A15_SG_541-AAA.mp3",
+      "offset": 397.292,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 18950.078,
+      "end": 19025.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 4800.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 19025.078,
+      "end": 19925.078,
+      "file": "SG_audio/A15_SG_541-AAA.mp3",
+      "offset": 4112.292,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 19925.078,
+      "end": 20060.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 5775.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 20060.078,
+      "end": 22565.078,
+      "file": "SG_audio/A15_SG_541-AAA.mp3",
+      "offset": 5147.292,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 22565.078,
+      "end": 22955.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 8415.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 22955.078,
+      "end": 25645.323,
+      "file": "SG_audio/A15_SG_541-AAA.mp3",
+      "offset": 8042.292,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
       "start": 25645.323,
-      "end": 27045.16,
+      "end": 26065.078,
       "file": "SG_audio/A15_SG_542-AAA.mp3",
       "offset": 1.323,
+      "kind": "sg",
+      "timing": "pao-minute"
+    },
+    {
+      "start": 26065.078,
+      "end": 26150.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 11915.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 26150.078,
+      "end": 26997.078,
+      "file": "SG_audio/A15_SG_542-AAA.mp3",
+      "offset": 506.078,
+      "kind": "sg",
+      "timing": "pao-minute"
+    },
+    {
+      "start": 26997.078,
+      "end": 27040.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 12847.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 27040.078,
+      "end": 27045.16,
+      "file": "SG_audio/A15_SG_542-AAA.mp3",
+      "offset": 1396.078,
       "kind": "sg",
       "timing": "pao-minute"
     },
@@ -174,7 +270,7 @@
     },
     {
       "start": 28402.0,
-      "end": 28993.615,
+      "end": 28769.078,
       "file": "MOCR_audio/T510075/A15_T510075_CH15.mp3",
       "offset": 12253.151,
       "kind": "capcom",
@@ -182,10 +278,82 @@
       "channel": 15
     },
     {
-      "start": 28993.615,
+      "start": 28769.078,
+      "end": 29020.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 14619.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 29020.078,
+      "end": 29970.078,
+      "file": "SG_audio/A15_SG_542-AAA.mp3",
+      "offset": 1686.829,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 29970.078,
+      "end": 30030.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 15820.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 30030.078,
+      "end": 31900.078,
+      "file": "SG_audio/A15_SG_542-AAA.mp3",
+      "offset": 2696.829,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 31900.078,
+      "end": 32000.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 17750.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 32000.078,
+      "end": 32780.078,
+      "file": "SG_audio/A15_SG_542-AAA.mp3",
+      "offset": 4666.829,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 32780.078,
+      "end": 32888.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 18630.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 32888.078,
+      "end": 35605.078,
+      "file": "SG_audio/A15_SG_542-AAA.mp3",
+      "offset": 5554.829,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 35605.078,
+      "end": 35690.078,
+      "file": "SG_audio/A15_SG_609-AAA.mp3",
+      "offset": 21455.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 35690.078,
       "end": 38799.072,
       "file": "SG_audio/A15_SG_542-AAA.mp3",
-      "offset": 1660.366,
+      "offset": 8356.829,
       "kind": "sg",
       "timing": "transcript"
     },
@@ -335,7 +503,7 @@
     },
     {
       "start": 76912.636,
-      "end": 78480.0,
+      "end": 78474.244,
       "file": "MOCR_audio/T510078/A15_T510078_CH15.mp3",
       "offset": 516.054,
       "kind": "capcom",
@@ -343,52 +511,93 @@
       "channel": 15
     },
     {
-      "start": 78480.0,
-      "end": 78578.52,
-      "file": "SG_audio/A15_SG_544-AAA.mp3",
-      "offset": 3615.611,
+      "start": 78474.244,
+      "end": 78604.244,
+      "file": "SG_audio/A15_SG_612-AAA.mp3",
+      "offset": 1220.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 78578.52,
-      "end": 81720.0,
+      "start": 78604.244,
+      "end": 81694.244,
       "file": "MOCR_audio/T510078/A15_T510078_CH15.mp3",
-      "offset": 2181.938,
+      "offset": 2207.662,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 81720.0,
-      "end": 81881.859,
-      "file": "SG_audio/A15_SG_544-AAA.mp3",
-      "offset": 3714.131,
+      "start": 81694.244,
+      "end": 81888.244,
+      "file": "SG_audio/A15_SG_612-AAA.mp3",
+      "offset": 4440.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 81881.859,
+      "start": 81888.244,
+      "end": 87053.244,
+      "file": "MOCR_audio/T510078/A15_T510078_CH15.mp3",
+      "offset": 5491.662,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 87053.244,
+      "end": 87228.244,
+      "file": "SG_audio/A15_SG_612-AAA.mp3",
+      "offset": 9799.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 87228.244,
       "end": 91140.461,
       "file": "MOCR_audio/T510078/A15_T510078_CH15.mp3",
-      "offset": 5485.277,
+      "offset": 10831.662,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
       "start": 91140.461,
-      "end": 98573.854,
+      "end": 91169.244,
       "file": "SG_audio/A15_SG_544-AAA.mp3",
       "offset": 4029.811,
       "kind": "sg",
       "timing": "transcript"
     },
     {
-      "start": 98573.854,
+      "start": 91169.244,
+      "end": 91594.244,
+      "file": "SG_audio/A15_SG_612-AAA.mp3",
+      "offset": 13915.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 91594.244,
+      "end": 98514.244,
+      "file": "SG_audio/A15_SG_544-AAA.mp3",
+      "offset": 4483.594,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 98514.244,
+      "end": 98799.244,
+      "file": "SG_audio/A15_SG_612-AAA.mp3",
+      "offset": 21260.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 98799.244,
       "end": 109472.666,
       "file": "SG_audio/A15_SG_545-AAA.mp3",
-      "offset": 9.95,
+      "offset": 235.34,
       "kind": "sg",
       "timing": "transcript"
     },
@@ -596,7 +805,7 @@
     },
     {
       "start": 162133.891,
-      "end": 165600.0,
+      "end": 165595.316,
       "file": "MOCR_audio/T510080/A15_T510080_CH15.mp3",
       "offset": 26102.986,
       "kind": "capcom",
@@ -604,61 +813,86 @@
       "channel": 15
     },
     {
-      "start": 165600.0,
-      "end": 165703.693,
-      "file": "SG_audio/A15_SG_548-AAA.mp3",
-      "offset": 10395.044,
+      "start": 165595.316,
+      "end": 165711.316,
+      "file": "SG_audio/A15_SG_616-AAA.mp3",
+      "offset": 2036.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 165703.693,
-      "end": 169195.0,
+      "start": 165711.316,
+      "end": 169189.316,
       "file": "MOCR_audio/T510080/A15_T510080_CH15.mp3",
-      "offset": 29672.788,
+      "offset": 29680.411,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 169195.0,
-      "end": 169272.327,
-      "file": "SG_audio/A15_SG_549-AAA.mp3",
-      "offset": 0.0,
+      "start": 169189.316,
+      "end": 169279.316,
+      "file": "SG_audio/A15_SG_616-AAA.mp3",
+      "offset": 5630.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 169272.327,
-      "end": 172560.0,
+      "start": 169279.316,
+      "end": 172555.316,
       "file": "MOCR_audio/T510080/A15_T510080_CH15.mp3",
-      "offset": 33241.422,
+      "offset": 33248.411,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 172560.0,
-      "end": 172681.516,
-      "file": "SG_audio/A15_SG_549-AAA.mp3",
-      "offset": 77.327,
+      "start": 172555.316,
+      "end": 172686.316,
+      "file": "SG_audio/A15_SG_616-AAA.mp3",
+      "offset": 8996.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 172681.516,
-      "end": 176621.669,
+      "start": 172686.316,
+      "end": 172803.316,
       "file": "MOCR_audio/T510080/A15_T510080_CH15.mp3",
-      "offset": 36650.611,
+      "offset": 36655.411,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 176621.669,
+      "start": 172803.316,
+      "end": 173566.316,
+      "file": "SG_audio/A15_SG_616-AAA.mp3",
+      "offset": 9244.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 173566.316,
+      "end": 176618.316,
+      "file": "MOCR_audio/T510080/A15_T510080_CH15.mp3",
+      "offset": 37535.411,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 176618.316,
+      "end": 176649.316,
+      "file": "SG_audio/A15_SG_616-AAA.mp3",
+      "offset": 13059.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 176649.316,
       "end": 182825.315,
       "file": "SG_audio/A15_SG_549-AAA.mp3",
-      "offset": 198.843,
+      "offset": 226.49,
       "kind": "sg",
       "timing": "transcript"
     },
@@ -1239,15 +1473,47 @@
     },
     {
       "start": 291984.032,
-      "end": 296970.301,
+      "end": 293808.388,
       "file": "SG_audio/A15_SG_556-AAA.mp3",
       "offset": 4440.742,
       "kind": "sg",
       "timing": "transcript"
     },
     {
+      "start": 293808.388,
+      "end": 293953.388,
+      "file": "SG_audio/A15_SG_622-AAA.mp3",
+      "offset": 655.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 293953.388,
+      "end": 296898.388,
+      "file": "SG_audio/A15_SG_556-AAA.mp3",
+      "offset": 6410.098,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 296898.388,
+      "end": 296963.388,
+      "file": "SG_audio/A15_SG_622-AAA.mp3",
+      "offset": 3745.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 296963.388,
+      "end": 296970.301,
+      "file": "SG_audio/A15_SG_556-AAA.mp3",
+      "offset": 9420.098,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
       "start": 296970.301,
-      "end": 299360.787,
+      "end": 299351.388,
       "file": "MOCR_audio/T510085/A15_T510085_CH15.mp3",
       "offset": 6423.503,
       "kind": "capcom",
@@ -1255,86 +1521,175 @@
       "channel": 15
     },
     {
-      "start": 299360.787,
+      "start": 299351.388,
+      "end": 299513.388,
+      "file": "SG_audio/A15_SG_622-AAA.mp3",
+      "offset": 6198.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 299513.388,
+      "end": 299697.388,
+      "file": "SG_audio/A15_SG_556-AAA.mp3",
+      "offset": 9579.612,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 299697.388,
+      "end": 299718.388,
+      "file": "SG_audio/A15_SG_622-AAA.mp3",
+      "offset": 6544.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 299718.388,
       "end": 301479.776,
       "file": "SG_audio/A15_SG_556-AAA.mp3",
-      "offset": 9427.011,
+      "offset": 9784.612,
       "kind": "sg",
       "timing": "transcript"
     },
     {
       "start": 301479.776,
-      "end": 303679.574,
+      "end": 303643.388,
       "file": "SG_audio/A15_SG_557-AAA.mp3",
       "offset": 10.556,
       "kind": "sg",
       "timing": "transcript"
     },
     {
-      "start": 303679.574,
+      "start": 303643.388,
+      "end": 303713.388,
+      "file": "SG_audio/A15_SG_622-AAA.mp3",
+      "offset": 10490.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 303713.388,
       "end": 306458.245,
       "file": "MOCR_audio/T510085/A15_T510085_CH15.mp3",
-      "offset": 13132.777,
+      "offset": 13166.591,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
       "start": 306458.245,
-      "end": 310477.072,
+      "end": 306486.388,
       "file": "SG_audio/A15_SG_557-AAA.mp3",
       "offset": 2210.354,
       "kind": "sg",
       "timing": "transcript"
     },
     {
-      "start": 310477.072,
-      "end": 317940.0,
+      "start": 306486.388,
+      "end": 306808.388,
+      "file": "SG_audio/A15_SG_622-AAA.mp3",
+      "offset": 13333.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 306808.388,
+      "end": 310403.388,
+      "file": "SG_audio/A15_SG_557-AAA.mp3",
+      "offset": 2560.497,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 310403.388,
+      "end": 310493.388,
+      "file": "SG_audio/A15_SG_622-AAA.mp3",
+      "offset": 17250.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 310493.388,
+      "end": 312086.388,
       "file": "MOCR_audio/T510085/A15_T510085_CH15.mp3",
-      "offset": 19930.274,
+      "offset": 19946.591,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 317940.0,
-      "end": 318087.692,
-      "file": "SG_audio/A15_SG_557-AAA.mp3",
-      "offset": 6281.425,
+      "start": 312086.388,
+      "end": 312450.388,
+      "file": "SG_audio/A15_SG_622-AAA.mp3",
+      "offset": 18933.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 318087.692,
-      "end": 326880.0,
+      "start": 312450.388,
+      "end": 317933.904,
       "file": "MOCR_audio/T510085/A15_T510085_CH15.mp3",
-      "offset": 27540.894,
+      "offset": 21903.591,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 326880.0,
-      "end": 326995.541,
-      "file": "SG_audio/A15_SG_557-AAA.mp3",
-      "offset": 6429.117,
+      "start": 317933.904,
+      "end": 318119.904,
+      "file": "SG_audio/A15_SG_623-AAA.mp3",
+      "offset": 3100.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 326995.541,
+      "start": 318119.904,
+      "end": 326874.904,
+      "file": "MOCR_audio/T510085/A15_T510085_CH15.mp3",
+      "offset": 27573.107,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 326874.904,
+      "end": 327057.904,
+      "file": "SG_audio/A15_SG_623-AAA.mp3",
+      "offset": 12041.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 327057.904,
       "end": 336578.217,
       "file": "MOCR_audio/T510085/A15_T510085_CH15.mp3",
-      "offset": 36448.744,
+      "offset": 36511.107,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
       "start": 336578.217,
-      "end": 337912.467,
+      "end": 336593.904,
       "file": "SG_audio/A15_SG_557-AAA.mp3",
       "offset": 6544.659,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 336593.904,
+      "end": 336686.904,
+      "file": "SG_audio/A15_SG_623-AAA.mp3",
+      "offset": 21760.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 336686.904,
+      "end": 337912.467,
+      "file": "SG_audio/A15_SG_557-AAA.mp3",
+      "offset": 6653.346,
       "kind": "sg",
       "timing": "transcript"
     },
@@ -1596,115 +1951,143 @@
     },
     {
       "start": 374444.251,
-      "end": 385856.251,
+      "end": 381034.385,
       "file": "SG_audio/A15_SG_560-AAA.mp3",
       "offset": 0.0,
       "kind": "sg",
       "timing": "transcript"
     },
     {
+      "start": 381034.385,
+      "end": 381260.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 370.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 381260.385,
+      "end": 381659.385,
+      "file": "SG_audio/A15_SG_560-AAA.mp3",
+      "offset": 6816.134,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 381659.385,
+      "end": 381744.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 995.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 381744.385,
+      "end": 382184.385,
+      "file": "SG_audio/A15_SG_560-AAA.mp3",
+      "offset": 7300.134,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 382184.385,
+      "end": 382308.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 1520.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 382308.385,
+      "end": 382559.385,
+      "file": "SG_audio/A15_SG_560-AAA.mp3",
+      "offset": 7864.134,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 382559.385,
+      "end": 382629.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 1895.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 382629.385,
+      "end": 383978.385,
+      "file": "SG_audio/A15_SG_560-AAA.mp3",
+      "offset": 8185.134,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 383978.385,
+      "end": 384009.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 3314.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 384009.385,
+      "end": 384744.385,
+      "file": "SG_audio/A15_SG_560-AAA.mp3",
+      "offset": 9565.134,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 384744.385,
+      "end": 384776.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 4080.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 384776.385,
+      "end": 385175.385,
+      "file": "SG_audio/A15_SG_560-AAA.mp3",
+      "offset": 10332.134,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 385175.385,
+      "end": 385199.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 4511.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 385199.385,
+      "end": 385856.251,
+      "file": "SG_audio/A15_SG_560-AAA.mp3",
+      "offset": 10755.134,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
       "start": 385856.251,
-      "end": 387069.05,
+      "end": 386954.385,
       "file": "SG_audio/A15_SG_561-AAA.mp3",
       "offset": 9.252,
       "kind": "sg",
       "timing": "transcript"
     },
     {
-      "start": 387069.05,
-      "end": 387132.05,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1289.403,
+      "start": 386954.385,
+      "end": 387366.385,
+      "file": "SG_audio/A15_SG_626-TR3.mp3",
+      "offset": 6290.0,
       "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 387132.05,
-      "end": 387179.625,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1354.828,
-      "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 387179.625,
-      "end": 387182.237,
-      "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 19944.891,
-      "kind": "capcom",
-      "timing": "mocr",
-      "channel": 15
-    },
-    {
-      "start": 387182.237,
-      "end": 387258.237,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1402.403,
-      "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 387258.237,
-      "end": 387259.4,
-      "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 20023.503,
-      "kind": "capcom",
-      "timing": "mocr",
-      "channel": 15
-    },
-    {
-      "start": 387259.4,
-      "end": 387273.4,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1478.403,
-      "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 387273.962,
-      "end": 387297.962,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1492.403,
-      "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 387297.962,
-      "end": 387302.225,
-      "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 20063.228,
-      "kind": "capcom",
-      "timing": "mocr",
-      "channel": 15
-    },
-    {
-      "start": 387302.225,
-      "end": 387316.225,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1516.403,
-      "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 387316.225,
-      "end": 387322.6,
-      "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 20081.491,
-      "kind": "capcom",
-      "timing": "mocr",
-      "channel": 15
-    },
-    {
-      "start": 387322.6,
-      "end": 387366.6,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1530.403,
-      "kind": "sg",
-      "timing": "replay"
+      "timing": "irig"
     },
     {
       "start": 387366.6,
-      "end": 387505.475,
+      "end": 387499.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
       "offset": 20131.866,
       "kind": "capcom",
@@ -1712,119 +2095,86 @@
       "channel": 15
     },
     {
-      "start": 387505.475,
-      "end": 387529.475,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1574.403,
+      "start": 387499.385,
+      "end": 387577.385,
+      "file": "SG_audio/A15_SG_626-TR3.mp3",
+      "offset": 6835.0,
       "kind": "sg",
-      "timing": "replay"
+      "timing": "irig"
     },
     {
-      "start": 387529.475,
-      "end": 387545.0,
+      "start": 387577.385,
+      "end": 388174.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 20294.741,
+      "offset": 20342.65,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 387545.0,
-      "end": 387555.0,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1598.403,
+      "start": 388174.385,
+      "end": 388212.385,
+      "file": "SG_audio/A15_SG_626-TR3.mp3",
+      "offset": 7510.0,
       "kind": "sg",
-      "timing": "replay"
+      "timing": "irig"
     },
     {
-      "start": 387555.6,
-      "end": 387565.6,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1608.403,
-      "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 387565.6,
-      "end": 388183.925,
+      "start": 388212.385,
+      "end": 388529.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 20330.866,
+      "offset": 20977.65,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 388183.925,
-      "end": 388203.925,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1618.403,
+      "start": 388529.385,
+      "end": 388628.385,
+      "file": "SG_audio/A15_SG_626-TR3.mp3",
+      "offset": 7865.0,
       "kind": "sg",
-      "timing": "replay"
+      "timing": "irig"
     },
     {
-      "start": 388203.925,
-      "end": 388540.3,
+      "start": 388628.385,
+      "end": 388708.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 20969.191,
+      "offset": 21393.65,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 388540.3,
-      "end": 388606.3,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1638.403,
+      "start": 388708.385,
+      "end": 388773.385,
+      "file": "SG_audio/A15_SG_626-TR3.mp3",
+      "offset": 8044.0,
       "kind": "sg",
-      "timing": "replay"
+      "timing": "irig"
     },
     {
-      "start": 388606.975,
-      "end": 388616.975,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1704.403,
-      "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 388616.975,
-      "end": 388720.15,
+      "start": 388773.385,
+      "end": 388990.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 21382.241,
+      "offset": 21538.65,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 388720.15,
-      "end": 388732.15,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1714.403,
+      "start": 388990.385,
+      "end": 389235.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 8326.0,
       "kind": "sg",
-      "timing": "replay"
+      "timing": "irig"
     },
     {
-      "start": 388732.15,
-      "end": 388753.8,
-      "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 21497.416,
-      "kind": "capcom",
-      "timing": "mocr",
-      "channel": 15
-    },
-    {
-      "start": 388753.8,
-      "end": 388763.8,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 1726.403,
-      "kind": "sg",
-      "timing": "replay"
-    },
-    {
-      "start": 388763.8,
+      "start": 389235.385,
       "end": 389244.35,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 21529.066,
+      "offset": 22000.65,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
@@ -1865,41 +2215,65 @@
     },
     {
       "start": 389523.249,
-      "end": 395398.402,
+      "end": 391434.385,
       "file": "SG_audio/A15_SG_561-AAA.mp3",
       "offset": 1782.847,
       "kind": "sg",
       "timing": "transcript"
     },
     {
-      "start": 395398.402,
-      "end": 395876.475,
+      "start": 391434.385,
+      "end": 391534.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 10770.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 391534.385,
+      "end": 395294.385,
+      "file": "SG_audio/A15_SG_561-AAA.mp3",
+      "offset": 3793.983,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 395294.385,
+      "end": 395404.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 14630.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 395404.385,
+      "end": 395858.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 28163.667,
+      "offset": 28169.65,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 395876.475,
-      "end": 395917.475,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 7693.174,
+      "start": 395858.385,
+      "end": 395924.385,
+      "file": "SG_audio/A15_SG_626-TR3.mp3",
+      "offset": 15194.0,
       "kind": "sg",
-      "timing": "replay"
+      "timing": "irig"
     },
     {
-      "start": 395917.475,
+      "start": 395924.385,
       "end": 396000.0,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 28682.741,
+      "offset": 28689.65,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
       "start": 396000.0,
-      "end": 396120.0,
+      "end": 396024.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH14.mp3",
       "offset": 28766.62,
       "kind": "capcom",
@@ -1907,8 +2281,25 @@
       "channel": 14
     },
     {
+      "start": 396024.385,
+      "end": 396117.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 15360.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 396117.385,
+      "end": 396120.0,
+      "file": "MOCR_audio/T510088/A15_T510088_CH14.mp3",
+      "offset": 28884.005,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 14
+    },
+    {
       "start": 396120.0,
-      "end": 397560.0,
+      "end": 397551.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
       "offset": 28885.266,
       "kind": "capcom",
@@ -1916,16 +2307,24 @@
       "channel": 15
     },
     {
-      "start": 397560.0,
+      "start": 397551.385,
+      "end": 397704.385,
+      "file": "SG_audio/A15_SG_626-AAA.mp3",
+      "offset": 16887.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 397704.385,
       "end": 397716.778,
       "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 7763.523,
+      "offset": 7907.908,
       "kind": "sg",
       "timing": "pao-minute"
     },
     {
       "start": 397716.778,
-      "end": 401160.0,
+      "end": 401151.385,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
       "offset": 30482.044,
       "kind": "capcom",
@@ -1933,18 +2332,18 @@
       "channel": 15
     },
     {
-      "start": 401160.0,
-      "end": 401242.409,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 7920.301,
+      "start": 401151.385,
+      "end": 401249.385,
+      "file": "SG_audio/A15_SG_626-TR2.mp3",
+      "offset": 20487.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 401242.409,
+      "start": 401249.385,
       "end": 403569.544,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 34007.674,
+      "offset": 34014.65,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
@@ -1984,7 +2383,7 @@
     },
     {
       "start": 403817.35,
-      "end": 404760.0,
+      "end": 404753.399,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
       "offset": 36582.616,
       "kind": "capcom",
@@ -1992,78 +2391,101 @@
       "channel": 15
     },
     {
-      "start": 404760.0,
-      "end": 404826.229,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 8002.71,
+      "start": 404753.399,
+      "end": 405105.399,
+      "file": "SG_audio/A15_SG_627-AAA.mp3",
+      "offset": 3194.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 404826.229,
-      "end": 405000.0,
+      "start": 405105.399,
+      "end": 408355.399,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 37591.494,
+      "offset": 37870.665,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 405000.0,
-      "end": 405061.304,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 8310.236,
+      "start": 408355.399,
+      "end": 408483.399,
+      "file": "SG_audio/A15_SG_627-AAA.mp3",
+      "offset": 6796.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 405061.304,
-      "end": 408360.0,
+      "start": 408483.399,
+      "end": 411955.399,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 37826.57,
+      "offset": 41248.665,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 408360.0,
-      "end": 408469.544,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 8394.655,
+      "start": 411955.399,
+      "end": 412084.399,
+      "file": "SG_audio/A15_SG_627-AAA.mp3",
+      "offset": 10396.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 408469.544,
-      "end": 411960.0,
+      "start": 412084.399,
+      "end": 415502.399,
       "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 41234.809,
+      "offset": 44849.665,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 411960.0,
-      "end": 412078.588,
-      "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 8504.198,
+      "start": 415502.399,
+      "end": 415619.399,
+      "file": "SG_audio/A15_SG_627-AAA.mp3",
+      "offset": 13943.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 412078.588,
-      "end": 415505.045,
-      "file": "MOCR_audio/T510088/A15_T510088_CH15.mp3",
-      "offset": 44843.854,
-      "kind": "capcom",
-      "timing": "mocr",
-      "channel": 15
+      "start": 415619.399,
+      "end": 416025.399,
+      "file": "SG_audio/A15_SG_561-AAA.mp3",
+      "offset": 8737.141,
+      "kind": "sg",
+      "timing": "transcript"
     },
     {
-      "start": 415505.045,
+      "start": 416025.399,
+      "end": 416065.399,
+      "file": "SG_audio/A15_SG_627-AAA.mp3",
+      "offset": 14466.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 416065.399,
+      "end": 417893.399,
+      "file": "SG_audio/A15_SG_561-AAA.mp3",
+      "offset": 9183.141,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 417893.399,
+      "end": 417932.399,
+      "file": "SG_audio/A15_SG_627-AAA.mp3",
+      "offset": 16334.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 417932.399,
       "end": 418059.258,
       "file": "SG_audio/A15_SG_561-AAA.mp3",
-      "offset": 8622.787,
+      "offset": 11050.141,
       "kind": "sg",
       "timing": "transcript"
     },
@@ -2101,9 +2523,25 @@
     },
     {
       "start": 460347.993,
-      "end": 466916.441,
+      "end": 466615.326,
       "file": "SG_audio/A15_SG_566-AAA.mp3",
       "offset": 20.641,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 466615.326,
+      "end": 466690.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 665.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 466690.326,
+      "end": 466916.441,
+      "file": "SG_audio/A15_SG_566-AAA.mp3",
+      "offset": 6362.974,
       "kind": "sg",
       "timing": "transcript"
     },
@@ -2143,7 +2581,7 @@
     },
     {
       "start": 468046.706,
-      "end": 469600.143,
+      "end": 469492.326,
       "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
       "offset": 41150.891,
       "kind": "capcom",
@@ -2151,18 +2589,185 @@
       "channel": 15
     },
     {
-      "start": 469600.143,
-      "end": 474262.026,
+      "start": 469492.326,
+      "end": 469604.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 3542.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 469604.326,
+      "end": 471195.326,
       "file": "SG_audio/A15_SG_566-AAA.mp3",
-      "offset": 6800.117,
+      "offset": 6804.3,
       "kind": "sg",
       "timing": "transcript"
     },
     {
-      "start": 474262.026,
+      "start": 471195.326,
+      "end": 471420.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 5245.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 471420.326,
+      "end": 471475.326,
+      "file": "SG_audio/A15_SG_566-AAA.mp3",
+      "offset": 8620.3,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 471475.326,
+      "end": 471706.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 5525.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 471706.326,
+      "end": 474120.326,
+      "file": "SG_audio/A15_SG_566-AAA.mp3",
+      "offset": 8906.3,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 474120.326,
+      "end": 474265.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 8170.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 474265.326,
+      "end": 478394.326,
+      "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
+      "offset": 47369.512,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 478394.326,
+      "end": 478615.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 12444.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 478615.326,
+      "end": 480405.326,
+      "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
+      "offset": 51719.512,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 480405.326,
+      "end": 480578.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 14455.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 480578.326,
+      "end": 481565.326,
+      "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
+      "offset": 53682.512,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 481565.326,
+      "end": 481756.326,
+      "file": "SG_audio/A15_SG_630-TR4.mp3",
+      "offset": 15615.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 481756.326,
+      "end": 481908.326,
+      "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
+      "offset": 54860.512,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 481908.326,
+      "end": 481962.326,
+      "file": "SG_audio/A15_SG_630-TR4.mp3",
+      "offset": 15958.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 481962.326,
+      "end": 482132.326,
+      "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
+      "offset": 55066.512,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 482132.326,
+      "end": 482225.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 16182.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 482225.326,
+      "end": 482562.326,
+      "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
+      "offset": 55329.512,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 482562.326,
+      "end": 482660.326,
+      "file": "SG_audio/A15_SG_630-TR4.mp3",
+      "offset": 16612.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 482660.326,
+      "end": 485625.326,
+      "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
+      "offset": 55764.512,
+      "kind": "capcom",
+      "timing": "mocr",
+      "channel": 15
+    },
+    {
+      "start": 485625.326,
+      "end": 485782.326,
+      "file": "SG_audio/A15_SG_630-AAA.mp3",
+      "offset": 19675.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 485782.326,
       "end": 487500.0,
       "file": "MOCR_audio/T510090/A15_T510090_CH15.mp3",
-      "offset": 47366.211,
+      "offset": 58886.512,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
@@ -2417,15 +3022,31 @@
     },
     {
       "start": 551549.711,
-      "end": 554859.05,
+      "end": 554603.599,
       "file": "SG_audio/A15_SG_575-AAA.mp3",
       "offset": 5.049,
       "kind": "sg",
       "timing": "transcript"
     },
     {
+      "start": 554603.599,
+      "end": 554852.599,
+      "file": "SG_audio/A15_SG_634-AAA.mp3",
+      "offset": 866.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 554852.599,
+      "end": 554859.05,
+      "file": "SG_audio/A15_SG_575-AAA.mp3",
+      "offset": 3307.937,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
       "start": 554859.05,
-      "end": 558180.0,
+      "end": 558145.599,
       "file": "MOCR_audio/T510095/A15_T510095_CH14.mp3",
       "offset": 8121.599,
       "kind": "capcom",
@@ -2433,50 +3054,58 @@
       "channel": 14
     },
     {
-      "start": 558180.0,
-      "end": 558600.827,
-      "file": "SG_audio/A15_SG_575-AAA.mp3",
-      "offset": 3332.466,
+      "start": 558145.599,
+      "end": 558605.599,
+      "file": "SG_audio/A15_SG_634-AAA.mp3",
+      "offset": 4408.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 558600.827,
-      "end": 561600.0,
+      "start": 558605.599,
+      "end": 561594.599,
       "file": "MOCR_audio/T510095/A15_T510095_CH14.mp3",
-      "offset": 11863.376,
+      "offset": 11868.149,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 14
     },
     {
-      "start": 561600.0,
-      "end": 561808.907,
-      "file": "SG_audio/A15_SG_575-AAA.mp3",
-      "offset": 3753.293,
+      "start": 561594.599,
+      "end": 561813.599,
+      "file": "SG_audio/A15_SG_634-AAA.mp3",
+      "offset": 7857.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 561808.907,
-      "end": 565200.0,
+      "start": 561813.599,
+      "end": 565194.599,
       "file": "MOCR_audio/T510095/A15_T510095_CH14.mp3",
-      "offset": 15071.456,
+      "offset": 15076.149,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 14
     },
     {
-      "start": 565200.0,
+      "start": 565194.599,
+      "end": 565375.599,
+      "file": "SG_audio/A15_SG_634-AAA.mp3",
+      "offset": 11457.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 565375.599,
       "end": 565606.766,
       "file": "SG_audio/A15_SG_575-AAA.mp3",
-      "offset": 3962.2,
+      "offset": 4137.799,
       "kind": "sg",
       "timing": "pao-minute"
     },
     {
       "start": 565606.766,
-      "end": 568800.0,
+      "end": 568794.599,
       "file": "MOCR_audio/T510095/A15_T510095_CH14.mp3",
       "offset": 18869.315,
       "kind": "capcom",
@@ -2484,44 +3113,60 @@
       "channel": 14
     },
     {
-      "start": 568800.0,
-      "end": 569071.177,
-      "file": "SG_audio/A15_SG_575-AAA.mp3",
-      "offset": 4368.966,
+      "start": 568794.599,
+      "end": 569076.599,
+      "file": "SG_audio/A15_SG_634-AAA.mp3",
+      "offset": 15057.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 569071.177,
-      "end": 572400.0,
+      "start": 569076.599,
+      "end": 572394.599,
       "file": "MOCR_audio/T510095/A15_T510095_CH14.mp3",
-      "offset": 22333.727,
+      "offset": 22339.149,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 14
     },
     {
-      "start": 572400.0,
-      "end": 572537.597,
-      "file": "SG_audio/A15_SG_575-AAA.mp3",
-      "offset": 4640.143,
+      "start": 572394.599,
+      "end": 572544.599,
+      "file": "SG_audio/A15_SG_634-AAA.mp3",
+      "offset": 18657.0,
       "kind": "sg",
-      "timing": "pao-minute"
+      "timing": "irig"
     },
     {
-      "start": 572537.597,
-      "end": 576127.644,
+      "start": 572544.599,
+      "end": 576111.599,
       "file": "MOCR_audio/T510095/A15_T510095_CH14.mp3",
-      "offset": 25800.147,
+      "offset": 25807.149,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 14
     },
     {
-      "start": 576127.644,
+      "start": 576111.599,
+      "end": 576177.599,
+      "file": "SG_audio/A15_SG_634-TR3.mp3",
+      "offset": 22374.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 576177.599,
+      "end": 576256.599,
+      "file": "SG_audio/A15_SG_634-AAA.mp3",
+      "offset": 22440.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 576256.599,
       "end": 582298.904,
       "file": "SG_audio/A15_SG_575-AAA.mp3",
-      "offset": 4777.74,
+      "offset": 4906.695,
       "kind": "sg",
       "timing": "transcript"
     },
@@ -2822,40 +3467,152 @@
     },
     {
       "start": 636960.71,
-      "end": 639084.324,
+      "end": 638956.714,
       "file": "SG_audio/A15_SG_580-AAA.mp3",
       "offset": 9291.386,
       "kind": "sg",
       "timing": "transcript"
     },
     {
+      "start": 638956.714,
+      "end": 639071.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 205.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 639071.714,
+      "end": 639084.324,
+      "file": "SG_audio/A15_SG_580-AAA.mp3",
+      "offset": 11402.39,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
       "start": 639084.324,
-      "end": 641718.426,
+      "end": 639266.714,
       "file": "SG_audio/A15_SG_581-AAA.mp3",
       "offset": 321.507,
       "kind": "sg",
       "timing": "transcript"
     },
     {
-      "start": 641718.426,
-      "end": 643984.215,
+      "start": 639266.714,
+      "end": 639420.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 515.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 639420.714,
+      "end": 639726.714,
+      "file": "SG_audio/A15_SG_581-AAA.mp3",
+      "offset": 657.897,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 639726.714,
+      "end": 639811.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 975.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 639811.714,
+      "end": 639986.714,
+      "file": "SG_audio/A15_SG_581-AAA.mp3",
+      "offset": 1048.897,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 639986.714,
+      "end": 640101.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 1235.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 640101.714,
+      "end": 640271.714,
+      "file": "SG_audio/A15_SG_581-AAA.mp3",
+      "offset": 1338.897,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 640271.714,
+      "end": 640416.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 1520.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 640416.714,
+      "end": 640521.714,
+      "file": "SG_audio/A15_SG_581-AAA.mp3",
+      "offset": 1653.897,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 640521.714,
+      "end": 640621.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 1770.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 640621.714,
+      "end": 641446.714,
+      "file": "SG_audio/A15_SG_581-AAA.mp3",
+      "offset": 1858.897,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 641446.714,
+      "end": 641721.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 2695.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 641721.714,
+      "end": 643971.714,
       "file": "MOCR_audio/T510097/A15_T510097_CH15.mp3",
-      "offset": 34811.255,
+      "offset": 34814.544,
       "kind": "capcom",
       "timing": "mocr",
       "channel": 15
     },
     {
-      "start": 643984.215,
+      "start": 643971.714,
+      "end": 648773.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 5220.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 648773.714,
       "end": 648781.322,
       "file": "SG_audio/A15_SG_581-AAA.mp3",
-      "offset": 2955.609,
+      "offset": 7745.108,
       "kind": "sg",
       "timing": "transcript"
     },
     {
       "start": 648781.322,
-      "end": 651111.458,
+      "end": 651107.714,
       "file": "MOCR_audio/T510097/A15_T510097_CH15.mp3",
       "offset": 41874.152,
       "kind": "capcom",
@@ -2863,18 +3620,42 @@
       "channel": 15
     },
     {
-      "start": 651111.458,
+      "start": 651107.714,
+      "end": 653876.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 12356.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 653876.714,
       "end": 654904.244,
       "file": "SG_audio/A15_SG_581-AAA.mp3",
-      "offset": 7752.716,
+      "offset": 10517.972,
       "kind": "sg",
       "timing": "transcript"
     },
     {
       "start": 654904.244,
-      "end": 655712.518,
+      "end": 655573.714,
       "file": "SG_audio/A15_SG_582-AAA.mp3",
       "offset": 95.244,
+      "kind": "sg",
+      "timing": "pao-minute"
+    },
+    {
+      "start": 655573.714,
+      "end": 655703.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 16822.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 655703.714,
+      "end": 655712.518,
+      "file": "SG_audio/A15_SG_582-AAA.mp3",
+      "offset": 894.714,
       "kind": "sg",
       "timing": "pao-minute"
     },
@@ -2889,7 +3670,7 @@
     },
     {
       "start": 655800.0,
-      "end": 658276.71,
+      "end": 658261.714,
       "file": "MOCR_audio/T510099/A15_T510099_CH15.mp3",
       "offset": 215.793,
       "kind": "capcom",
@@ -2897,10 +3678,34 @@
       "channel": 15
     },
     {
-      "start": 658276.71,
+      "start": 658261.714,
+      "end": 658411.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 19510.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 658411.714,
+      "end": 660431.714,
+      "file": "SG_audio/A15_SG_582-AAA.mp3",
+      "offset": 1038.522,
+      "kind": "sg",
+      "timing": "transcript"
+    },
+    {
+      "start": 660431.714,
+      "end": 660694.714,
+      "file": "SG_audio/A15_SG_638-AAA.mp3",
+      "offset": 21680.0,
+      "kind": "sg",
+      "timing": "irig"
+    },
+    {
+      "start": 660694.714,
       "end": 660710.921,
       "file": "SG_audio/A15_SG_582-AAA.mp3",
-      "offset": 903.518,
+      "offset": 3321.522,
       "kind": "sg",
       "timing": "transcript"
     },
