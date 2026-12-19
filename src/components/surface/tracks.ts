@@ -37,7 +37,7 @@ export interface Projection {
 // individual walkers at their descent calls in the AiRT transcript.
 const descents = [
   { eva: 1, CDR: "119:55:49", LMP: "120:03:04" },
-  { eva: 2, CDR: "142:27:19", LMP: null },
+  { eva: 2, CDR: "142:27:19", LMP: "142:37:33" },
   { eva: 3, CDR: "163:32:19", LMP: "163:34:10" },
 ];
 
@@ -60,8 +60,6 @@ export function buildTracks(map: Projection, crew: CrewRecord[], rover: RoverRec
       if (row.eva !== walk.eva) continue;
       const role = row.person === commander ? "CDR" : row.person === pilot ? "LMP" : null;
       if (!role) throw new Error("Unexpected crew member");
-      const start = walk[role];
-      if (!start) continue;
       const [longitude, latitude] = row.lonLat;
       tracks[role].push({
         x: (longitude - lon) * east,
@@ -72,10 +70,8 @@ export function buildTracks(map: Projection, crew: CrewRecord[], rover: RoverRec
       });
     }
     for (const person of ["CDR", "LMP"] as const) {
-      const start = walk[person];
-      if (!start) continue;
       const path = tracks[person];
-      const first = timeStrToSeconds(start);
+      const first = timeStrToSeconds(walk[person]);
       const atDescent = position(path, first);
       tracks[person] = path.filter((p) => p.get > first);
       if (atDescent) tracks[person].unshift(atDescent);

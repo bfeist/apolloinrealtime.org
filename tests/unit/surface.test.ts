@@ -67,7 +67,24 @@ test("manual tracking follows the selected marker whenever it is available", () 
   expect(at(1, "121:56:00", "LM").center).toEqual({ x: 0, z: 0 });
   expect(at(1, "121:56:00", "CDR").target).toBe("Rover");
   expect(at(1, "119:55:49", "LMP").target).toBe("LM");
-  expect(at(2, "145:42:46", "LMP").target).toBe("Rover");
+  expect(at(2, "145:42:46", "LMP").target).toBe("LMP");
+});
+
+test("Irwin walks separately on EVA 2 and follows the rover only while aboard", () => {
+  expect(at(2, "142:37:32").markers.LMP).toBeUndefined();
+  expect(at(2, "142:37:33").markers.LMP).toBeDefined();
+  const ride = at(2, "143:30:00", "LMP");
+  expect(ride.target).toBe("Rover");
+  expect(ride.markers.LMP).toBeUndefined();
+  const genesis = at(2, "145:42:46", "LMP");
+  expect(genesis.center.x).toBeCloseTo(895.9, 0);
+  expect(genesis.center.z).toBeCloseTo(4524.4, 0);
+  const rake = at(2, "145:57:24", "LMP");
+  expect(rake.center.x).toBeGreaterThan(915);
+  expect(rake.markers.CDR?.x).toBeLessThan(895);
+  expect(at(2, "146:20:00", "LMP").target).toBe("Rover");
+  expect(at(2, "148:32:16", "LMP").center.x).toBeCloseTo(0.4, 0);
+  expect(at(2, "149:07:00").markers.LMP).toBeUndefined();
 });
 
 test("fractional GET respects stops, hidden legs, deployment and parking", () => {

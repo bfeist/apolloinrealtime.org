@@ -154,7 +154,14 @@ test("Apollo 15 surface follows the shared GET across moonwalks and gaps", async
   await expect(page.getByText("No moonwalk in progress at this time.")).toBeVisible();
   await expect(terrain).toHaveCount(0);
   await seek("145:42:46");
-  await expect(terrain).toHaveAccessibleDescription("Scott, Rover, Falcon");
+  await expect(terrain).toHaveAccessibleDescription("Scott, Irwin, Rover, Falcon");
+  for (let i = 0; i < 3; i++) await terrain.press("Enter");
+  await expect(terrain).toHaveAccessibleName(/Following Irwin/);
+  await seek("146:20:00");
+  await expect(terrain).toHaveAccessibleDescription("Rover, Falcon");
+  await expect(terrain).toHaveAccessibleName(/Following Rover/);
+  await seek("146:37:51");
+  await expect(terrain).toHaveAccessibleName(/Following Irwin/);
   await seek("165:30:00");
   await expect(terrain).toHaveAccessibleDescription("Scott, Irwin, Rover, Falcon");
   await seek("200:00:00");
