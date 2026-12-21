@@ -55,16 +55,16 @@ test("reject malformed edits, overlaps and unsafe paths", () => {
 test("listening intent is independent of the visible panel and highlighted console", () => {
   const state = useMissionStore.getState;
   state().initialize(a15Config, "");
-  expect(state()).toMatchObject({ rightTab: "mocr", selectedChannel: 15, listening: "programme" });
+  expect(state()).toMatchObject({ rightTab: "photo", selectedChannel: 15, listening: "programme" });
   state().selectChannel(15);
   state().setRightTab("photo");
   expect(state().listening).toBe("channel");
   state().listenToProgramme();
   expect(state().selectedChannel).toBe(15);
   state().initialize(a15Config, "?ch=15");
-  expect(state().listening).toBe("channel");
+  expect(state()).toMatchObject({ rightTab: "mocr", listening: "channel" });
   state().initialize(a15Config, "?ch=999");
-  expect(state().listening).toBe("programme");
+  expect(state()).toMatchObject({ rightTab: "photo", listening: "programme" });
 });
 
 const edit = "public/15/indexes/sgAudio.json";

@@ -28,6 +28,8 @@ test("Apollo 15 desktop channel rows fit and stay still on hover", async ({ page
 test("Apollo 15 room controls cover every channel without a console marker", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/15/?t=000:00:36");
+  await expect(page.locator("#photoTab")).toHaveAttribute("aria-selected", "true");
+  await page.locator("#mocrTab").click();
   const additional = page.getByRole("region", { name: "Additional Mission Control channels" });
   await expect(additional).toBeVisible();
 

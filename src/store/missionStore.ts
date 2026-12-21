@@ -90,7 +90,6 @@ export const useMissionStore = create<MissionState>((set) => ({
     const params = new URLSearchParams(search);
     const surface =
       config.features?.surface && params.get("view") === "surface" && !params.get("img");
-    const showPhoto = linkedChannel === null && (config.id !== "15" || params.get("img"));
     set({
       seconds: currentGet(),
       hoverSeconds: null,
@@ -99,7 +98,7 @@ export const useMissionStore = create<MissionState>((set) => ({
       muted: false,
       seekRevision: 0,
       photoSeek: null,
-      rightTab: surface ? "surface" : showPhoto ? "photo" : "mocr",
+      rightTab: surface ? "surface" : linkedChannel === null ? "photo" : "mocr",
       textTab: "transcript",
       selectedChannel: linkedChannel ?? catalog?.defaultChannel ?? null,
       listening: linkedChannel === null ? "programme" : "channel",

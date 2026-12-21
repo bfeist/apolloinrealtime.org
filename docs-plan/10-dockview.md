@@ -154,9 +154,10 @@ the menu without dragging. Never require a long press to discover a feature.
 ## One listening choice, anywhere on screen
 
 Apollo 15 already separates [what plays](../src/components/audio/MissionAudio.tsx)
-from what is on screen. It opens on Mission Control Audio with CAPCOM-R
-(CH15) selected for inspection, while the visitor hears the space-to-ground
-programme. A blue console and a different audible source can be confusing.
+from what is on screen. It opens on Photography with the space-to-ground
+programme as the audio source. When the visitor opens Mission Control Audio,
+CAPCOM-R (CH15) is selected for inspection. A blue console and a different
+audible source can be confusing.
 Make that distinction explicit before adding more views.
 
 Use the existing source line below the left controls. Turn the source
