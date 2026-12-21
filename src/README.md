@@ -25,7 +25,9 @@ in footage the monitor shows a faded, centered mission insignia behind the
 status readouts. The dashboard spans the video monitor. The separate Photography tab
 follows GET using the shared photo index. Apollo 15 flight IDs already include
 the AS15 prefix.
-An empty filename selects the same supporting image layout as Apollo 17.
+Apollo 15 supporting rows leave column three empty and point column four
+at a single full-resolution file in `A15/images/supporting/` for all viewer sizes.
+Apollo 17 keeps its separate supporting image sizes.
 The mission patch is the
 [NASA insignia](https://commons.wikimedia.org/wiki/File:Apollo_15-insignia.png).
 

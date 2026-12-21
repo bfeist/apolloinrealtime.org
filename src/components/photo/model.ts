@@ -83,6 +83,11 @@ export function photoResolverFor(config: MissionConfig): PhotoUrlResolver {
       return { thumb: url, full: url, highRes: url };
     }
 
+    if (config.id === "15" && entry.supportingFilename !== "") {
+      const url = `${mediaRoot}/images/supporting/${entry.supportingFilename}`;
+      return { thumb: url, full: url, highRes: url };
+    }
+
     // A15 includes the mission prefix in the inventory ID. A17 omits it.
     const isFlight = entry.filename !== "";
     const subdir = isFlight ? "flight" : "supporting";
