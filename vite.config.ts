@@ -9,6 +9,7 @@ import { missionConfigs } from "./src/missions/index.js";
 const projectRoot = import.meta.dirname;
 
 const template = resolve(projectRoot, "index.html");
+const station7 = resolve(projectRoot, "15/station7/index.html");
 const missionEntries = missionConfigs.map(({ id }) =>
   normalizePath(resolve(projectRoot, id, "index.html")),
 );
@@ -30,6 +31,8 @@ const pageMetadata = (): Plugin => ({
     if (missionEntries.includes(normalizePath(id))) return readFile(template, "utf8");
   },
   transformIndexHtml(html, context) {
+    // The standalone TV experiment supplies its own title and metadata.
+    if (normalizePath(context.filename) === normalizePath(station7)) return html;
     const mission = configForPath(context.originalUrl ?? context.path);
     return {
       html: mission ? html.replace('data-mission="landing"', `data-mission="${mission.id}"`) : html,
@@ -77,7 +80,7 @@ export default defineConfig({
   },
   plugins: [react(), stagedMedia(), trailingSlashRedirect(), pageMetadata()],
   build: {
-    rolldownOptions: { input: [template, ...missionEntries] },
+    rolldownOptions: { input: [template, ...missionEntries, station7] },
     outDir: ".local/dist",
     emptyOutDir: true,
   },
