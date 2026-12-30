@@ -271,7 +271,11 @@ test("blue dots seek from terrain and overview, then the arrow and X step back o
   await get.press("Enter");
   await expect(terrain).toHaveAccessibleName(/Following Rover/);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("button", { name: "Show photos" }).click();
+  await expect(page.getByRole("button", { name: "Overview", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.getByRole("button", { name: "Photos", exact: true }).click();
   const opacity = page.getByRole("slider", { name: "Photo opacity" });
   await expect(shrink).toBeInViewport({ ratio: 1 });
   await expect(terrain).toHaveAccessibleName(/Irwin for AS15-90-12209/);

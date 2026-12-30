@@ -44,7 +44,7 @@ interface MissionState {
 // One route-owned timer calls tick. Seeking never waits for a data request.
 let clock = new MissionPlayback(0, 0, 0);
 let mission: MissionConfig | null = null;
-const currentGet = (): number =>
+export const currentGet = (): number =>
   mission ? missionElapsedToGet(mission, clock.value) : clock.value;
 export const useMissionStore = create<MissionState>((set) => ({
   seconds: 0,

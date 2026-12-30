@@ -1,5 +1,9 @@
 import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
-import { useCrewStatusData, useMissionStagesData } from "../../api/useMissionData.js";
+import {
+  useCrewStatusData,
+  useMissionStagesData,
+  useVideoClips,
+} from "../../api/useMissionData.js";
 import { findCrewStatusIndex } from "../../data/crewStatusData.js";
 import { useMissionStore } from "../../store/missionStore.js";
 import { timeStrToSeconds } from "../../shell/clock.js";
@@ -16,6 +20,7 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
   useLayoutEffect(() => {
     panel.current?.scrollIntoView({ block: "nearest" });
   }, []);
+  const video = useVideoClips(config);
   const crew = useCrewStatusData(config);
   const stages = useMissionStagesData(config);
   const walking = config.id === "11";
@@ -62,6 +67,8 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
             <SurfaceView
               root={root}
               walking={walking}
+              clips={video.data?.clips}
+              videoRoot={config.id === "15" ? config.mediaRoot + "/video" : undefined}
               photoRoot={config.id === "15" ? config.mediaRoot + "/images/flight" : undefined}
               photoDisplay={photoDisplay}
               setPhotoDisplay={setPhotoDisplay}

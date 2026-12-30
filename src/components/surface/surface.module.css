@@ -9,7 +9,7 @@
   font: 12px/1.45 var(--airt-font-mono);
   scroll-margin-top: 48px;
 }
-.view button {
+.view button:not(:where(.modes button)) {
   cursor: pointer;
   color: inherit;
   font: inherit;
@@ -17,8 +17,7 @@
   border: 1px solid var(--airt-border-hi);
   border-radius: 3px;
 }
-.view button:hover,
-.view button:focus-visible {
+.view button:not(:where(.modes button)):is(:hover, :focus-visible) {
   border-color: var(--airt-accent-hi);
   color: var(--airt-accent-hi);
 }
@@ -83,11 +82,77 @@
   background: linear-gradient(115deg, #000d, #0008 75%, transparent);
   text-shadow: 0 1px 3px #000;
 }
+.modes,
+.tvInfo {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+}
+.modes button {
+  height: 32px;
+  padding-block: 0;
+  align-items: center;
+  cursor: pointer;
+}
+.modes .tvAvailable {
+  outline: 2px solid var(--airt-accent-hi);
+  outline-offset: -2px;
+}
+.tvInfo {
+  display: flex;
+  align-items: stretch;
+  background: #0a1014ed;
+  color: #c8d5dc;
+  border-radius: 4px;
+}
+.tvInfo button {
+  min-height: 32px;
+  padding: 0 9px;
+  background: transparent;
+  border-color: #566169;
+}
+.tvInfo,
+.photos {
+  left: 208px;
+  max-width: calc(100% - 264px);
+}
+.tvInfo > div {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+  padding: 4px 10px;
+}
+.tvInfo strong {
+  color: #ffd278;
+  font-weight: normal;
+}
+.tvInfo progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  width: 100%;
+  appearance: none;
+  border: none;
+  accent-color: #efba62;
+}
+.tvInfo progress::-webkit-progress-bar {
+  background: #51585a;
+}
+.tvInfo progress::-webkit-progress-value {
+  background: #efba62;
+}
+.tvInfo button {
+  font: 22px/1 var(--airt-font-sans);
+}
+.tvInfo button:disabled {
+  opacity: 0.4;
+}
 .photos {
   position: absolute;
   top: 12px;
-  left: 12px;
-  max-width: calc(100% - 72px);
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -105,8 +170,31 @@
   cursor: pointer;
   font: inherit;
 }
-.warning ~ .photos {
+.warning ~ .photos,
+.warning ~ .modes,
+.warning ~ .tvInfo {
   top: 46px;
+}
+@container (max-width: 580px) {
+  .photos,
+  .tvInfo {
+    left: 12px;
+    top: 50px;
+    max-width: calc(100% - 66px);
+  }
+  .warning ~ .photos,
+  .warning ~ .tvInfo {
+    top: 84px;
+  }
+  .view > .close {
+    --close-top: 90px;
+  }
+}
+@container (max-width: 470px) {
+  .compare {
+    white-space: nowrap;
+    font-size: 11px;
+  }
 }
 .controls {
   position: absolute;
@@ -126,10 +214,6 @@
   background: #111c;
 }
 
-.photos .enter {
-  color: #ffd278;
-  border-color: #b28b48;
-}
 .compare {
   position: absolute;
   bottom: 12px;
@@ -220,6 +304,11 @@
   box-shadow: 0 3px 12px #0006;
   border-radius: 4px;
 }
+@container (max-width: 580px) {
+  .print {
+    --inset-top: 90px;
+  }
+}
 .warning ~ .print {
   margin-top: 34px;
 }
@@ -265,7 +354,7 @@
 .view > .close {
   position: absolute;
   left: max(8px, calc(var(--corner-x, 100% - 54px) - 34px));
-  top: clamp(52px, calc(var(--corner-y, 0px) + 2px), 100% - 100px);
+  top: clamp(var(--close-top, 52px), calc(var(--corner-y, 0px) + 2px), 100% - 100px);
 }
 .print .close {
   position: absolute;

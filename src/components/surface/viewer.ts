@@ -4,6 +4,8 @@ import { drawOverlay, drawPhotoLink, photoLink } from "./overlay.js";
 import { makeMarkers, type Vehicle, type VehicleMesh } from "./markers.js";
 import { makePhotoMarkers, type Exposure, type SurfacePhoto } from "./photos.js";
 import { makePhotoView } from "./photoView.js";
+import { makeTvCamera } from "./tvCamera.js";
+import type { TvDisplay } from "./tv.js";
 import { makeTrails } from "./trails.js";
 import { makeTerrain } from "./valley.js";
 import type { Raster, Surface } from "./terrain.js";
@@ -13,6 +15,7 @@ export function createViewer(
   canvas: HTMLCanvasElement,
   overlay: HTMLCanvasElement,
   surface: Surface,
+  videoRoot?: string,
 ) {
   const ctx = overlay.getContext("2d");
   if (!ctx) throw new Error("Canvas unavailable");
@@ -34,7 +37,9 @@ export function createViewer(
   const photos = makePhotoMarkers();
   const lens = makePhotoView(canvas, invalidate);
   terrain.scene.add(markers.group, trails.group, photos.group, lens.plate);
-  const activeControls = () => (lens.controls.enabled ? lens.controls : controls);
+  const tv = videoRoot ? makeTvCamera(canvas, terrain.scene, videoRoot, invalidate) : undefined;
+  const activeControls = () =>
+    tv?.controls.enabled ? tv.controls : lens.controls.enabled ? lens.controls : controls;
   let savedOrbit: Vector3 | undefined;
   let frame: Frame | undefined;
   let shrink: HTMLElement | null = null;
@@ -67,7 +72,12 @@ export function createViewer(
     // At low angles, put the traverse below center to leave room for ridgelines.
     const shift = Math.max(0, 0.2 * (1 - (Math.PI / 2 - controls.getPolarAngle()) / 0.46));
     eye.near = Math.max(0.25, distance / 100);
-    const pose = lens.apply(eye, w / h, terrain.height, shift);
+    if (tv?.controls.enabled) lens.plate.visible = false;
+    const pose = tv?.controls.enabled
+      ? tv.apply(eye, w / h, terrain.height)
+        ? { orbit: false, shift: 0 }
+        : { orbit: true, shift }
+      : lens.apply(eye, w / h, terrain.height, shift);
     eye.setViewOffset(w, h, 0, -h * pose.shift, w, h);
     markers.group.visible = trails.group.visible = photos.group.visible = pose.orbit;
     markers.update(frame, terrain.height, metresPerPixel);
@@ -117,6 +127,10 @@ export function createViewer(
     if (!pending) pending = requestAnimationFrame(draw);
   }
   function reset() {
+    if (tv?.controls.enabled) {
+      tv.reset();
+      return;
+    }
     if (lens.controls.enabled) {
       lens.reset();
       return;
@@ -171,6 +185,10 @@ export function createViewer(
       photos.update(exposures, focus, terrain.height, changed);
       follow(next);
     },
+    viewTv(state?: TvDisplay) {
+      tv?.update(state);
+      controls.enabled = !state && !lens.controls.enabled;
+    },
     viewPhoto(
       photo: SurfacePhoto | undefined,
       projection:
@@ -186,7 +204,7 @@ export function createViewer(
         invalidate();
       }
       shrink = projection?.shrink ?? null;
-      controls.enabled = !projection;
+      controls.enabled = !projection && !tv?.controls.enabled;
       if (photo && !savedOrbit) {
         savedOrbit = camera.position.clone().sub(controls.target);
         camera.position.set(0, 200, 4).add(controls.target);
@@ -212,11 +230,13 @@ export function createViewer(
       return markers.pick(raycaster, point, width, height, tolerance);
     },
     zoom(factor: number) {
+      tv?.explore();
       const orbit = activeControls();
       orbit.object.position.sub(orbit.target).multiplyScalar(factor).add(orbit.target);
       orbit.update();
     },
     turn(x: number, y: number) {
+      tv?.explore();
       const orbit = activeControls();
       orbit.rotateLeft(x);
       orbit.rotateUp(y);
@@ -232,6 +252,7 @@ export function createViewer(
       trails.dispose();
       photos.dispose();
       lens.dispose();
+      tv?.dispose();
       terrain.dispose();
       renderer.dispose();
     },

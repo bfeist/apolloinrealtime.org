@@ -110,12 +110,24 @@ priority, then the latest exposure there. Use the arrows to step through
 the stack, including all 22 shots of the Station 7 panorama.
 
 [Surface photography](components/surface/photoMode.ts) follows the displayed
-GET by default. The **Make photo smaller** arrows at the upper right of
+GET by default. **Overview** in the mode selector returns directly from
+photos or TV to the traverse orbit at the same GET. It stays selected
+during playback until you choose **Photos**, **TV** or a photo marker.
+The selected mode is light blue. Inactive modes are grey. When playback
+or a seek reaches a new exposure or a new run of projected TV, the
+corresponding inactive button flashes blue for one second, like the
+original Commentary tab. Reduced motion uses a steady highlight for that
+second. After the flash, the grey **TV** button keeps a light blue border
+while a projected view is available. Timeline previews leave both cues
+unchanged. The viewer reads the TV
+position index in all three modes and decodes surface TV only in TV mode.
+
+The **Make photo smaller** arrows at the upper right of
 the scan return to an overhead view with a resizable inset. A cyan line
 connects the inset to the pin. Click the image to reopen it or drag the
 lower-left handle to resize it. **×** on the small inset hides photos and
 restores the traverse orbit. Escape steps back the same way. These actions
-leave GET unchanged. Playback respects the chosen view. **Show photos**
+leave GET unchanged. Playback respects the chosen view. **Photos**
 resumes at the displayed GET and the camera icon below **Reset view**
 toggles photo markers and directions when exploring the terrain.
 
@@ -143,6 +155,38 @@ jump buttons remain available. Timeline jumps between distant
 exposures also pass overhead. Arrow steps skip that detour. The 1024 px scan fades in at the lens and the
 next scan preloads up to five seconds ahead. Reduced motion skips the flight
 and fade.
+
+[Surface TV](components/surface/tv.ts) shares GET with **Photos**. The arrows
+beside the location jump to the previous or next fixed camera position.
+The countdown runs to the last available picture there, including any
+breaks in the recording. **Next view** seeks to the next projected stretch
+lasting at least four file seconds. Drag or zoom to explore the panorama,
+then use **Follow TV** to center the changing field of view. Escape returns
+to the previous photo or overview mode. The main navigator scrubs the picture.
+
+[Playback](components/surface/tvPlayback.ts) drives silent video from the
+existing clip manifest. Hover opens a second spatial decoder on demand.
+Its blue frame sits above the amber playback frame at the same pivot.
+A preview from another pivot temporarily hides the playback layers.
+Leaving the timeline releases the preview without seeking either the
+playback video or the main monitor.
+[Projection](components/surface/tvView.ts) uses the displayed frame time,
+a 640 × 480 square-pixel calibration and the estimated lens height at
+each stop (default 1.6 m).
+The amber frame marks the current picture. **Trail** retains up to 64
+visited playback views. A committed rewind trims future frames and a
+camera change clears them. Preview frames never enter the trail. The [trail mask](components/surface/tvMask.ts) compares
+overlapping ground after a pan or zoom. It hides bright and changing
+patches and requires displacement on the raster. The first frame supplies
+a reference. Dark suits and interference can still leave traces. The live
+picture is independent of this filter. A skyline match describes
+local contour agreement. Estimates also use motion and shared features.
+During a signal loss or recording gap the last terrain view and trail
+remain at a fixed site. A seek into a gap can use a neighbouring measured
+direction for the terrain alone. “No terrain fix” leaves the unplaced
+picture on the main monitor. A site with no directions uses the map. See the processing repository's
+`MISSION_DATA/15/catalog/spatial_media/tv.md` for the scan and generation
+of `public/15/indexes/surfaceTv.json`.
 
 [Tracks](components/surface/tracks.ts) use the LROC reconstruction in
 `MISSION_DATA/15/catalog/surface/` in AIRT-data-processing. The app index

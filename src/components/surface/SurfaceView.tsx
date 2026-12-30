@@ -16,6 +16,10 @@ import { secondsToTimeStr } from "../../shell/clock.js";
 import { photoInterval, photoSequence } from "./photoMode.js";
 import { loadScan } from "./photoView.js";
 import { createViewer } from "./viewer.js";
+import type { VideoClip } from "../../data/videoClips.js";
+import { loadTv, tvAt } from "./tv.js";
+import { cx } from "../../styles/classNames.js";
+import controls from "../../styles/controls.module.css";
 import styles from "./surface.module.css";
 
 const fixedLander: Tracks = { CDR: [], LMP: [], Rover: [] };
@@ -23,12 +27,16 @@ const fixedLander: Tracks = { CDR: [], LMP: [], Rover: [] };
 export type PhotoDisplay = "full" | "overview" | "hidden";
 
 interface PhotoControls {
+  videoRoot: string | undefined;
+  clips: readonly VideoClip[] | undefined;
   photoDisplay: PhotoDisplay;
   setPhotoDisplay: (display: PhotoDisplay) => void;
 }
 
 export default function SurfaceView({
   root,
+  videoRoot,
+  clips,
   walking,
   photoRoot,
   photoDisplay,
@@ -65,6 +73,8 @@ export default function SurfaceView({
   return (
     <Terrain
       photoRoot={photoRoot}
+      videoRoot={videoRoot}
+      clips={clips}
       photoDisplay={photoDisplay}
       setPhotoDisplay={setPhotoDisplay}
       photoEva={photoRoot ? eva : null}
@@ -119,7 +129,38 @@ function useScan(root: string | undefined, id: string | undefined) {
   });
 }
 
+// Track new items even in the active mode so leaving it never replays a cue.
+function useAvailabilityFlash(item: string | number | undefined, selected: boolean) {
+  const button = useRef<HTMLButtonElement>(null);
+  const previous = useRef<string | number | undefined>(undefined);
+  useEffect(() => {
+    const changed = previous.current !== item;
+    previous.current = item;
+    if (!changed || selected || item === undefined || !button.current) return;
+    // The original Commentary tab alternates blue and grey for one second.
+    const highlight = {
+      backgroundColor: "#7bbfd8",
+      borderRightColor: "#5d99b1",
+      borderBottomColor: "#5d99b1",
+    };
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cue = reduced
+      ? button.current.animate([highlight, highlight], 1000)
+      : button.current.animate([{}, highlight, {}], {
+          duration: 200,
+          iterations: 5,
+          easing: "steps(2, start)",
+        });
+    return () => {
+      cue.cancel();
+    };
+  }, [item, selected]);
+  return button;
+}
+
 function Terrain({
+  videoRoot,
+  clips,
   photoEva,
   photoRoot,
   photoDisplay,
@@ -146,7 +187,29 @@ function Terrain({
   const [failed, setFailed] = useState(false);
   const rover = useVehicle("Rover", !surface.walking);
   const lander = useVehicle("LM");
-  const get = useMissionStore((s) => preview ?? s.seconds);
+  const seconds = useMissionStore((s) => s.seconds);
+  const get = preview ?? seconds;
+  const [watch, setWatch] = useState(false);
+  const [trail, setTrail] = useState(true);
+  const [follow, setFollow] = useState(true);
+  const [tvLabel, setTvLabel] = useState("");
+  const playing = useMissionStore((s) => watch && s.playing);
+  const tv = useQuery({
+    queryKey: ["surface", "15", "tv"],
+    // Read only the pose index outside TV mode. The decoder stays idle.
+    enabled: !!videoRoot,
+    queryFn: ({ signal }) => loadTv(signal),
+    staleTime: Infinity,
+  });
+  const playback = useMemo(
+    () => tvAt(videoRoot ? (tv.data ?? []) : [], clips ?? [], seconds),
+    [videoRoot, tv.data, clips, seconds],
+  );
+  const hover = useMemo(
+    () => (watch && preview !== null ? tvAt(tv.data ?? [], clips ?? [], preview) : undefined),
+    [watch, tv.data, clips, preview],
+  );
+  const { session, previous: priorSite, next: nextSite, jump } = hover ?? playback;
   const frame = frameAt(tracks, get, selected);
   const photos = useQuery({
     queryKey: ["surface", "15", "photos"],
@@ -163,14 +226,16 @@ function Terrain({
   const resize = useRef<{ x: number; y: number; width: number } | null>(null);
   const seek = useMissionStore((s) => s.seek);
   const photoSeek = useMissionStore((s) => s.photoSeek);
-  const sequence = photoSequence(
-    photos.data ?? [],
-    get,
-    preview === null ? photoSeek?.photoId : undefined,
-  );
+  const livePhotos = photoSequence(photos.data ?? [], seconds, photoSeek?.photoId);
+  const sequence = preview === null ? livePhotos : photoSequence(photos.data ?? [], preview);
   const { previous, next, previousAt, nextAt } = sequence;
   const active = sequence.current?.eva === photoEva ? sequence.current : undefined;
-  const current = photoDisplay === "hidden" ? undefined : active;
+  const mode = watch ? "tv" : photoDisplay === "hidden" ? "overview" : "photos";
+  // A navigator hover can change the displayed EVA, photo and TV direction.
+  // Only committed mission time should announce new material.
+  const photosButton = useAvailabilityFlash(livePhotos.current?.id, mode === "photos");
+  const tvButton = useAvailabilityFlash(playback.runStart, watch);
+  const current = mode === "photos" ? active : undefined;
   const lens = photoDisplay === "full" && current?.view ? current : undefined;
   const inset = lens ? undefined : current;
   const point = inset && inset.mount !== "disputed" ? inset : undefined;
@@ -184,11 +249,22 @@ function Terrain({
   // Keep just the incoming scan decoded for closely spaced panoramas.
   useScan(
     scanRoot,
-    photoDisplay !== "hidden" && preview === null && nextAt !== undefined && nextAt - get <= 5
+    mode === "photos" && preview === null && nextAt !== undefined && nextAt - get <= 5
       ? next?.id
       : undefined,
   );
+  function seekTv(start: number) {
+    canvas.current?.scrollIntoView({ block: "nearest" });
+    seek(Math.ceil(start));
+  }
+  function showOverview() {
+    setWatch(false);
+    setPhotoDisplay("hidden");
+    setPrintSize(undefined);
+    canvas.current?.focus({ preventScroll: true });
+  }
   function showPhoto(photo?: SurfacePhoto) {
+    setWatch(false);
     if (photo) seek(photo.get, photo.id);
     setPrintSize(undefined);
     setPhotoDisplay("full");
@@ -243,14 +319,10 @@ function Terrain({
   const visible = (Object.keys(frame.markers) as FollowTarget[]).filter(
     (name) => frame.markers[name],
   );
-  const detail = useTiles(root, surface, surface.detail, point ?? lens ?? frame.center, 450);
-  const valley = useTiles(
-    root,
-    surface,
-    surface.layer,
-    point ?? lens ?? frame.center,
-    surface.walking ? 450 : 950,
-  );
+  const tileCenter =
+    (watch && session && !session.moving ? session : undefined) ?? point ?? lens ?? frame.center;
+  const detail = useTiles(root, surface, surface.detail, tileCenter, 450);
+  const valley = useTiles(root, surface, surface.layer, tileCenter, surface.walking ? 450 : 950);
   useEffect(() => {
     const element = canvas.current;
     if (!element || !overlay.current || failed) return;
@@ -259,7 +331,7 @@ function Terrain({
     };
     element.addEventListener("webglcontextlost", lost);
     try {
-      viewer.current = createViewer(element, overlay.current, surface);
+      viewer.current = createViewer(element, overlay.current, surface, videoRoot);
     } catch {
       setFailed(true);
     }
@@ -268,7 +340,7 @@ function Terrain({
       viewer.current?.dispose();
       viewer.current = null;
     };
-  }, [surface, failed]);
+  }, [surface, failed, videoRoot]);
   useEffect(() => {
     if (rover) viewer.current?.setVehicle("Rover", rover);
     if (lander) viewer.current?.setVehicle("LM", lander);
@@ -278,10 +350,10 @@ function Terrain({
       point ? { ...frame, center: point } : frame,
       valley.ready,
       detail.ready,
-      showPoints ? exposures : point ? [point] : [],
+      watch ? [] : showPoints ? exposures : point ? [point] : [],
       focus?.id,
     );
-  }, [frame, valley.ready, detail.ready, showPoints, exposures, focus, point]);
+  }, [frame, valley.ready, detail.ready, showPoints, exposures, focus, point, watch]);
 
   useEffect(() => {
     viewer.current?.viewPhoto(
@@ -293,6 +365,23 @@ function Terrain({
     );
   }, [surface, current, lens, point, scan.data, opacity, step]);
 
+  useEffect(() => {
+    viewer.current?.viewTv(
+      watch && (session || playback.session)
+        ? {
+            playback,
+            preview: hover,
+            playing,
+            trail,
+            follow,
+            status: setTvLabel,
+            explore: () => {
+              setFollow(false);
+            },
+          }
+        : undefined,
+    );
+  }, [watch, session, playback, hover, playing, trail, follow, surface]);
   if (failed)
     return (
       <p className={styles.message} role="alert">
@@ -303,6 +392,12 @@ function Terrain({
     <div
       className={styles.view}
       onKeyDownCapture={(event) => {
+        if (watch && event.key === "Escape") {
+          event.stopPropagation();
+          event.preventDefault();
+          setWatch(false);
+          return;
+        }
         if (current && event.key === "Escape") {
           event.stopPropagation();
           event.preventDefault();
@@ -315,11 +410,13 @@ function Terrain({
         ref={canvas}
         tabIndex={0}
         aria-label={
-          lens
-            ? `3D lunar terrain. Estimated camera position of ${lens.person} for ${lens.id}. Drag or use arrow keys to look around, plus and minus to zoom, Escape for photo overview.`
-            : point
-              ? `3D lunar terrain. Estimated photo location of ${point.person} for ${point.id}. Use arrow keys to orbit, plus and minus to zoom, Escape to step out of the photo.`
-              : `3D lunar terrain. Following ${labels[frame.target]}. Click a marker or press Enter to change target, Escape for automatic tracking. Use arrow keys to orbit, plus and minus to zoom.`
+          watch
+            ? `Lunar surface television. Drag to explore, use plus and minus to zoom, Escape to return to ${photoDisplay === "hidden" ? "the overview" : "photos"}.`
+            : lens
+              ? `3D lunar terrain. Estimated camera position of ${lens.person} for ${lens.id}. Drag or use arrow keys to look around, plus and minus to zoom, Escape for photo overview.`
+              : point
+                ? `3D lunar terrain. Estimated photo location of ${point.person} for ${point.id}. Use arrow keys to orbit, plus and minus to zoom, Escape to step out of the photo.`
+                : `3D lunar terrain. Following ${labels[frame.target]}. Click a marker or press Enter to change target, Escape for automatic tracking. Use arrow keys to orbit, plus and minus to zoom.`
         }
         aria-description={lens ? undefined : visible.map((name) => labels[name]).join(", ")}
         onPointerDown={({ currentTarget, isPrimary, button, pointerId, clientX, clientY }) => {
@@ -359,7 +456,8 @@ function Terrain({
           if (!v) return;
           switch (event.key) {
             case "Enter":
-              if (lens || point) v.reset();
+              if (watch) setFollow(true);
+              else if (lens || point) v.reset();
               else
                 setSelected(visible[(visible.indexOf(frame.target) + 1) % visible.length] ?? null);
               break;
@@ -401,53 +499,180 @@ function Terrain({
             : "Using valley imagery for missing tiles"}
         </div>
       )}
-      {photoRoot && photos.isError && (
+      {!watch && photoRoot && photos.isError && (
         <div className={styles.warning}>Photo positions unavailable</div>
       )}
-      {photoRoot && !!photos.data?.length && (
-        <div className={styles.photos}>
-          {photoDisplay !== "hidden" ? (
-            <>
-              <div className={styles.sequence}>
-                {([previous, next] as const).map((photo, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={i === 0 ? "Previous surface photo" : "Next surface photo"}
-                    aria-description={i === 0 ? since && `${since} ago` : until && `In ${until}`}
-                    title={photo && `Seek to ${photo.id} · ${secondsToTimeStr(photo.get)}`}
-                    disabled={!photo}
-                    onClick={() => {
-                      if (!photo) return;
-                      // Editing GET on the stacked phone page can leave only
-                      // the toolbar in sight. Bring the whole scan back on a step.
-                      canvas.current?.scrollIntoView({ block: "nearest" });
-                      seek(photo.get, photo.id);
-                    }}
-                  >
-                    {i === 1 && until && <span>{until}</span>}
-                    <span aria-hidden="true">{i === 0 ? "‹" : "›"}</span>
-                    {i === 0 && since && <span>{since}</span>}
-                  </button>
-                ))}
-                <span>
-                  {current?.id ?? (next ? `Next ${secondsToTimeStr(next.get)}` : "End of photos")}
-                </span>
-              </div>
-              {!current && photoButton}
-            </>
-          ) : (
+      {videoRoot && (
+        <div
+          className={cx(styles.modes, controls.airtButtonRow)}
+          role="group"
+          aria-label="Follow mission time"
+        >
+          <button
+            type="button"
+            className={cx(controls.airtAppTab, mode === "overview" && controls.isActive)}
+            aria-pressed={mode === "overview"}
+            title="Return to the terrain and traverse"
+            onClick={showOverview}
+          >
+            Overview
+          </button>
+          <button
+            type="button"
+            className={cx(controls.airtAppTab, mode === "photos" && controls.isActive)}
+            ref={photosButton}
+            aria-pressed={mode === "photos"}
+            onClick={() => {
+              showPhoto();
+            }}
+          >
+            Photos
+          </button>
+          <button
+            type="button"
+            className={cx(
+              controls.airtAppTab,
+              watch && controls.isActive,
+              !watch && playback.runStart !== undefined && styles.tvAvailable,
+            )}
+            ref={tvButton}
+            aria-pressed={watch}
+            onClick={() => {
+              canvas.current?.scrollIntoView({ block: "nearest" });
+              setWatch(true);
+            }}
+          >
+            TV
+          </button>
+        </div>
+      )}
+      {watch && (
+        <>
+          <div className={styles.tvInfo}>
             <button
               type="button"
-              className={styles.enter}
-              title="Show surface photos at mission time"
+              disabled={!priorSite}
+              aria-label="Previous TV position"
+              title={priorSite?.name}
               onClick={() => {
-                showPhoto();
+                if (priorSite) seekTv(priorSite.start);
               }}
             >
-              Show photos
+              ‹
             </button>
-          )}
+            <div>
+              <strong>
+                {session
+                  ? session.name
+                  : tv.isError
+                    ? "TV index unavailable"
+                    : tv.isPending
+                      ? "Loading TV…"
+                      : "No surface TV"}
+              </strong>
+              {session && (
+                <span
+                  title={
+                    secondsToTimeStr(Math.floor(session.start)) +
+                    " – " +
+                    secondsToTimeStr(Math.floor(session.end))
+                  }
+                >
+                  {photoInterval(session.end - get)} {session.moving ? "left" : "left here"}
+                </span>
+              )}
+              {session && (
+                <progress
+                  aria-label="TV session"
+                  value={get - session.start}
+                  max={session.end - session.start}
+                />
+              )}
+            </div>
+            <button
+              type="button"
+              disabled={!nextSite}
+              aria-label="Next TV position"
+              title={nextSite?.name}
+              onClick={() => {
+                if (nextSite) seekTv(nextSite.start);
+              }}
+            >
+              ›
+            </button>
+          </div>
+          <div className={styles.compare}>
+            <span>
+              {session
+                ? tvLabel
+                : nextSite
+                  ? "Next TV · " + secondsToTimeStr(Math.ceil(nextSite.start))
+                  : "Surface TV"}
+            </span>
+            <div>
+              <button
+                type="button"
+                aria-pressed={follow}
+                title="Keep the broadcast centered or explore the panorama"
+                onClick={() => {
+                  setFollow(!follow);
+                }}
+              >
+                Follow TV
+              </button>
+              <button
+                type="button"
+                aria-pressed={trail}
+                onClick={() => {
+                  setTrail(!trail);
+                }}
+              >
+                Trail
+              </button>
+              {jump !== undefined && (
+                <button
+                  type="button"
+                  title={"Next spatial TV · " + secondsToTimeStr(Math.ceil(jump))}
+                  onClick={() => {
+                    seekTv(jump);
+                  }}
+                >
+                  Next view ›
+                </button>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+      {mode === "photos" && photoRoot && !!photos.data?.length && (
+        <div className={styles.photos}>
+          <div className={styles.sequence}>
+            {([previous, next] as const).map((photo, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={i === 0 ? "Previous surface photo" : "Next surface photo"}
+                aria-description={i === 0 ? since && `${since} ago` : until && `In ${until}`}
+                title={photo && `Seek to ${photo.id} · ${secondsToTimeStr(photo.get)}`}
+                disabled={!photo}
+                onClick={() => {
+                  if (!photo) return;
+                  // Editing GET on the stacked phone page can leave only
+                  // the toolbar in sight. Bring the whole scan back on a step.
+                  canvas.current?.scrollIntoView({ block: "nearest" });
+                  seek(photo.get, photo.id);
+                }}
+              >
+                {i === 1 && until && <span>{until}</span>}
+                <span aria-hidden="true">{i === 0 ? "‹" : "›"}</span>
+                {i === 0 && since && <span>{since}</span>}
+              </button>
+            ))}
+            <span>
+              {current?.id ?? (next ? `Next ${secondsToTimeStr(next.get)}` : "End of photos")}
+            </span>
+          </div>
+          {!current && photoButton}
         </div>
       )}
       {(!!lens || (inset && !scan.data)) && photoButton}
@@ -599,16 +824,23 @@ function Terrain({
         </button>
         <button
           type="button"
-          aria-label={lens ? "Recenter photo" : "Reset view"}
-          title={lens ? "Recenter photo" : "Reset view and resume automatic tracking"}
+          aria-label={watch ? "Recenter TV" : lens ? "Recenter photo" : "Reset view"}
+          title={
+            watch
+              ? "Recenter TV"
+              : lens
+                ? "Recenter photo"
+                : "Reset view and resume automatic tracking"
+          }
           onClick={() => {
+            if (watch) setFollow(true);
             if (!lens) setSelected(null);
             viewer.current?.reset();
           }}
         >
           ↺
         </button>
-        {photoDisplay === "hidden" && exposures.length > 0 && (
+        {mode === "overview" && exposures.length > 0 && (
           <button
             type="button"
             aria-label="Photo markers"
