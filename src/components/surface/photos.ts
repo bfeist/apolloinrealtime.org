@@ -1,5 +1,7 @@
 import {
   BufferGeometry,
+  type Camera,
+  type Vector2,
   DoubleSide,
   Float32BufferAttribute,
   Group,
@@ -122,6 +124,7 @@ export function makePhotoMarkers() {
     depthTest: false,
   });
   let previous: Exposure[] = [];
+  const plotted: Exposure[] = [];
   let selected: string | undefined;
   let pinned = false;
 
@@ -182,11 +185,13 @@ export function makePhotoMarkers() {
       previous = rows;
       clearDirections();
       const points: number[] = [];
+      plotted.length = 0;
       pinned = false;
       for (const photo of rows) {
         const y = height(photo);
         if (!Number.isFinite(y)) continue;
         const origin = new Vector3(photo.x, y + (photo.height ?? lensHeight), photo.z);
+        plotted.push(photo);
         points.push(...origin.toArray());
         if (photo.id === (focus ?? rows.at(-1)?.id)) {
           pin.position.copy(origin);
@@ -198,6 +203,26 @@ export function makePhotoMarkers() {
       dots.geometry = new BufferGeometry();
       dots.geometry.setAttribute("position", new Float32BufferAttribute(points, 3));
       dots.visible = points.length > 0;
+    },
+    pick(eye: Camera, pointer: Vector2, width: number, height: number, tolerance: number) {
+      if (!group.visible || !dots.visible) return;
+      const positions = dots.geometry.getAttribute("position");
+      const screen = new Vector3();
+      let hit: Exposure | undefined;
+      // Work in CSS pixels, including the current projection shift. For a
+      // stack at one position prefer its selected frame, then the latest.
+      for (let i = 0; i < plotted.length; i++) {
+        const photo = plotted[i];
+        if (!photo) continue;
+        screen.fromBufferAttribute(positions, i).project(eye);
+        if (Math.max(Math.abs(screen.x), Math.abs(screen.y), Math.abs(screen.z)) > 1) continue;
+        const distance =
+          Math.hypot((screen.x - pointer.x) * width, (screen.y - pointer.y) * height) / 2;
+        if (distance > tolerance || (distance === tolerance && hit?.id === selected)) continue;
+        hit = photo;
+        tolerance = distance;
+      }
+      return hit;
     },
     pinPosition() {
       return group.visible && pin.visible ? pin.position.clone() : undefined;

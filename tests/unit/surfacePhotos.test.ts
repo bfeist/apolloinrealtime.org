@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { BufferGeometry, PerspectiveCamera, Points, Vector3 } from "three";
+import { BufferGeometry, PerspectiveCamera, Points, Vector2, Vector3 } from "three";
 import { expect, test } from "vitest";
 import {
   makePhotoMarkers,
@@ -144,6 +144,33 @@ test("rebuild markers on new terrain and clear future geometry on reverse seeks"
   layer.dispose();
 });
 
+test("photo hits use the rendered positions and prefer the selected exposure at a shared pin", () => {
+  const markers = makePhotoMarkers();
+  const camera = new PerspectiveCamera(60, 2, 0.1, 100);
+  camera.setViewOffset(800, 400, 0, -50, 800, 400);
+  camera.updateMatrixWorld();
+  const base: Exposure = { id: "A", get: 1, eva: 1, person: "Scott", mount: "walk", x: 0, z: -20 };
+  const second = { ...base, id: "B", get: 2 };
+  const side = { ...base, id: "C", x: 5 };
+  const group = [{ ...base, x: 99 }, base, second, side, { ...base, id: "behind", z: 20 }];
+  const hit = (x: number) => markers.pick(camera, new Vector2(x, -0.25), 800, 400, 9);
+  const update = (focus?: string) => {
+    markers.update(group, focus, (p) => (p.x === 99 ? NaN : -1.4), false);
+  };
+  update("A");
+  expect(hit(0)).toBe(base);
+  expect(hit(0.217)).toBe(side);
+  expect(hit(0.1)).toBeUndefined();
+  update();
+  expect(hit(0)).toBe(second);
+  markers.group.visible = false;
+  expect(hit(0)).toBeUndefined();
+  markers.group.visible = true;
+  markers.update([], undefined, () => 0, false);
+  expect(hit(0)).toBeUndefined();
+  markers.dispose();
+});
+
 test("the inset connector stops at the pin rim and keeps the pin clear when enlarged", () => {
   const link = photoLink(450, 480, 511, 420, 780);
   expect(link.shift).toBe(0);
@@ -199,7 +226,7 @@ test("photo playback reaches every surface scan in GET order without retiming ba
   expect(photoSequence(views, window + 4, "AS15-85-11385").current?.id).toBe("AS15-85-11386");
 });
 
-test("a break in coverage returns to overhead, including before the first and after the last frame", () => {
+test("a break in coverage returns to terrain, including before the first and after the last frame", () => {
   const views = rows;
   const end = timeStrToSeconds("145:29:29");
   expect(photoSequence(views, end + 7).current?.id).toBe("AS15-90-12222");
@@ -217,7 +244,7 @@ test("a break in coverage returns to overhead, including before the first and af
   expect(largeGap(a, { ...a, x: a.x - 101 })).toBe(true);
 });
 
-test("Photo mode holds Irwin’s last panorama frame until the next nearby exposure", () => {
+test("Playback holds Irwin’s last panorama frame until the next nearby exposure", () => {
   const stamp = timeStrToSeconds("122:15:00");
   const at = photoSequence(rows, stamp);
   expect(at.current?.id).toBe("AS15-85-11415");
