@@ -186,7 +186,7 @@
   .warning ~ .tvInfo {
     top: 84px;
   }
-  .view > .close {
+  .view > :is(.close, .photoMode) {
     --close-top: 90px;
   }
 }
@@ -341,6 +341,18 @@
   user-select: none;
 }
 
+.view .photoMode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 80px;
+  height: 32px;
+  padding: 0;
+  font: bold 12px/1 var(--airt-font-mono);
+  background: #0a1014eb;
+  color: #91e6ff;
+}
 .view .close {
   display: grid;
   place-items: center;
@@ -351,10 +363,18 @@
   background: #0a1014eb;
   color: #e4ebef;
 }
-.view > .close {
+.view > :is(.close, .photoMode) {
   position: absolute;
-  left: max(8px, calc(var(--corner-x, 100% - 54px) - 34px));
+  left: max(8px, calc(var(--corner-x, 100% - 54px) - 2px - var(--button-width, 32px)));
   top: clamp(var(--close-top, 52px), calc(var(--corner-y, 0px) + 2px), 100% - 100px);
+}
+.view > .photoMode {
+  --button-width: 80px;
+}
+.print .photoMode {
+  position: absolute;
+  top: 4px;
+  right: 40px;
 }
 .print .close {
   position: absolute;

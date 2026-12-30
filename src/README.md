@@ -122,10 +122,12 @@ while a projected view is available. Timeline previews leave both cues
 unchanged. The viewer reads the TV
 position index in all three modes and decodes surface TV only in TV mode.
 
-The **Make photo smaller** arrows at the upper right of
-the scan return to an overhead view with a resizable inset. A cyan line
-connects the inset to the pin. Click the image to reopen it or drag the
-lower-left handle to resize it. **×** on the small inset hides photos and
+**Exit 3D** at the upper right of the projected photo returns to an overhead
+view with a resizable inset. A cyan line connects the inset to the pin.
+Choose **View 3D** beside **×** or click the image to return to the camera
+view. Scans without a camera direction open as flat images and omit the
+3D controls. Drag the lower-left handle to resize the inset.
+**×** on the small inset hides photos and
 restores the traverse orbit. Escape steps back the same way. These actions
 leave GET unchanged. Playback respects the chosen view. **Photos**
 resumes at the displayed GET and the camera icon below **Reset view**

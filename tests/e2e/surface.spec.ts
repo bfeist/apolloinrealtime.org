@@ -217,13 +217,18 @@ test("blue dots seek from terrain and overview, then the arrow and X step back o
   await page.goto("/15/?t=122:15:00&view=surface");
   const get = page.locator("#missionElapsedTime");
   const terrain = page.getByLabel(/^3D lunar terrain/);
-  const shrink = page.getByRole("button", { name: "Make photo smaller" });
+  const exit3D = page.getByRole("button", { name: "Exit 3D photo view" });
   const hide = page.getByRole("button", { name: "Hide surface photo" });
   const scan = page.getByRole("img", { name: /Surface photograph/ });
   await expect(terrain).toHaveAccessibleName(/AS15-85-11415/, { timeout: 30000 });
-  await shrink.click();
+  await exit3D.click();
   await expect(scan).toHaveAccessibleName(/11415/, { timeout: 15000 });
   await expect(terrain).toHaveAccessibleName(/photo location of Irwin/);
+  const view3D = page.getByRole("button", { name: "View 3D" });
+  await view3D.click();
+  await expect(terrain).toHaveAccessibleName(/camera position of Irwin for AS15-85-11415/);
+  await expect(get).toHaveValue("122:15:00");
+  await exit3D.click();
   await hide.click();
   await expect(get).toHaveValue("122:15:00");
   await expect(terrain).toHaveAccessibleName(/Following Rover/);
@@ -251,7 +256,7 @@ test("blue dots seek from terrain and overview, then the arrow and X step back o
   await terrain.click({ position: dot });
   await expect(get).toHaveValue("122:13:41");
   await expect(terrain).toHaveAccessibleName(/camera position of Irwin for AS15-85-11398/);
-  await shrink.click();
+  await exit3D.click();
   await expect(scan).toHaveAccessibleName(/11398/, { timeout: 15000 });
   const pin = { x: 390, y: 433 };
   await expect
@@ -265,7 +270,7 @@ test("blue dots seek from terrain and overview, then the arrow and X step back o
     .toContain("AS15-85-11398");
   await terrain.click({ position: pin });
   await expect(terrain).toHaveAccessibleName(/camera position of Irwin for AS15-85-11398/);
-  await shrink.click();
+  await exit3D.click();
   await hide.click();
   await get.fill("145:28:41");
   await get.press("Enter");
@@ -277,7 +282,7 @@ test("blue dots seek from terrain and overview, then the arrow and X step back o
   );
   await page.getByRole("button", { name: "Photos", exact: true }).click();
   const opacity = page.getByRole("slider", { name: "Photo opacity" });
-  await expect(shrink).toBeInViewport({ ratio: 1 });
+  await expect(exit3D).toBeInViewport({ ratio: 1 });
   await expect(terrain).toHaveAccessibleName(/Irwin for AS15-90-12209/);
   await expect(opacity).toBeInViewport({ ratio: 1, timeout: 15000 });
   await page.getByRole("button", { name: "Terrain", exact: true }).click();
@@ -295,8 +300,9 @@ test("blue dots seek from terrain and overview, then the arrow and X step back o
   await opacity.press("Escape");
   await expect(scan).toHaveAccessibleName(/AS15-90-12208/);
   await expect(hide).toBeInViewport({ ratio: 1 });
+  await expect(view3D).toBeInViewport({ ratio: 1 });
   await scan.click();
-  await expect(shrink).toBeInViewport({ ratio: 1 });
+  await expect(exit3D).toBeInViewport({ ratio: 1 });
   await terrain.press("Escape");
   await terrain.press("Escape");
   await expect(terrain).toHaveAccessibleName(/Following Rover/);
@@ -324,12 +330,13 @@ test("Surface photography follows playback, seeks between scans and returns to t
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/15/?t=122:15:00&view=surface");
   const shrink = page.getByRole("button", { name: "Make photo smaller" });
+  const exit3D = page.getByRole("button", { name: "Exit 3D photo view" });
   const terrain = page.getByLabel(/^3D lunar terrain/);
   const get = page.locator("#missionElapsedTime");
   const previous = page.getByRole("button", { name: "Previous surface photo" });
   const next = page.getByRole("button", { name: "Next surface photo" });
   const opacity = page.getByRole("slider", { name: "Photo opacity" });
-  await expect(shrink).toBeVisible({ timeout: 30000 });
+  await expect(exit3D).toBeVisible({ timeout: 30000 });
   await expect(terrain).toHaveAccessibleName(/camera position of Irwin for AS15-85-11415/);
   await expect(opacity).toBeVisible({ timeout: 15000 });
   await expect(next).toContainText("00:25");
@@ -364,6 +371,7 @@ test("Surface photography follows playback, seeks between scans and returns to t
   const large = await width();
   await shrink.click();
   await expect(enlarge).toBeVisible();
+  await expect(page.getByRole("button", { name: "View 3D" })).toHaveCount(0);
   const small = await width();
   expect(large).toBeGreaterThan(small);
   expect(small).toBeLessThanOrEqual(360);
@@ -437,7 +445,7 @@ test("Surface photography follows playback, seeks between scans and returns to t
   await next.click();
   await expect(get).toHaveValue("107:31:57");
   await expect(terrain).toHaveAccessibleName(/AS15-85-11384/);
-  await shrink.click();
+  await exit3D.click();
   await page.getByRole("button", { name: "Hide surface photo" }).click();
   await expect(terrain).toHaveAccessibleName(/Following Falcon/);
 });
@@ -449,12 +457,12 @@ test("Station 6a photo steps and timers follow both directions and the clipped s
   test.setTimeout(90000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/15/?t=145:09:54&view=surface");
-  const shrink = page.getByRole("button", { name: "Make photo smaller" });
+  const exit3D = page.getByRole("button", { name: "Exit 3D photo view" });
   const previous = page.getByRole("button", { name: "Previous surface photo" });
   const next = page.getByRole("button", { name: "Next surface photo" });
   const terrain = page.getByLabel(/^3D lunar terrain/);
   const get = page.locator("#missionElapsedTime");
-  await expect(shrink).toBeVisible({ timeout: 30000 });
+  await expect(exit3D).toBeVisible({ timeout: 30000 });
   await expect(terrain).toHaveAccessibleName(/AS15-90-12195/);
   await expect(previous).toContainText("00:36");
   await expect(next).toContainText("00:36");

@@ -26,6 +26,27 @@ const fixedLander: Tracks = { CDR: [], LMP: [], Rover: [] };
 
 export type PhotoDisplay = "full" | "overview" | "hidden";
 
+function PhotoModeLabel({ exit = false }: { exit?: boolean }) {
+  return (
+    <>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M10 2h8v16h-8" />
+        <path d={exit ? "M14 10H2m5-5-5 5 5 5" : "M2 10h12m-5-5 5 5-5 5"} />
+      </svg>
+      {exit ? "Exit 3D" : "View 3D"}
+    </>
+  );
+}
+
 interface PhotoControls {
   videoRoot: string | undefined;
   clips: readonly VideoClip[] | undefined;
@@ -278,17 +299,19 @@ function Terrain({
     setPrintSize(undefined);
     canvas.current?.focus({ preventScroll: true });
   }
-  const action = hide ? "Hide surface photo" : "Make photo smaller";
+  const action = lens ? "Exit 3D photo view" : hide ? "Hide surface photo" : "Make photo smaller";
   const photoButton = (
     <button
       type="button"
       ref={lens ? shrink : null}
-      className={styles.close}
+      className={lens ? styles.photoMode : styles.close}
       aria-label={action}
       title={current ? `${action} (Escape)` : action}
       onClick={closePhoto}
     >
-      {hide ? (
+      {lens ? (
+        <PhotoModeLabel exit />
+      ) : hide ? (
         "×"
       ) : (
         <svg
@@ -682,6 +705,18 @@ function Terrain({
           className={styles.print}
           style={{ width: overview ? printSize?.width : 720 }}
         >
+          {overview && inset.view && (
+            <button
+              type="button"
+              className={styles.photoMode}
+              title="View photo in 3D on the terrain"
+              onClick={() => {
+                showPhoto();
+              }}
+            >
+              <PhotoModeLabel />
+            </button>
+          )}
           {photoButton}
           {overview ? (
             <button
