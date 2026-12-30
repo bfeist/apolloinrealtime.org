@@ -92,7 +92,9 @@ leaves the local terrain available with a warning.
 [SurfacePanel](components/surface/SurfacePanel.tsx) uses the crew status
 index for the three surface EVAs and the stage index for landing and ascent.
 `&view=surface` restores the panel alongside GET and any selected listening
-channel. Outside a moonwalk, the panel offers a button for each surface EVA
+channel. Apollo 15 links also restore the selected surface view with
+`&view=surface-tv`, `&view=surface-photos` or `&view=surface-overview`.
+Outside a moonwalk, the panel offers a button for each surface EVA
 that seeks the shared mission timeline to its crew status start time.
 Hovering any navigator tier previews its cursor time on the surface alone.
 Leaving the navigator restores the current GET, including elapsed playback

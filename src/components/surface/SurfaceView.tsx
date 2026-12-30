@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { skipToken, useQueries, useQuery } from "@tanstack/react-query";
 import { useMissionStore } from "../../store/missionStore.js";
 import { loadVehicle, type Vehicle } from "./markers.js";
@@ -210,7 +210,7 @@ function Terrain({
   const lander = useVehicle("LM");
   const seconds = useMissionStore((s) => s.seconds);
   const get = preview ?? seconds;
-  const [watch, setWatch] = useState(false);
+  const [watch, setWatch] = useState(() => useMissionStore.getState().surfaceMode === "tv");
   const [trail, setTrail] = useState(true);
   const [follow, setFollow] = useState(true);
   const [tvLabel, setTvLabel] = useState("");
@@ -252,6 +252,14 @@ function Terrain({
   const { previous, next, previousAt, nextAt } = sequence;
   const active = sequence.current?.eva === photoEva ? sequence.current : undefined;
   const mode = watch ? "tv" : photoDisplay === "hidden" ? "overview" : "photos";
+  const setSurfaceMode = useMissionStore((s) => s.setSurfaceMode);
+  useLayoutEffect(() => {
+    if (!videoRoot) return;
+    setSurfaceMode(mode);
+    return () => {
+      setSurfaceMode(null);
+    };
+  }, [mode, videoRoot, setSurfaceMode]);
   // A navigator hover can change the displayed EVA, photo and TV direction.
   // Only committed mission time should announce new material.
   const photosButton = useAvailabilityFlash(livePhotos.current?.id, mode === "photos");

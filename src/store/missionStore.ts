@@ -7,6 +7,7 @@ import { channelsFor } from "../components/mocrviz/channels.js";
 
 export type RightTab = "photo" | "mocr" | "spacecraft" | "samples" | "surface";
 export type TextTab = "transcript" | "toc" | "commentary";
+type SurfaceMode = "overview" | "photos" | "tv";
 
 interface MissionState {
   seconds: number;
@@ -19,6 +20,8 @@ interface MissionState {
   commentaryIndex: number | null;
   photoSeek: { seconds: number; photoId: string } | null;
   rightTab: RightTab;
+  surfaceMode: SurfaceMode | null;
+  setSurfaceMode: (mode: SurfaceMode | null) => void;
   textTab: TextTab;
   selectedChannel: number | null;
   listening: "programme" | "channel";
@@ -59,6 +62,10 @@ export const useMissionStore = create<MissionState>((set) => ({
   commentaryIndex: null,
   photoSeek: null,
   rightTab: "photo",
+  surfaceMode: null,
+  setSurfaceMode: (surfaceMode) => {
+    set({ surfaceMode });
+  },
   textTab: "transcript",
   selectedChannel: null,
   listening: "programme",
@@ -90,8 +97,12 @@ export const useMissionStore = create<MissionState>((set) => ({
     const linkedChannel =
       link.channel !== null && catalog?.available.includes(link.channel) ? link.channel : null;
     const params = new URLSearchParams(search);
+    const view = params.get("view");
+    const mode =
+      config.id === "15" && view?.startsWith("surface-") ? view.slice("surface-".length) : null;
+    const surfaceMode = mode === "tv" || mode === "photos" || mode === "overview" ? mode : null;
     const surface =
-      config.features?.surface && params.get("view") === "surface" && !params.get("img");
+      config.features?.surface && !params.get("img") && (view === "surface" || surfaceMode);
     set({
       seconds: currentGet(),
       hoverSeconds: null,
@@ -102,6 +113,7 @@ export const useMissionStore = create<MissionState>((set) => ({
       commentaryIndex: null,
       photoSeek: null,
       rightTab: surface ? "surface" : linkedChannel === null ? "photo" : "mocr",
+      surfaceMode: surface ? surfaceMode : null,
       textTab: "transcript",
       selectedChannel: linkedChannel ?? catalog?.defaultChannel ?? null,
       listening: linkedChannel === null ? "programme" : "channel",

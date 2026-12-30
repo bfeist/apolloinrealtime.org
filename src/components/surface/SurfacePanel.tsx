@@ -15,7 +15,9 @@ import styles from "./surface.module.css";
 const SurfaceView = lazy(() => import("./SurfaceView.js"));
 
 export default function SurfacePanel({ config }: { config: MissionConfig }) {
-  const [photoDisplay, setPhotoDisplay] = useState<PhotoDisplay>("full");
+  const [photoDisplay, setPhotoDisplay] = useState<PhotoDisplay>(() =>
+    useMissionStore.getState().surfaceMode === "overview" ? "hidden" : "full",
+  );
   const panel = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     panel.current?.scrollIntoView({ block: "nearest" });

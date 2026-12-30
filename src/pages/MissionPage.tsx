@@ -133,7 +133,8 @@ function MissionExperience({ config }: { config: MissionConfig }) {
       state.rightTab === "photo" && state.photoSeek?.seconds === state.seconds
         ? `&img=${encodeURIComponent(state.photoSeek.photoId)}`
         : "";
-    const view = state.rightTab === "surface" ? "&view=surface" : "";
+    const mode = state.surfaceMode ? `-${state.surfaceMode}` : "";
+    const view = state.rightTab === "surface" ? `&view=surface${mode}` : "";
     setShareUrl(
       `${url.origin}/${config.id}/?t=${secondsToTimeStr(state.seconds)}${channel}${photo}${view}`,
     );

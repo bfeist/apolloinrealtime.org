@@ -1,5 +1,24 @@
 import { expect, test } from "@playwright/test";
 
+test("surface share links reopen the selected mode at the same GET and channel", async ({
+  page,
+}) => {
+  test.skip(!process.env.AIRT_LIVE_MEDIA, "Requires Apollo 15 terrain");
+  test.setTimeout(90000);
+  const path = "/15/?t=145:40:24&ch=22&view=surface";
+  await page.goto(path);
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  await expect(button("Photos")).toHaveAttribute("aria-pressed", "true", { timeout: 20000 });
+  for (const name of ["TV", "Photos", "Overview"]) {
+    await button(name).click();
+    await page.locator("#shareBtn").click();
+    const link = await page.locator("#shareUrl").inputValue();
+    expect(link).toBe(new URL(`${path}-${name.toLowerCase()}`, page.url()).href);
+    await page.goto(link);
+    await expect(button(name)).toHaveAttribute("aria-pressed", "true", { timeout: 20000 });
+  }
+});
+
 test("inactive surface modes flash at live exposures and TV range starts only", async ({
   page,
 }) => {
