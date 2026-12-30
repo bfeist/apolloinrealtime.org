@@ -63,12 +63,16 @@ function picture(
         float d = min(edge.x, edge.y);
         vec4 sampleColor = texture2D(sourceMap, st);
         vec3 rgb = sampleColor.rgb;
-        if (d < 0.) discard;
         if (live) {
-          float width = max(edge.x, edge.y) < 16. ? 3. : 1.25;
-          float line = 1. - smoothstep(width - 1., width, d);
-          gl_FragColor = vec4(mix(rgb, preview ? vec3(.36, .9, 1.) : vec3(1., .72, .38), line), 1.);
+          // The crop is inside the plane, so MSAA can't smooth its silhouette.
+          // Blend a pixel of coverage at both edges and the ends of the brackets.
+          float coverage = clamp(d + .5, 0., 1.);
+          float corner = clamp(16.5 - max(edge.x, edge.y), 0., 1.);
+          float line = mix(clamp(1.75 - d, 0., 1.), clamp(3.5 - d, 0., 1.), corner);
+          vec3 border = preview ? vec3(.36, .9, 1.) : vec3(1., .72, .38);
+          gl_FragColor = vec4(mix(rgb, border, line), coverage);
         } else {
+          if (d < 0.) discard;
           float luma = dot(rgb, vec3(.299, .587, .114));
           float alpha = sampleColor.a * smoothstep(.124, .186, luma) * smoothstep(0., 9., d);
           vec3 archive = mix(vec3(luma), rgb, .74) * vec3(.83, .87, .90);
