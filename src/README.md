@@ -96,14 +96,59 @@ Hovering any navigator tier previews its cursor time on the surface alone.
 Leaving the navigator restores the current GET, including elapsed playback
 time. A click seeks the mission as usual.
 
+[Photo indicators](components/surface/photos.ts) use `public/15/indexes/surfacePhotos.json`
+on Apollo 15. Generate it with `research/spatial_media/surface_photos.py` in
+AIRT-data-processing. **Photo markers** toggles the dots and directions.
+Each dot stays at the estimated photographer position at
+exposure GET. The 1,148 positions include 798 estimated fields of view. Show
+records through the displayed GET for that walk or Falcon session, including
+navigator previews. Several photographs can share a time and point. At Station 7
+all 22 shots in the 145:28:12–145:29:29 panorama use the same estimated
+camera point, adjusted for the visible ridge. A translucent gold sector shows the selected
+camera’s horizontal field of view. Its radius changes with zoom and does
+not measure range.
+[Camera view](components/surface/photoView.ts) opens the latest nearby view.
+Use its arrows to browse previous local views without changing GET. The lens is
+typically 1.4 m above the sampled terrain. The stand-up EVA uses 7 m and
+window views use 5 m at Falcon. Separate controls rotate in place and zoom.
+The scan loads on demand from the Photography `4175` directory. Four calibrated
+corner rays anchor the image as the viewer turns. Blend it with the landscape
+using the slider or switch between Terrain and Photo. Escape or Back to orbit
+restores the traverse controls. Seeking before exposure or leaving the station
+removes the scan. The terrain remains usable if the index or image fails.
+
+[Photo mode](components/surface/photoMode.ts) is an optional Apollo 15 view.
+It follows the displayed GET through all 1,153 surface scans. The 798 with
+estimated fields of view align with the terrain. The 350 with positions alone
+appear in a smaller upper-right inset. A cyan line connects the surface pin
+to the inset as the view changes. Drag the lower-left handle to resize
+or click it to enlarge and reset. Views derived from the photographer’s
+shadow display **Shadow estimate**. Other less certain fits display
+**Approximate**. Five disputed
+locations (11867–71) use a separate frame with no pin. The index retains their
+catalog times and omits coordinates. Only located records can create markers.
+Use the mission Play button for automatic progression or the arrows to seek
+directly to the previous or next exposure. The left arrow shows elapsed time
+since the previous scan and the right counts down to the next in MM:SS.
+Both follow the displayed mission time and stop when playback pauses.
+Frames sharing a GET appear in index order,
+up to four seconds apart, starting with the requested frame on a photo seek.
+Shorter gaps divide the available time evenly across the group.
+These are display intervals only. The catalog and mission clock stay unchanged.
+During playback a break over 60 seconds, a move over 100 m or a session change returns the
+camera overhead after an eight-second hold. Between walks the overhead view
+stays at Falcon while Photo mode is on. Timeline jumps between distant
+exposures also pass overhead. Arrow steps skip that detour. The 1024 px scan fades in at the lens and the
+next scan preloads up to five seconds ahead. Reduced motion skips the flight
+and fade. Toggle off or press Escape to restore the previous traverse orbit.
+
 [Tracks](components/surface/tracks.ts) use the LROC reconstruction in
 `MISSION_DATA/15/catalog/surface/` in AIRT-data-processing. The app index
 `public/15/indexes/surfaceCrew.json` is a verbatim copy of `crew.json`
 from commit `f0f6d0e`. The rover and map manifest live under `A15/surface/`
 on the media host. All tracks already use GET seconds. The transcript and
 milestones supply descent cutoffs because the first fixes include time in
-Falcon. Each visible leg interpolates independently. Irwin has no timed EVA 2
-track. The orbit target defaults to Falcon until the rover is visible, then
+Falcon. Each visible leg interpolates independently. Irwin’s EVA 2 times come from an estimated path. The orbit target defaults to Falcon until the rover is visible, then
 tracks the rover even when parked. A click or tap selects a marker to follow.
 The viewer retains the selection during timeline previews and temporarily
 uses the default target while the selected track is hidden. Moving the pivot

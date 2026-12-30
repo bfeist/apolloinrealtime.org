@@ -1,7 +1,9 @@
 import { PerspectiveCamera, Raycaster, Vector2, Vector3, WebGLRenderer } from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { drawOverlay } from "./overlay.js";
+import { drawOverlay, drawPhotoLink, photoLink } from "./overlay.js";
 import { makeMarkers, type Vehicle, type VehicleMesh } from "./markers.js";
+import { makePhotoMarkers, type Exposure, type SurfacePhoto } from "./photos.js";
+import { makePhotoView } from "./photoView.js";
 import { makeTrails } from "./trails.js";
 import { makeTerrain } from "./valley.js";
 import type { Raster, Surface } from "./terrain.js";
@@ -29,8 +31,14 @@ export function createViewer(
   const terrain = makeTerrain(surface, renderer.capabilities.getMaxAnisotropy());
   const markers = makeMarkers();
   const trails = makeTrails();
-  terrain.scene.add(markers.group, trails.group);
+  const photos = makePhotoMarkers();
+  const lens = makePhotoView(canvas, invalidate);
+  terrain.scene.add(markers.group, trails.group, photos.group, lens.plate);
+  const activeControls = () => (lens.controls.enabled ? lens.controls : controls);
+  let savedOrbit: Vector3 | undefined;
   let frame: Frame | undefined;
+  let inset: HTMLElement | null = null;
+  const insetResize = new ResizeObserver(invalidate);
   const raycaster = new Raycaster();
   let pending = 0;
   const draw = () => {
@@ -40,6 +48,7 @@ export function createViewer(
       h = canvas.clientHeight;
     // Correct the rendered eye only. OrbitControls retains the requested angle
     // as the camera passes over rises or the crew moves onto a different slope.
+    eye.fov = camera.fov;
     eye.position.copy(camera.position);
     const target = controls.target;
     const sample = new Vector3();
@@ -57,9 +66,25 @@ export function createViewer(
     // At low angles, put the traverse below center to leave room for ridgelines.
     const shift = Math.max(0, 0.2 * (1 - (Math.PI / 2 - controls.getPolarAngle()) / 0.46));
     eye.near = Math.max(0.25, distance / 100);
-    eye.setViewOffset(w, h, 0, -h * shift, w, h);
+    const pose = lens.apply(eye, w / h, terrain.height, shift);
+    eye.setViewOffset(w, h, 0, -h * pose.shift, w, h);
+    markers.group.visible = trails.group.visible = photos.group.visible = pose.orbit;
     markers.update(frame, terrain.height, metresPerPixel);
     trails.scale(metresPerPixel);
+    photos.scale(eye.position, metresPerPixel, renderer.getPixelRatio());
+    const pin = inset && photos.pinPosition();
+    let link;
+    if (pin && inset) {
+      // Use the same terrain height, orbit and projection as the WebGL dot.
+      eye.updateMatrixWorld();
+      pin.project(eye);
+      if (Math.abs(pin.z) <= 1) {
+        const x = ((1 + pin.x) * w) / 2;
+        const y = ((1 - pin.y) * h) / 2;
+        link = photoLink(x, y, inset.offsetLeft, inset.offsetTop + inset.offsetHeight, h);
+        if (link.shift) eye.setViewOffset(w, h, 0, -h * pose.shift - link.shift, w, h);
+      }
+    }
     renderer.clear();
     if (terrain.background) {
       // Keep foreground depth precision while including the 100+ km skyline.
@@ -71,13 +96,22 @@ export function createViewer(
       renderer.clearDepth();
     }
     renderer.render(terrain.scene, eye);
-    drawOverlay(ctx, w, h, metresPerPixel, controls.getAzimuthalAngle());
+    if (!pose.orbit) ctx.clearRect(0, 0, w, h);
+    else {
+      drawOverlay(ctx, w, h, metresPerPixel, controls.getAzimuthalAngle());
+      if (link) drawPhotoLink(ctx, link);
+    }
   };
   function invalidate() {
     if (!pending) pending = requestAnimationFrame(draw);
   }
   function reset() {
-    camera.position.set(93, 32, -91).add(controls.target);
+    if (lens.controls.enabled) {
+      lens.reset();
+      return;
+    }
+    if (savedOrbit) camera.position.set(0, 200, 4).add(controls.target);
+    else camera.position.set(93, 32, -91).add(controls.target);
     controls.update();
   }
   function follow(next: Frame) {
@@ -114,13 +148,46 @@ export function createViewer(
       markers.setVehicle(name, mesh);
       invalidate();
     },
-    update(next: Frame, tiles: Map<number, Raster>, fine: Map<number, Raster>) {
+    update(
+      next: Frame,
+      tiles: Map<number, Raster>,
+      fine: Map<number, Raster>,
+      exposures: Exposure[],
+      focus: string | undefined,
+    ) {
       const changed = terrain.update(tiles, fine);
       trails.update(next, terrain.height, changed);
+      photos.update(exposures, focus, terrain.height, changed);
       follow(next);
     },
+    viewPhoto(
+      photo: SurfacePhoto | undefined,
+      image: HTMLImageElement | undefined,
+      opacity: number,
+      automatic: boolean,
+      step: boolean,
+      windowElement: HTMLElement | null,
+    ) {
+      if (inset !== windowElement) {
+        insetResize.disconnect();
+        inset = windowElement;
+        if (inset) insetResize.observe(inset);
+        invalidate();
+      }
+      controls.enabled = !photo?.view;
+      if (automatic && !savedOrbit) {
+        savedOrbit = camera.position.clone().sub(controls.target);
+        camera.position.set(0, 200, 4).add(controls.target);
+        controls.update();
+      } else if (!automatic && savedOrbit) {
+        camera.position.copy(savedOrbit).add(controls.target);
+        savedOrbit = undefined;
+        controls.update();
+      }
+      lens.update(eye, photo, image, opacity, automatic, step);
+    },
     pick(clientX: number, clientY: number, tolerance: number) {
-      if (!frame) return;
+      if (!frame || !markers.group.visible || !controls.enabled) return;
       const { left, top, width, height } = canvas.getBoundingClientRect();
       const point = new Vector2(
         (2 * (clientX - left)) / width - 1,
@@ -131,21 +198,26 @@ export function createViewer(
       return markers.pick(raycaster, point, width, height, tolerance);
     },
     zoom(factor: number) {
-      camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);
-      controls.update();
+      const orbit = activeControls();
+      orbit.object.position.sub(orbit.target).multiplyScalar(factor).add(orbit.target);
+      orbit.update();
     },
     turn(x: number, y: number) {
-      controls.rotateLeft(x);
-      controls.rotateUp(y);
-      controls.update();
+      const orbit = activeControls();
+      orbit.rotateLeft(x);
+      orbit.rotateUp(y);
+      orbit.update();
     },
     dispose() {
       resize.disconnect();
+      insetResize.disconnect();
       controls.removeEventListener("change", invalidate);
       controls.dispose();
       cancelAnimationFrame(pending);
       markers.dispose();
       trails.dispose();
+      photos.dispose();
+      lens.dispose();
       terrain.dispose();
       renderer.dispose();
     },

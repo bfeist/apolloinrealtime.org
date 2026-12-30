@@ -1,7 +1,8 @@
-import { lazy, Suspense, useLayoutEffect, useRef } from "react";
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from "react";
 import { useCrewStatusData, useMissionStagesData } from "../../api/useMissionData.js";
 import { findCrewStatusIndex } from "../../data/crewStatusData.js";
 import { useMissionStore } from "../../store/missionStore.js";
+import { timeStrToSeconds } from "../../shell/clock.js";
 import { cx } from "../../styles/classNames.js";
 import controls from "../../styles/controls.module.css";
 import styles from "./surface.module.css";
@@ -9,6 +10,7 @@ import styles from "./surface.module.css";
 const SurfaceView = lazy(() => import("./SurfaceView.js"));
 
 export default function SurfacePanel({ config }: { config: MissionConfig }) {
+  const [photoMode, setPhotoMode] = useState(false);
   const panel = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     panel.current?.scrollIntoView({ block: "nearest" });
@@ -34,9 +36,21 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
   // Apollo 11 has one walking interval and predates the numbered EVA column.
   const evaAt = (entry: typeof live) =>
     walking ? (entry?.startTimeStr === "109:19:18" ? "1" : undefined) : entry?.surfaceEva;
-  const current = evaAt(status);
+  // The hatch and two window sessions use fixed LM positions. Keep them
+  // independent of the three walks and the crew status timeline.
+  const cabinAt = (get: number) => {
+    if (config.id !== "15" || !landing || get < landing.seconds || get >= landing.endSeconds)
+      return;
+    if (get >= timeStrToSeconds("169:37:47")) return "5";
+    if (get >= timeStrToSeconds("107:31:57") && get < timeStrToSeconds("119:39:17")) return "4";
+    if (get >= timeStrToSeconds("106:53:45") && get < timeStrToSeconds("107:14:45")) return "0";
+    // Between walks keep the automatic view over Falcon without inventing a track.
+    if (photoMode) return "overhead";
+  };
+  const cabin = useMissionStore((s) => cabinAt(s.seconds));
+  const current = evaAt(status) ?? (preview === null ? cabin : cabinAt(preview));
   // Keep the live viewer and its orbit mounted while crossing a gap between EVAs.
-  const eva = current ?? evaAt(live);
+  const eva = current ?? evaAt(live) ?? cabin;
   return (
     <section
       ref={panel}
@@ -49,7 +63,10 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
             <SurfaceView
               root={root}
               walking={walking}
-              eva={Number(eva)}
+              photoRoot={config.id === "15" ? config.mediaRoot + "/images/flight" : undefined}
+              photoMode={photoMode}
+              setPhotoMode={setPhotoMode}
+              eva={eva === "overhead" ? null : Number(eva)}
               preview={current ? preview : null}
             />
           </Suspense>
