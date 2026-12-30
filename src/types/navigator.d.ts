@@ -115,6 +115,8 @@ interface PaperProject {
 interface PaperView {
   readonly size: PaperSize;
   draw: () => void;
+  /** Available in Paper.js 0.11. Apollo 17 ships 0.9. */
+  setAutoUpdate?: (enabled: boolean) => void;
   onResize: (() => void) | null;
 }
 

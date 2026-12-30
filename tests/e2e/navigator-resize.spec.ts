@@ -2,6 +2,50 @@ import { expect, test } from "@playwright/test";
 import { missionConfigs } from "../../src/missions/index.js";
 import { timeStrToSeconds } from "../../src/shell/clock.js";
 
+test("Apollo 15 keeps the paused timeline visible when video coverage arrives late", async ({
+  page,
+}) => {
+  const canvas = page.locator("#navCanvas");
+  const hasDrawing = () =>
+    canvas.evaluate((element: HTMLCanvasElement) => {
+      const context = element.getContext("2d");
+      return context?.getImageData(0, 0, element.width, element.height).data.some(Boolean);
+    });
+  const start = timeStrToSeconds("122:38:51");
+  await page.route("**/A15/video/test.mp4", (route) => route.abort());
+  await page.route("**/A15/video/videoClips.json", async (route) => {
+    await expect.poll(hasDrawing).toBe(true);
+    await route.fulfill({
+      json: {
+        version: 1,
+        baseUrl: "./",
+        clips: [
+          {
+            id: "test",
+            title: "Surface film",
+            file: "test.mp4",
+            start,
+            end: start + 10,
+            duration: 10,
+            rate: 1,
+            offset: 0,
+          },
+        ],
+      },
+    });
+  });
+  await page.goto("/15/?t=122:38:51&view=surface");
+  await expect(page.getByLabel("Surface film", { exact: true })).toBeAttached();
+  // Let queued Paper.js updates run without a mouse move or playback tick.
+  await page.evaluate(async () => {
+    const nextFrame = () => new Promise<number>(requestAnimationFrame);
+    await nextFrame();
+    await nextFrame();
+  });
+  await expect(page.locator("#missionElapsedTime")).toHaveValue("122:38:51");
+  expect(await hasDrawing()).toBe(true);
+});
+
 for (const config of missionConfigs) {
   test(`${config.name} navigator resizes its drawing and preserves accurate GET clicks`, async ({
     page,

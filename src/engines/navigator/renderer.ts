@@ -198,6 +198,9 @@ export class NavigatorRenderer {
   /** Release only this renderer's Paper resources, including failed partial mounts. */
   destroy(): void {
     if (!this.mounted && !this._project) return;
+    // Removing groups can queue a Paper.js redraw that clears the canvas
+    // after a replacement view has already drawn the new overlays.
+    this._view?.setAutoUpdate?.(false);
     for (const group of [
       this.tier1Group,
       this.tier1NavGroup,
