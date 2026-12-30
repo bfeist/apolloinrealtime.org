@@ -131,11 +131,8 @@ test("Apollo 15 surface follows the shared GET across moonwalks and gaps", async
   await expect(terrain).toHaveAccessibleDescription("Scott, Falcon");
   await expect(terrain).toHaveAccessibleName(/Following Falcon/);
   await expect(surface.getByRole("heading")).toHaveCount(0);
-  await expect(surface.getByRole("button", { name: "Photo mode" })).toHaveAttribute(
-    "aria-pressed",
-    "false",
-  );
-  await expect(surface.getByRole("button")).toHaveCount(4);
+  await expect(surface.getByRole("button", { name: "Photo mode" })).toHaveCount(0);
+  await surface.getByRole("button", { name: "Hide surface photo" }).click();
   await expect(surface.getByRole("link")).toHaveCount(0);
   await expect(surface.getByText(/Reconstructed positions|m from Falcon/)).toHaveCount(0);
   await seek("121:56:00");
@@ -211,36 +208,72 @@ test("Apollo 17 leaves the surface viewer disabled even on direct links", async 
   await expect(page.locator("#surfaceTab")).toHaveCount(0);
 });
 
-test("surface photo positions follow GET and support calibrated views across all walks", async ({
+test("blue dots seek from terrain and overview, then the arrow and X step back out", async ({
   page,
 }) => {
   test.skip(!process.env.AIRT_LIVE_MEDIA, "Requires staged or published Apollo 15 terrain");
-  test.setTimeout(110000);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/15/?t=145:28:11&view=surface");
+  test.setTimeout(90000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/15/?t=122:15:00&view=surface");
   const get = page.locator("#missionElapsedTime");
-  const cameras = page.getByRole("button", { name: "Photo markers" });
-  const selector = page.getByRole("combobox", { name: "Estimated photo field of view" });
-  const seek = async (stamp: string) => {
-    await get.fill(stamp);
-    await get.press("Enter");
-  };
-  const enter = page.getByRole("button", { name: "Camera view" });
-  await expect(cameras).toHaveText("Photo markers", { timeout: 30000 });
-  await expect(selector).toHaveCount(0);
-  await expect(enter).toHaveCount(0);
-  await seek("145:28:41");
-  await page.getByLabel(/^3D lunar terrain/).scrollIntoViewIfNeeded();
-  await expect(selector).toHaveCount(0);
-  await expect(enter).toBeVisible();
-  await cameras.click();
-  await expect(enter).toHaveCount(0);
-  await expect(cameras).toHaveAttribute("aria-pressed", "false");
-  await cameras.click();
-  const opacity = page.getByRole("slider", { name: "Photo opacity" });
   const terrain = page.getByLabel(/^3D lunar terrain/);
-  await expect(enter).toBeInViewport({ ratio: 1 });
-  await enter.click();
+  const shrink = page.getByRole("button", { name: "Make photo smaller" });
+  const hide = page.getByRole("button", { name: "Hide surface photo" });
+  const scan = page.getByRole("img", { name: /Surface photograph/ });
+  await expect(terrain).toHaveAccessibleName(/AS15-85-11415/, { timeout: 30000 });
+  await shrink.click();
+  await expect(scan).toHaveAccessibleName(/11415/, { timeout: 15000 });
+  await expect(terrain).toHaveAccessibleName(/photo location of Irwin/);
+  await hide.click();
+  await expect(get).toHaveValue("122:15:00");
+  await expect(terrain).toHaveAccessibleName(/Following Rover/);
+  await expect(scan).toHaveCount(0);
+  const markers = page.getByRole("button", { name: "Photo markers" });
+  await expect(markers).toHaveText("");
+  await expect(markers.locator("svg")).toBeVisible();
+  const reset = await page.getByRole("button", { name: "Reset view" }).boundingBox();
+  if (!reset) throw new Error("Missing reset button");
+  expect(await markers.boundingBox()).toEqual({ ...reset, y: reset.y + reset.height + 4 });
+  await markers.click();
+  await expect(markers).toHaveAttribute("aria-pressed", "false");
+  await markers.click();
+  // Elbow Crater, rightmost blue dot in the default traverse orbit.
+  const dot = { x: 407, y: 409 };
+  await expect
+    .poll(
+      async () => {
+        await terrain.hover({ position: dot });
+        return terrain.getAttribute("title");
+      },
+      { timeout: 15000 },
+    )
+    .toContain("AS15-85-11398");
+  await terrain.click({ position: dot });
+  await expect(get).toHaveValue("122:13:41");
+  await expect(terrain).toHaveAccessibleName(/camera position of Irwin for AS15-85-11398/);
+  await shrink.click();
+  await expect(scan).toHaveAccessibleName(/11398/, { timeout: 15000 });
+  const pin = { x: 390, y: 433 };
+  await expect
+    .poll(
+      async () => {
+        await terrain.hover({ position: pin });
+        return terrain.getAttribute("title");
+      },
+      { timeout: 15000 },
+    )
+    .toContain("AS15-85-11398");
+  await terrain.click({ position: pin });
+  await expect(terrain).toHaveAccessibleName(/camera position of Irwin for AS15-85-11398/);
+  await shrink.click();
+  await hide.click();
+  await get.fill("145:28:41");
+  await get.press("Enter");
+  await expect(terrain).toHaveAccessibleName(/Following Rover/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Show photos" }).click();
+  const opacity = page.getByRole("slider", { name: "Photo opacity" });
+  await expect(shrink).toBeInViewport({ ratio: 1 });
   await expect(terrain).toHaveAccessibleName(/Irwin for AS15-90-12209/);
   await expect(opacity).toBeInViewport({ ratio: 1, timeout: 15000 });
   await page.getByRole("button", { name: "Terrain", exact: true }).click();
@@ -254,48 +287,45 @@ test("surface photo positions follow GET and support calibrated views across all
   await page.getByRole("button", { name: "Previous surface photo" }).click();
   await expect(terrain).toHaveAccessibleName(/Irwin for AS15-90-12208/);
   await expect(opacity).toBeVisible({ timeout: 15000 });
-  await expect(get).toHaveValue("145:28:41");
+  await expect(get).toHaveValue("145:28:38");
   await opacity.press("Escape");
+  await expect(scan).toHaveAccessibleName(/AS15-90-12208/);
+  await expect(hide).toBeInViewport({ ratio: 1 });
+  await scan.click();
+  await expect(shrink).toBeInViewport({ ratio: 1 });
+  await terrain.press("Escape");
+  await terrain.press("Escape");
   await expect(terrain).toHaveAccessibleName(/Following Rover/);
-  await expect(selector).toHaveCount(0);
-  await enter.click();
-  await expect(opacity).toBeVisible({ timeout: 15000 });
-  await seek("145:28:11");
-  await expect(opacity).toHaveCount(0);
-  await expect(terrain).toHaveAccessibleName(/Following Rover/);
-  await expect(cameras).toHaveText("Photo markers");
-  await expect(selector).toHaveCount(0);
-  await seek("122:13:40");
-  await expect(cameras).toHaveCount(0);
-  await seek("122:13:41");
-  await expect(cameras).toBeVisible();
-  await seek("164:26:51");
-  await expect(enter).toHaveAttribute("title", /AS15-82-11062/);
-  await seek("106:59:00");
-  await expect(terrain).toHaveAccessibleName(/Following Falcon/);
-  await expect(cameras).toBeVisible();
-  await seek("107:31:57");
-  await expect(cameras).toBeVisible();
-  await seek("169:37:47");
-  await expect(cameras).toBeVisible();
+  await expect(markers).toBeVisible();
+  for (const stamp of [
+    "122:13:40",
+    "122:13:41",
+    "164:26:51",
+    "106:59:00",
+    "107:31:57",
+    "169:37:47",
+  ]) {
+    await get.fill(stamp);
+    await get.press("Enter");
+    await expect(markers).toHaveCount(stamp === "122:13:40" ? 0 : 1);
+  }
   await expect(terrain).toHaveAccessibleDescription("Falcon");
 });
 
-test("Photo mode follows playback, seeks between scans and waits overhead in gaps", async ({
+test("Surface photography follows playback, seeks between scans and returns to terrain in gaps", async ({
   page,
 }) => {
   test.skip(!process.env.AIRT_LIVE_MEDIA, "Requires staged or published Apollo 15 terrain");
   test.setTimeout(150000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/15/?t=122:15:00&view=surface");
-  const mode = page.getByRole("button", { name: "Photo mode" });
+  const shrink = page.getByRole("button", { name: "Make photo smaller" });
   const terrain = page.getByLabel(/^3D lunar terrain/);
   const get = page.locator("#missionElapsedTime");
   const previous = page.getByRole("button", { name: "Previous surface photo" });
   const next = page.getByRole("button", { name: "Next surface photo" });
   const opacity = page.getByRole("slider", { name: "Photo opacity" });
-  await expect(mode).toHaveAttribute("aria-pressed", "false", { timeout: 30000 });
-  await mode.click();
+  await expect(shrink).toBeVisible({ timeout: 30000 });
   await expect(terrain).toHaveAccessibleName(/camera position of Irwin for AS15-85-11415/);
   await expect(opacity).toBeVisible({ timeout: 15000 });
   await expect(next).toContainText("00:25");
@@ -327,11 +357,15 @@ test("Photo mode follows playback, seeks between scans and waits overhead in gap
   const enlarge = page.getByRole("button", { name: "Enlarge surface photo" });
   const reset = page.getByRole("button", { name: "Reset photo size" });
   const width = () => scan.evaluate((img) => img.clientWidth);
+  const large = await width();
+  await shrink.click();
+  await expect(enlarge).toBeVisible();
   const small = await width();
+  expect(large).toBeGreaterThan(small);
   expect(small).toBeLessThanOrEqual(360);
   await enlarge.click();
   await expect.poll(width).toBeGreaterThan(small);
-  await reset.click();
+  await shrink.click();
   await expect.poll(width).toBe(small);
   const handle = await enlarge.boundingBox();
   if (!handle) throw new Error("Missing photo resize handle");
@@ -340,15 +374,26 @@ test("Photo mode follows playback, seeks between scans and waits overhead in gap
   await page.mouse.move(handle.x - 35, handle.y + 35, { steps: 4 });
   await page.mouse.up();
   await expect.poll(width).toBeGreaterThan(small + 25);
+  await expect(shrink).toBeVisible();
+  await reset.click();
+  await page.mouse.move(handle.x + 10, handle.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(handle.x + 45, handle.y - 15, { steps: 4 });
+  await page.mouse.up();
+  await expect.poll(width).toBeLessThan(small);
+  await expect(page.getByRole("button", { name: "Hide surface photo" })).toBeVisible();
   await reset.click();
   await get.fill("145:29:37");
   await get.press("Enter");
   await expect(terrain).toHaveAccessibleName(/Following Rover/);
   await expect(scan).toHaveCount(0);
-  await expect(mode).toHaveAttribute("aria-pressed", "true");
+  await expect(shrink).toHaveCount(0);
   await expect(page.getByText("Next 145:34:35")).toBeVisible();
   await previous.click();
   await expect(get).toHaveValue("145:29:29");
+  // An arrow seeks without changing the chosen presentation.
+  await expect(scan).toHaveAccessibleName(/AS15-90-12222/, { timeout: 15000 });
+  await scan.click();
   await expect(terrain).toHaveAccessibleName(/camera position of Irwin for AS15-90-12222/);
   await expect(opacity).toBeVisible({ timeout: 15000 });
   await get.fill("145:29:11");
@@ -363,16 +408,15 @@ test("Photo mode follows playback, seeks between scans and waits overhead in gap
   await next.click();
   await expect(terrain).toHaveAccessibleName(/AS15-90-12219/);
   await terrain.press("Escape");
-  await expect(mode).toHaveAttribute("aria-pressed", "false");
-  await expect(terrain).toHaveAccessibleName(/Following Rover/);
+  await expect(scan).toHaveAccessibleName(/12219/);
   await expect(get).toHaveValue("145:29:18");
-  await mode.click();
+  await scan.click();
   await get.fill("164:03:40");
   await get.press("Enter");
   await expect(scan).toHaveAccessibleName(/AS15-88-11867/, { timeout: 15000 });
   await expect(page.getByText("Irwin · Location unknown")).toBeVisible();
   await terrain.scrollIntoViewIfNeeded();
-  await expect(enlarge).toBeInViewport({ ratio: 1 });
+  await expect(shrink).toBeInViewport({ ratio: 1 });
   await expect(scan).toBeInViewport({ ratio: 1 });
   await expect(terrain).toHaveAccessibleName(/Following Rover/);
   await next.click();
@@ -381,8 +425,7 @@ test("Photo mode follows playback, seeks between scans and waits overhead in gap
   await expect(scan).toBeInViewport({ ratio: 1 });
   await get.fill("130:00:00");
   await get.press("Enter");
-  await expect(mode).toHaveAttribute("aria-pressed", "true");
-  await expect(terrain).toHaveAccessibleName(/Following Falcon/);
+  await expect(page.getByText("No moonwalk in progress at this time.")).toBeVisible();
   await expect(opacity).toHaveCount(0);
   await get.fill("107:31:57");
   await get.press("Enter");
@@ -390,7 +433,8 @@ test("Photo mode follows playback, seeks between scans and waits overhead in gap
   await next.click();
   await expect(get).toHaveValue("107:31:57");
   await expect(terrain).toHaveAccessibleName(/AS15-85-11384/);
-  await mode.click();
+  await shrink.click();
+  await page.getByRole("button", { name: "Hide surface photo" }).click();
   await expect(terrain).toHaveAccessibleName(/Following Falcon/);
 });
 
@@ -401,12 +445,12 @@ test("Station 6a photo steps and timers follow both directions and the clipped s
   test.setTimeout(90000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/15/?t=145:09:54&view=surface");
-  const mode = page.getByRole("button", { name: "Photo mode" });
+  const shrink = page.getByRole("button", { name: "Make photo smaller" });
   const previous = page.getByRole("button", { name: "Previous surface photo" });
   const next = page.getByRole("button", { name: "Next surface photo" });
   const terrain = page.getByLabel(/^3D lunar terrain/);
   const get = page.locator("#missionElapsedTime");
-  await mode.click();
+  await expect(shrink).toBeVisible({ timeout: 30000 });
   await expect(terrain).toHaveAccessibleName(/AS15-90-12195/);
   await expect(previous).toContainText("00:36");
   await expect(next).toContainText("00:36");

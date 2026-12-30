@@ -125,7 +125,6 @@ export function makePhotoView(canvas: HTMLCanvasElement, invalidate: () => void)
   let active: SurfacePhoto | undefined;
   let field: Field | undefined;
   const flight = makeFlight();
-  let automatic = false;
   let opacity = 1;
   let appeared: number | undefined;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -146,26 +145,26 @@ export function makePhotoView(canvas: HTMLCanvasElement, invalidate: () => void)
       photo: SurfacePhoto | undefined,
       image: HTMLImageElement | undefined,
       alpha: number,
-      mode: boolean,
+      project: boolean,
       step: boolean,
     ) {
-      if (photo !== active || mode !== automatic) {
+      const nextField = project ? photo?.view : undefined;
+      if (photo !== active || field !== nextField) {
         // Explicit photo navigation goes straight to the requested lens.
         // Playback and timeline seeks still use the overhead gap rule.
         const detour = !!(
-          mode &&
           !step &&
           active &&
           photo &&
-          (active.view ?? photo.view) &&
+          (field ?? nextField) &&
           largeGap(active, photo)
         );
         // Keep the map and pin steady as a batch of scans changes in place.
         const samePoint =
           active &&
           photo &&
-          !active.view &&
-          !photo.view &&
+          !field &&
+          !nextField &&
           active.mount !== "disputed" &&
           photo.mount !== "disputed" &&
           active.x === photo.x &&
@@ -175,11 +174,10 @@ export function makePhotoView(canvas: HTMLCanvasElement, invalidate: () => void)
           const duration = detour ? 1700 : active && photo ? 480 : 850;
           flight.begin(eye, performance.now(), detour, reduce.matches || !eye.view ? 0 : duration);
         }
-        automatic = mode;
         appeared = undefined;
         active = photo;
-        controls.enabled = !!photo?.view;
-        field = photo?.view;
+        field = nextField;
+        controls.enabled = !!field;
         if (field) {
           reset();
           plate.geometry.dispose();
@@ -242,7 +240,8 @@ export function makePhotoView(canvas: HTMLCanvasElement, invalidate: () => void)
         material.opacity = opacity * fade;
         plate.visible = material.opacity > 0;
       }
-      return { orbit: !field && !pose.moving, shift: pose.shift };
+      const corner = field && !pose.moving ? new Vector3(...field.rays[2]).add(origin) : undefined;
+      return { orbit: !field && !pose.moving, shift: pose.shift, corner };
     },
     dispose() {
       controls.removeEventListener("change", invalidate);

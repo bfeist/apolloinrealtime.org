@@ -5,12 +5,13 @@ import { useMissionStore } from "../../store/missionStore.js";
 import { timeStrToSeconds } from "../../shell/clock.js";
 import { cx } from "../../styles/classNames.js";
 import controls from "../../styles/controls.module.css";
+import type { PhotoDisplay } from "./SurfaceView.js";
 import styles from "./surface.module.css";
 
 const SurfaceView = lazy(() => import("./SurfaceView.js"));
 
 export default function SurfacePanel({ config }: { config: MissionConfig }) {
-  const [photoMode, setPhotoMode] = useState(false);
+  const [photoDisplay, setPhotoDisplay] = useState<PhotoDisplay>("full");
   const panel = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     panel.current?.scrollIntoView({ block: "nearest" });
@@ -44,8 +45,6 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
     if (get >= timeStrToSeconds("169:37:47")) return "5";
     if (get >= timeStrToSeconds("107:31:57") && get < timeStrToSeconds("119:39:17")) return "4";
     if (get >= timeStrToSeconds("106:53:45") && get < timeStrToSeconds("107:14:45")) return "0";
-    // Between walks keep the automatic view over Falcon without inventing a track.
-    if (photoMode) return "overhead";
   };
   const cabin = useMissionStore((s) => cabinAt(s.seconds));
   const current = evaAt(status) ?? (preview === null ? cabin : cabinAt(preview));
@@ -64,9 +63,9 @@ export default function SurfacePanel({ config }: { config: MissionConfig }) {
               root={root}
               walking={walking}
               photoRoot={config.id === "15" ? config.mediaRoot + "/images/flight" : undefined}
-              photoMode={photoMode}
-              setPhotoMode={setPhotoMode}
-              eva={eva === "overhead" ? null : Number(eva)}
+              photoDisplay={photoDisplay}
+              setPhotoDisplay={setPhotoDisplay}
+              eva={Number(eva)}
               preview={current ? preview : null}
             />
           </Suspense>

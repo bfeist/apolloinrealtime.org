@@ -105,9 +105,6 @@
   cursor: pointer;
   font: inherit;
 }
-.photos button[aria-pressed="true"] {
-  color: #65edff;
-}
 .warning ~ .photos {
   top: 46px;
 }
@@ -120,6 +117,9 @@
   gap: 4px;
 }
 .controls button {
+  display: grid;
+  place-items: center;
+  padding: 0;
   width: 36px;
   height: 36px;
   font: 22px/1 var(--airt-font-sans);
@@ -165,10 +165,6 @@
   cursor: pointer;
 }
 
-.photos button[aria-pressed="true"]:first-child {
-  background: #103039f5;
-  border-color: #65edff;
-}
 .sequence {
   display: flex;
   align-items: center;
@@ -223,12 +219,6 @@
   border: 1px solid #758189;
   box-shadow: 0 3px 12px #0006;
   border-radius: 4px;
-  pointer-events: none;
-}
-@container (max-width: 460px) {
-  .print {
-    --inset-top: 88px;
-  }
 }
 .warning ~ .print {
   margin-top: 34px;
@@ -248,7 +238,7 @@
   line-height: 1.2;
   padding-top: 3px;
 }
-.print button {
+.print .resize {
   display: grid;
   place-items: center;
   width: 28px;
@@ -260,4 +250,47 @@
   pointer-events: auto;
   touch-action: none;
   user-select: none;
+}
+
+.view .close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font: 22px/1 var(--airt-font-sans);
+  background: #0a1014eb;
+  color: #e4ebef;
+}
+.view > .close {
+  position: absolute;
+  left: max(8px, calc(var(--corner-x, 100% - 54px) - 34px));
+  top: clamp(52px, calc(var(--corner-y, 0px) + 2px), 100% - 100px);
+}
+.print .close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.print .open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  cursor: zoom-in;
+}
+@container (max-width: 370px) {
+  .sequence {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .sequence button {
+    padding: 0 3px;
+    gap: 2px;
+  }
+}
+@container (max-width: 310px) {
+  .sequence button span:not([aria-hidden]) {
+    display: none;
+  }
 }

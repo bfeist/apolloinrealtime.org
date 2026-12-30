@@ -11,7 +11,7 @@ import {
   type Layer,
 } from "./terrain.js";
 import { frameAt, type FollowTarget, type Tracks, type Location } from "./tracks.js";
-import { loadExposures, photosAt } from "./photos.js";
+import { loadExposures, photosAt, type SurfacePhoto } from "./photos.js";
 import { secondsToTimeStr } from "../../shell/clock.js";
 import { photoInterval, photoSequence } from "./photoMode.js";
 import { loadScan } from "./photoView.js";
@@ -20,34 +20,33 @@ import styles from "./surface.module.css";
 
 const fixedLander: Tracks = { CDR: [], LMP: [], Rover: [] };
 
+export type PhotoDisplay = "full" | "overview" | "hidden";
+
 interface PhotoControls {
-  photoMode: boolean;
-  setPhotoMode: (enabled: boolean) => void;
+  photoDisplay: PhotoDisplay;
+  setPhotoDisplay: (display: PhotoDisplay) => void;
 }
 
 export default function SurfaceView({
   root,
   walking,
   photoRoot,
-  photoMode,
-  setPhotoMode,
+  photoDisplay,
+  setPhotoDisplay,
   eva,
   preview,
 }: PhotoControls & {
   root: string;
   walking: boolean;
   photoRoot: string | undefined;
-  eva: number | null;
+  eva: number;
   preview: number | null;
 }) {
   const query = useQuery({
     queryKey: ["surface", root],
     queryFn: ({ signal }) => loadSurface(root, signal, walking),
   });
-  const tracks =
-    eva === null || (photoRoot && [0, 4, 5].includes(eva))
-      ? fixedLander
-      : query.data?.tracks.get(eva);
+  const tracks = photoRoot && [0, 4, 5].includes(eva) ? fixedLander : query.data?.tracks.get(eva);
   if (query.isPending) return <p className={styles.message}>Loading LROC terrain…</p>;
   if (!query.data || !tracks)
     return (
@@ -66,8 +65,8 @@ export default function SurfaceView({
   return (
     <Terrain
       photoRoot={photoRoot}
-      photoMode={photoMode}
-      setPhotoMode={setPhotoMode}
+      photoDisplay={photoDisplay}
+      setPhotoDisplay={setPhotoDisplay}
       photoEva={photoRoot ? eva : null}
       surface={query.data}
       tracks={tracks}
@@ -123,8 +122,8 @@ function useScan(root: string | undefined, id: string | undefined) {
 function Terrain({
   photoEva,
   photoRoot,
-  photoMode,
-  setPhotoMode,
+  photoDisplay,
+  setPhotoDisplay,
   surface,
   tracks,
   root,
@@ -139,6 +138,7 @@ function Terrain({
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
+  const shrink = useRef<HTMLButtonElement>(null);
   const print = useRef<HTMLElement>(null);
   const viewer = useRef<ReturnType<typeof createViewer> | null>(null);
   const press = useRef<{ id: number; x: number; y: number } | null>(null);
@@ -154,17 +154,12 @@ function Terrain({
     queryFn: ({ signal }) => loadExposures(signal),
   });
   const [showPoints, setShowPoints] = useState(true);
-  const [chosen, setChosen] = useState<string>();
   const exposures = useMemo(
     () => (photoEva === null ? [] : photosAt(photos.data ?? [], photoEva, get)),
     [photoEva, photos.data, get],
   );
-  const fields = exposures.filter(
-    (p) => p.view && Math.hypot(p.x - frame.center.x, p.z - frame.center.z) < 200,
-  );
-  const focus = fields.find((p) => p.id === chosen) ?? fields.at(-1);
   const [opacity, setOpacity] = useState(100);
-  const [printWidth, setPrintWidth] = useState<number>();
+  const [printSize, setPrintSize] = useState<{ width: number; original: number }>();
   const resize = useRef<{ x: number; y: number; width: number } | null>(null);
   const seek = useMissionStore((s) => s.seek);
   const photoSeek = useMissionStore((s) => s.photoSeek);
@@ -173,42 +168,75 @@ function Terrain({
     get,
     preview === null ? photoSeek?.photoId : undefined,
   );
-  // Manual camera browsing stays local and leaves the mission clock alone.
-  const manual = chosen && focus?.id === chosen ? focus : undefined;
-  if (chosen && !manual && preview === null) setChosen(undefined);
-  const current = photoMode
-    ? sequence.current?.eva === photoEva
-      ? sequence.current
-      : undefined
-    : manual;
-  const manualIndex = manual ? fields.indexOf(manual) : -1;
-  const previous = photoMode ? sequence.previous : fields[manualIndex - 1];
-  const next = photoMode ? sequence.next : fields[manualIndex + 1];
-  const { previousAt, nextAt } = sequence;
+  const { previous, next, previousAt, nextAt } = sequence;
+  const active = sequence.current?.eva === photoEva ? sequence.current : undefined;
+  const current = photoDisplay === "hidden" ? undefined : active;
+  const lens = photoDisplay === "full" && current?.view ? current : undefined;
+  const inset = lens ? undefined : current;
+  const point = inset && inset.mount !== "disputed" ? inset : undefined;
+  const overview = photoDisplay === "overview";
+  const focus = active?.mount !== "disputed" ? (active ?? exposures.at(-1)) : undefined;
   const since = previousAt === undefined ? undefined : photoInterval(Math.floor(get - previousAt));
   const until = nextAt === undefined ? undefined : photoInterval(nextAt - get);
   const step = preview === null && !!current && current.id === photoSeek?.photoId;
-  const lens = current?.view ? current : undefined;
-  const inset = current && !current.view ? current : undefined;
-  const point = inset && inset.mount !== "disputed" ? inset : undefined;
-  const scanRoot = photoRoot && photoRoot + (photoMode ? "/1024" : "/4175");
+  const scanRoot = photoRoot && photoRoot + "/1024";
   const scan = useScan(scanRoot, current?.id);
   // Keep just the incoming scan decoded for closely spaced panoramas.
   useScan(
     scanRoot,
-    photoMode && preview === null && nextAt !== undefined && nextAt - get <= 5
+    photoDisplay !== "hidden" && preview === null && nextAt !== undefined && nextAt - get <= 5
       ? next?.id
       : undefined,
   );
-  function changeMode(enabled: boolean) {
-    setChosen(undefined);
-    setPhotoMode(enabled);
-    if (enabled) {
-      setOpacity(100);
-      canvas.current?.scrollIntoView({ block: "nearest" });
-    }
+  function showPhoto(photo?: SurfacePhoto) {
+    if (photo) seek(photo.get, photo.id);
+    setPrintSize(undefined);
+    setPhotoDisplay("full");
+    setOpacity(100);
+    canvas.current?.scrollIntoView({ block: "nearest" });
     canvas.current?.focus({ preventScroll: true });
   }
+  const hide = !current || (overview && (!printSize || printSize.width <= printSize.original));
+  function closePhoto() {
+    setPhotoDisplay(hide ? "hidden" : "overview");
+    setPrintSize(undefined);
+    canvas.current?.focus({ preventScroll: true });
+  }
+  const action = hide ? "Hide surface photo" : "Make photo smaller";
+  const photoButton = (
+    <button
+      type="button"
+      ref={lens ? shrink : null}
+      className={styles.close}
+      aria-label={action}
+      title={current ? `${action} (Escape)` : action}
+      onClick={closePhoto}
+    >
+      {hide ? (
+        "×"
+      ) : (
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <path d="M18 2l-6 6m0-6v6h6M2 18l6-6m0 6v-6H2" />
+        </svg>
+      )}
+    </button>
+  );
+  const scanImage = inset && scan.data && (
+    <img
+      src={scan.data.src}
+      crossOrigin="anonymous"
+      draggable={false}
+      alt={`Surface photograph ${inset.id}`}
+    />
+  );
   const labels = surface.walking
     ? { CDR: "Armstrong", LMP: "Aldrin", LM: "Eagle", Rover: "Rover" }
     : { CDR: "Scott", LMP: "Irwin", LM: "Falcon", Rover: "Rover" };
@@ -250,21 +278,20 @@ function Terrain({
       point ? { ...frame, center: point } : frame,
       valley.ready,
       detail.ready,
-      inset ? (point ? [point] : []) : showPoints ? exposures : [],
-      point?.id ?? focus?.id,
+      showPoints ? exposures : point ? [point] : [],
+      focus?.id,
     );
-  }, [frame, valley.ready, detail.ready, showPoints, exposures, focus, inset, point]);
+  }, [frame, valley.ready, detail.ready, showPoints, exposures, focus, point]);
 
   useEffect(() => {
     viewer.current?.viewPhoto(
       current,
-      lens ? scan.data : undefined,
+      lens ? { image: scan.data, shrink: shrink.current } : undefined,
       opacity / 100,
-      photoMode,
       step,
       point ? print.current : null,
     );
-  }, [surface, current, lens, point, scan.data, opacity, photoMode, step]);
+  }, [surface, current, lens, point, scan.data, opacity, step]);
 
   if (failed)
     return (
@@ -276,10 +303,10 @@ function Terrain({
     <div
       className={styles.view}
       onKeyDownCapture={(event) => {
-        if ((lens || photoMode) && event.key === "Escape") {
+        if (current && event.key === "Escape") {
           event.stopPropagation();
           event.preventDefault();
-          changeMode(false);
+          closePhoto();
         }
       }}
     >
@@ -289,22 +316,29 @@ function Terrain({
         tabIndex={0}
         aria-label={
           lens
-            ? `3D lunar terrain. Estimated camera position of ${lens.person} for ${lens.id}. Drag or use arrow keys to look around, plus and minus to zoom, Escape to return to orbit.`
+            ? `3D lunar terrain. Estimated camera position of ${lens.person} for ${lens.id}. Drag or use arrow keys to look around, plus and minus to zoom, Escape for photo overview.`
             : point
-              ? `3D lunar terrain. Estimated photo location of ${point.person} for ${point.id}. Use arrow keys to orbit, plus and minus to zoom, Escape to exit Photo mode.`
+              ? `3D lunar terrain. Estimated photo location of ${point.person} for ${point.id}. Use arrow keys to orbit, plus and minus to zoom, Escape to step out of the photo.`
               : `3D lunar terrain. Following ${labels[frame.target]}. Click a marker or press Enter to change target, Escape for automatic tracking. Use arrow keys to orbit, plus and minus to zoom.`
         }
         aria-description={lens ? undefined : visible.map((name) => labels[name]).join(", ")}
         onPointerDown={({ currentTarget, isPrimary, button, pointerId, clientX, clientY }) => {
           currentTarget.style.cursor = "";
+          currentTarget.title = "";
           press.current =
             isPrimary && button === 0 ? { id: pointerId, x: clientX, y: clientY } : null;
         }}
         onPointerMove={({ currentTarget, buttons, pointerType, clientX, clientY }) => {
           const start = press.current;
           if (start && Math.hypot(clientX - start.x, clientY - start.y) > 5) press.current = null;
-          if (!point && !buttons && pointerType === "mouse") {
-            currentTarget.style.cursor = viewer.current?.pick(clientX, clientY, 9) ? "pointer" : "";
+          if (!buttons && pointerType === "mouse") {
+            const hit = viewer.current?.pick(clientX, clientY, 9);
+            currentTarget.style.cursor =
+              hit && (!point || typeof hit !== "string") ? "pointer" : "";
+            currentTarget.title =
+              hit && typeof hit !== "string"
+                ? `Seek to ${hit.id} · ${secondsToTimeStr(hit.get)}`
+                : "";
           }
         }}
         onPointerCancel={() => {
@@ -315,9 +349,10 @@ function Terrain({
           press.current = null;
           if (start?.id !== pointerId || Math.hypot(clientX - start.x, clientY - start.y) > 5)
             return;
-          if (point) return;
-          const name = viewer.current?.pick(clientX, clientY, pointerType === "touch" ? 16 : 9);
-          if (name) setSelected(name);
+          const hit = viewer.current?.pick(clientX, clientY, pointerType === "touch" ? 16 : 9);
+          if (!hit) return;
+          if (typeof hit !== "string") showPhoto(hit);
+          else if (!point) setSelected(hit);
         }}
         onKeyDown={(event) => {
           const v = viewer.current;
@@ -371,155 +406,125 @@ function Terrain({
       )}
       {photoRoot && !!photos.data?.length && (
         <div className={styles.photos}>
-          <button
-            type="button"
-            aria-pressed={photoMode}
-            title="Follow all surface photos during mission playback (Escape to exit)"
-            onClick={() => {
-              changeMode(!photoMode);
-            }}
-          >
-            Photo mode
-          </button>
-          {manual && (
-            <button
-              type="button"
-              title="Return to the previous orbit (Escape)"
-              onClick={() => {
-                changeMode(false);
-              }}
-            >
-              ← Back to orbit
-            </button>
-          )}
-          {photoMode || manual ? (
-            <div className={styles.sequence}>
-              {([previous, next] as const).map((photo, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={i === 0 ? "Previous surface photo" : "Next surface photo"}
-                  aria-description={
-                    photoMode
-                      ? i === 0
-                        ? since && `${since} ago`
-                        : until && `In ${until}`
-                      : undefined
-                  }
-                  title={
-                    photo &&
-                    `${photoMode ? "Seek to" : "View"} ${photo.id} · ${secondsToTimeStr(photo.get)}`
-                  }
-                  disabled={!photo}
-                  onClick={() => {
-                    if (!photo) return;
-                    // Editing GET on the stacked phone page can leave only
-                    // the toolbar in sight. Bring the whole scan back on a step.
-                    canvas.current?.scrollIntoView({ block: "nearest" });
-                    if (photoMode) seek(photo.get, photo.id);
-                    else setChosen(photo.id);
-                  }}
-                >
-                  {photoMode && i === 1 && until && <span>{until}</span>}
-                  <span aria-hidden="true">{i === 0 ? "‹" : "›"}</span>
-                  {photoMode && i === 0 && since && <span>{since}</span>}
-                </button>
-              ))}
-              <span>
-                {current?.id ?? (next ? `Next ${secondsToTimeStr(next.get)}` : "End of photos")}
-              </span>
-            </div>
+          {photoDisplay !== "hidden" ? (
+            <>
+              <div className={styles.sequence}>
+                {([previous, next] as const).map((photo, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-label={i === 0 ? "Previous surface photo" : "Next surface photo"}
+                    aria-description={i === 0 ? since && `${since} ago` : until && `In ${until}`}
+                    title={photo && `Seek to ${photo.id} · ${secondsToTimeStr(photo.get)}`}
+                    disabled={!photo}
+                    onClick={() => {
+                      if (!photo) return;
+                      // Editing GET on the stacked phone page can leave only
+                      // the toolbar in sight. Bring the whole scan back on a step.
+                      canvas.current?.scrollIntoView({ block: "nearest" });
+                      seek(photo.get, photo.id);
+                    }}
+                  >
+                    {i === 1 && until && <span>{until}</span>}
+                    <span aria-hidden="true">{i === 0 ? "‹" : "›"}</span>
+                    {i === 0 && since && <span>{since}</span>}
+                  </button>
+                ))}
+                <span>
+                  {current?.id ?? (next ? `Next ${secondsToTimeStr(next.get)}` : "End of photos")}
+                </span>
+              </div>
+              {!current && photoButton}
+            </>
           ) : (
-            exposures.length > 0 && (
-              <button
-                type="button"
-                aria-pressed={showPoints}
-                title="Show estimated photo locations and known viewing directions"
-                onClick={() => {
-                  setShowPoints(!showPoints);
-                }}
-              >
-                <svg
-                  width="16"
-                  height="14"
-                  viewBox="0 0 20 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M2 4h4l1.5-2.5h5L14 4h4v10.5H2z" />
-                  <circle cx="10" cy="9" r="3" />
-                </svg>
-                Photo markers
-              </button>
-            )
-          )}
-          {!photoMode && showPoints && focus && !lens && (
             <button
               type="button"
               className={styles.enter}
-              title={`View ${focus.id} from ${focus.person}’s estimated camera position`}
+              title="Show surface photos at mission time"
               onClick={() => {
-                setChosen(focus.id);
-                canvas.current?.focus({ preventScroll: true });
-                setOpacity(100);
+                showPhoto();
               }}
             >
-              Camera view
+              Show photos
             </button>
           )}
         </div>
       )}
+      {(!!lens || (inset && !scan.data)) && photoButton}
       {inset && scan.data && (
-        <figure ref={print} className={styles.print} style={{ width: printWidth }}>
-          <img
-            src={scan.data.src}
-            crossOrigin="anonymous"
-            draggable={false}
-            alt={`Surface photograph ${inset.id}`}
-          />
-          <figcaption>
+        <figure
+          ref={print}
+          className={styles.print}
+          style={{ width: overview ? printSize?.width : 720 }}
+        >
+          {photoButton}
+          {overview ? (
             <button
+              className={styles.open}
               type="button"
-              aria-label={printWidth === undefined ? "Enlarge surface photo" : "Reset photo size"}
-              title="Drag to resize or click to toggle photo size"
-              onPointerDown={(event) => {
-                if (!event.isPrimary || event.button !== 0) return;
-                const width = event.currentTarget.closest("figure")?.offsetWidth;
-                if (!width) return;
-                event.currentTarget.setPointerCapture(event.pointerId);
-                resize.current = { x: event.clientX, y: event.clientY, width };
-              }}
-              onPointerMove={(event) => {
-                const start = resize.current;
-                if (!start || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
-                const dx = start.x - event.clientX;
-                const dy = event.clientY - start.y;
-                if (Math.hypot(dx, dy) < 4) return;
-                setPrintWidth(Math.max(0, start.width + (Math.abs(dx) > Math.abs(dy) ? dx : dy)));
-              }}
-              onPointerCancel={() => {
-                resize.current = null;
-              }}
-              onClick={(event) => {
-                const start = resize.current;
-                resize.current = null;
-                if (
-                  start &&
-                  event.detail &&
-                  Math.hypot(start.x - event.clientX, start.y - event.clientY) >= 4
-                )
-                  return;
-                setPrintWidth((width) => (width === undefined ? 720 : undefined));
+              title="Open full photo"
+              onClick={() => {
+                showPhoto();
               }}
             >
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2 9v5h5M9 2h5v5M2 14 14 2" stroke="currentColor" strokeWidth="1.5" />
-              </svg>
+              {scanImage}
             </button>
+          ) : (
+            scanImage
+          )}
+          <figcaption>
+            {overview && (
+              <button
+                type="button"
+                className={styles.resize}
+                aria-label={!printSize ? "Enlarge surface photo" : "Reset photo size"}
+                title="Drag to resize or click to toggle photo size"
+                onPointerDown={(event) => {
+                  if (!event.isPrimary || event.button !== 0) return;
+                  const width = event.currentTarget.closest("figure")?.offsetWidth;
+                  if (!width) return;
+                  event.currentTarget.setPointerCapture(event.pointerId);
+                  resize.current = { x: event.clientX, y: event.clientY, width };
+                }}
+                onPointerMove={(event) => {
+                  const start = resize.current;
+                  if (!start || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
+                  const dx = start.x - event.clientX;
+                  const dy = event.clientY - start.y;
+                  if (Math.hypot(dx, dy) < 4) return;
+                  setPrintSize({
+                    width: Math.max(0, start.width + (Math.abs(dx) > Math.abs(dy) ? dx : dy)),
+                    original: printSize?.original ?? start.width,
+                  });
+                }}
+                onPointerCancel={() => {
+                  resize.current = null;
+                }}
+                onClick={(event) => {
+                  const start = resize.current;
+                  resize.current = null;
+                  if (
+                    start &&
+                    event.detail &&
+                    Math.hypot(start.x - event.clientX, start.y - event.clientY) >= 4
+                  )
+                    return;
+                  const original = print.current?.offsetWidth;
+                  setPrintSize(!printSize && original ? { width: 720, original } : undefined);
+                }}
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2 9v5h5M9 2h5v5M2 14 14 2" stroke="currentColor" strokeWidth="1.5" />
+                </svg>
+              </button>
+            )}
             <span>
-              {inset.person} · {point ? "Direction unknown" : "Location unknown"}
+              {inset.person} ·{" "}
+              {inset.view
+                ? `${String(Math.round(inset.view.bearing) % 360)}°`
+                : point
+                  ? "Direction unknown"
+                  : "Location unknown"}
             </span>
           </figcaption>
         </figure>
@@ -603,6 +608,33 @@ function Terrain({
         >
           ↺
         </button>
+        {photoDisplay === "hidden" && exposures.length > 0 && (
+          <button
+            type="button"
+            aria-label="Photo markers"
+            aria-pressed={showPoints}
+            title={showPoints ? "Hide photo markers" : "Show photo markers"}
+            onClick={() => {
+              setShowPoints(!showPoints);
+            }}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" />
+              <circle cx="12" cy="13" r="4" />
+              {!showPoints && <path d="M2 2l20 20" />}
+            </svg>
+          </button>
+        )}
       </div>
     </div>
   );

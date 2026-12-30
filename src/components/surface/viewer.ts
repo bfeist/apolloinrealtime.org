@@ -37,6 +37,7 @@ export function createViewer(
   const activeControls = () => (lens.controls.enabled ? lens.controls : controls);
   let savedOrbit: Vector3 | undefined;
   let frame: Frame | undefined;
+  let shrink: HTMLElement | null = null;
   let inset: HTMLElement | null = null;
   const insetResize = new ResizeObserver(invalidate);
   const raycaster = new Raycaster();
@@ -96,6 +97,16 @@ export function createViewer(
       renderer.clearDepth();
     }
     renderer.render(terrain.scene, eye);
+    if (shrink && pose.corner) {
+      // Anchor the HTML control to the calibrated top-right corner, including
+      // film roll and camera motion. CSS keeps it reachable outside the frame.
+      const corner = pose.corner.project(eye);
+      const behind = corner.z > 1;
+      const x = behind ? w : ((1 + corner.x) * w) / 2;
+      const y = behind ? 0 : ((1 - corner.y) * h) / 2;
+      shrink.style.setProperty("--corner-x", String(Math.min(x, w - (y < 132 ? 54 : 6))) + "px");
+      shrink.style.setProperty("--corner-y", String(y) + "px");
+    }
     if (!pose.orbit) ctx.clearRect(0, 0, w, h);
     else {
       drawOverlay(ctx, w, h, metresPerPixel, controls.getAzimuthalAngle());
@@ -162,9 +173,9 @@ export function createViewer(
     },
     viewPhoto(
       photo: SurfacePhoto | undefined,
-      image: HTMLImageElement | undefined,
+      projection:
+        { image: HTMLImageElement | undefined; shrink: HTMLButtonElement | null } | undefined,
       opacity: number,
-      automatic: boolean,
       step: boolean,
       windowElement: HTMLElement | null,
     ) {
@@ -174,17 +185,18 @@ export function createViewer(
         if (inset) insetResize.observe(inset);
         invalidate();
       }
-      controls.enabled = !photo?.view;
-      if (automatic && !savedOrbit) {
+      shrink = projection?.shrink ?? null;
+      controls.enabled = !projection;
+      if (photo && !savedOrbit) {
         savedOrbit = camera.position.clone().sub(controls.target);
         camera.position.set(0, 200, 4).add(controls.target);
         controls.update();
-      } else if (!automatic && savedOrbit) {
+      } else if (!photo && savedOrbit) {
         camera.position.copy(savedOrbit).add(controls.target);
         savedOrbit = undefined;
         controls.update();
       }
-      lens.update(eye, photo, image, opacity, automatic, step);
+      lens.update(eye, photo, projection?.image, opacity, !!projection, step);
     },
     pick(clientX: number, clientY: number, tolerance: number) {
       if (!frame || !markers.group.visible || !controls.enabled) return;
@@ -194,6 +206,8 @@ export function createViewer(
         1 - (2 * (clientY - top)) / height,
       );
       // The rendered eye includes the horizon shift and terrain clearance.
+      const photo = photos.pick(eye, point, width, height, tolerance);
+      if (photo) return photo;
       raycaster.setFromCamera(point, eye);
       return markers.pick(raycaster, point, width, height, tolerance);
     },

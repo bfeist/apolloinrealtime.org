@@ -100,35 +100,35 @@ time. A click seeks the mission as usual.
 
 [Photo indicators](components/surface/photos.ts) use `public/15/indexes/surfacePhotos.json`
 on Apollo 15. Generate it with `research/spatial_media/surface_photos.py` in
-AIRT-data-processing. **Photo markers** toggles the dots and directions.
-Each dot stays at the estimated photographer position at
-exposure GET. The 1,148 positions include 798 estimated fields of view. Show
-records through the displayed GET for that walk or Falcon session, including
-navigator previews. Several photographs can share a time and point. At Station 7
-all 22 shots in the 145:28:12–145:29:29 panorama use the same estimated
-camera point, adjusted for the visible ridge. A translucent gold sector shows the selected
-camera’s horizontal field of view. Its radius changes with zoom and does
-not measure range.
-[Camera view](components/surface/photoView.ts) opens the latest nearby view.
-Use its arrows to browse previous local views without changing GET. The lens is
-typically 1.4 m above the sampled terrain. The stand-up EVA uses 7 m and
-window views use 5 m at Falcon. Separate controls rotate in place and zoom.
-The scan loads on demand from the Photography `4175` directory. Four calibrated
-corner rays anchor the image as the viewer turns. Blend it with the landscape
-using the slider or switch between Terrain and Photo. Escape or Back to orbit
-restores the traverse controls. Seeking before exposure or leaving the station
-removes the scan. The terrain remains usable if the index or image fails.
+AIRT-data-processing. Each blue dot marks the estimated photographer position
+at exposure GET. Show the records through the displayed GET for the current
+walk or Falcon session, including navigator previews. A gold sector shows
+the selected camera’s horizontal field of view. Its radius changes with zoom
+and does not measure range. Click a dot to seek to its GET and open that
+scan at full opacity. When shots share a point, the current frame takes
+priority, then the latest exposure there. Use the arrows to step through
+the stack, including all 22 shots of the Station 7 panorama.
 
-[Photo mode](components/surface/photoMode.ts) is an optional Apollo 15 view.
-It follows the displayed GET through all 1,153 surface scans. The 798 with
-estimated fields of view align with the terrain. The 350 with positions alone
-appear in a smaller upper-right inset. A cyan line connects the surface pin
-to the inset as the view changes. Drag the lower-left handle to resize
-or click it to enlarge and reset. Views derived from the photographer’s
-shadow display **Shadow estimate**. Other less certain fits display
-**Approximate**. Five disputed
-locations (11867–71) use a separate frame with no pin. The index retains their
-catalog times and omits coordinates. Only located records can create markers.
+[Surface photography](components/surface/photoMode.ts) follows the displayed
+GET by default. The **Make photo smaller** arrows at the upper right of
+the scan return to an overhead view with a resizable inset. A cyan line
+connects the inset to the pin. Click the image to reopen it or drag the
+lower-left handle to resize it. **×** on the small inset hides photos and
+restores the traverse orbit. Escape steps back the same way. These actions
+leave GET unchanged. Playback respects the chosen view. **Show photos**
+resumes at the displayed GET and the camera icon below **Reset view**
+toggles photo markers and directions when exploring the terrain.
+
+[Camera projection](components/surface/photoView.ts) aligns the 798 scans
+with estimated fields of view using four calibrated corner rays. The lens is
+typically 1.4 m above the sampled terrain. The stand-up EVA uses 7 m and
+window views use 5 m at Falcon. Drag to rotate in place and zoom. Blend
+the image with the landscape using the slider or switch between **Terrain**
+and **Photo**. Shadow-derived views display **Shadow estimate**. Other
+less certain fits display **Approximate**. The 350 position-only scans open
+as large prints above the map. Five disputed locations (11867–71) have
+no pin or connector. The terrain remains usable if a scan fails to load.
+
 Use the mission Play button for automatic progression or the arrows to seek
 directly to the previous or next exposure. The left arrow shows elapsed time
 since the previous scan and the right counts down to the next in MM:SS.
@@ -138,11 +138,11 @@ up to four seconds apart, starting with the requested frame on a photo seek.
 Shorter gaps divide the available time evenly across the group.
 These are display intervals only. The catalog and mission clock stay unchanged.
 During playback a break over 60 seconds, a move over 100 m or a session change returns the
-camera overhead after an eight-second hold. Between walks the overhead view
-stays at Falcon while Photo mode is on. Timeline jumps between distant
+camera to the traverse after an eight-second hold. Between walks the EVA
+jump buttons remain available. Timeline jumps between distant
 exposures also pass overhead. Arrow steps skip that detour. The 1024 px scan fades in at the lens and the
 next scan preloads up to five seconds ahead. Reduced motion skips the flight
-and fade. Toggle off or press Escape to restore the previous traverse orbit.
+and fade.
 
 [Tracks](components/surface/tracks.ts) use the LROC reconstruction in
 `MISSION_DATA/15/catalog/surface/` in AIRT-data-processing. The app index
