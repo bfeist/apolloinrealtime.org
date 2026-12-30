@@ -46,7 +46,7 @@ export const a15Config: MissionConfig = {
     ogUrl: "https://apolloinrealtime.org/15/",
     fbAppId: "2942541712463314",
   },
-  features: { mocrviz: true, surface: true, commentary: false },
+  features: { mocrviz: true, surface: true, commentary: true },
   head: {
     paperVariant: "dev",
     includeYouTubeIframeApi: false,

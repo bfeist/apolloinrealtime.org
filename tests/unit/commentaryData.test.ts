@@ -1,4 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { parsePipeCsv } from "../../src/data/csvLoader.js";
 import {
   parseCommentaryData,
   loadCommentaryData,
@@ -6,6 +8,30 @@ import {
 } from "../../src/data/commentaryData";
 
 describe("parseCommentaryData", () => {
+  it("keeps Apollo 15 searchable with independent source and inline links", () => {
+    const { entries } = parseCommentaryData(
+      parsePipeCsv(readFileSync("public/15/indexes/commentaryData.csv", "utf8")),
+    );
+    expect(entries.filter((e) => e.source === "AFJ")).toHaveLength(6359);
+    expect(entries.filter((e) => e.source === "ALSJ")).toHaveLength(6791);
+    expect(entries.every((e) => e.sourceUrl && !e.text.includes("<a "))).toBe(true);
+    expect(entries.flatMap((e) => e.parts ?? []).filter((part) => part.href)).toHaveLength(3370);
+    expect(entries[0]?.seconds).toBe(-17);
+    const plan = entries.find((e) => e.text === "Flight Plan page 3-1.");
+    expect(plan?.sourceUrl).toContain("01launch_to_earth_orbit.html#0000000");
+    expect(plan?.parts?.[0]?.href).toContain("/fplan/3-001.gif");
+  });
+
+  it("decodes text and only exposes web links from journal markup", () => {
+    const text =
+      'A &amp; B <a href="https://example.org/?x=1&amp;y=2#z">link</a> <a href="javascript:void(0)">bad</a> <a data-source href="https://example.org/">AFJ</a>';
+    const entry = parseCommentaryData([["0000000", "AFJ", "", text]]).entries[0];
+    expect(entry?.text).toMatch(/^A & B link/);
+    expect(entry?.parts?.filter((part) => part.href)).toEqual([
+      { text: "link", href: "https://example.org/?x=1&y=2#z" },
+    ]);
+  });
+
   it("parses 2-column A13 format", () => {
     const rows = [
       ["-013008", "The Boost Protective Cover shields..."],

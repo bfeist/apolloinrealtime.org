@@ -64,6 +64,24 @@ tr.commentary > td {
 .spokenwords {
   color: var(--airt-fg-primary);
 }
+.commentaryTable .spokenwords {
+  overflow-wrap: anywhere;
+}
+.commentaryTable .timestamp,
+.commentaryTable .comSupport {
+  color: var(--airt-fg-secondary);
+}
+.commentaryTable tr[aria-current="time"] td {
+  color: var(--airt-fg-primary);
+}
+.commentaryTable a {
+  color: var(--airt-accent-hi);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.commentaryTable .attribution a {
+  color: var(--airt-fg-secondary);
+}
 .bagLink {
   display: inline;
   margin: 0;

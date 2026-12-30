@@ -5,12 +5,12 @@
  *
  * Legacy origin: the adjacent mission webroots' `ajax.js` `processCommentaryData()`.
  * In A13, `commentaryData.csv` has a two-column schema (`timeId|text`).
- * In A11 and A17, it has a four-column schema (`timeId|source|speaker|text`).
+ * In A11, A15 and A17, it has a four-column schema (`timeId|source|speaker|text`).
  * This loader normalizes both structures into a consistent typed entry.
  *
  * CSV schema variants:
  * 1. (A13): `timeId|text`
- * 2. (A11, A17): `timeId|source|speaker|text`
+ * 2. (A11, A15, A17): `timeId|source|speaker|text`
  *
  * Rows are skipped if `timeId` is empty or missing.
  */
@@ -18,6 +18,34 @@
 import { loadCsv } from "./csvLoader.js";
 import { createTimeIndex } from "./timeIndex.js";
 import { timeIdToSeconds, timeIdToTimeStr } from "../shell/clock.js";
+
+// Only the exporter’s two explicit link forms are recognized. Historical
+// markup and everything else remain inert text, including in search results.
+function decode(value: string): string {
+  return value
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&amp;", "&");
+}
+
+function journalText(value: string): Pick<CommentaryEntry, "text" | "parts" | "sourceUrl"> {
+  const source = / <a data-source href="(https?:\/\/[^"]+)">[^<]+<\/a>$/.exec(value);
+  if (!source?.[1]) return { text: value };
+  const sourceUrl = decode(source[1]);
+  const body = value.slice(0, source.index);
+  if (!body.includes("<a ")) return { sourceUrl, text: decode(body) };
+  const parts: { text: string; href?: string }[] = [];
+  let start = 0;
+  for (const match of body.matchAll(/<a href="(https?:\/\/[^"]+)">([^<]*)<\/a>/g)) {
+    if (start < match.index) parts.push({ text: decode(body.slice(start, match.index)) });
+    parts.push({ text: decode(match[2] ?? ""), href: decode(match[1] ?? "") });
+    start = match.index + match[0].length;
+  }
+  if (start < body.length) parts.push({ text: decode(body.slice(start)) });
+  return { sourceUrl, parts, text: parts.map((part) => part.text).join("") };
+}
 
 /**
  * Parse already-loaded split rows into a normalized {@link CommentaryData} view.
@@ -50,7 +78,7 @@ export function parseCommentaryData(rows: readonly string[][]): CommentaryData {
       seconds: timeIdToSeconds(timeId),
       source,
       speaker,
-      text,
+      ...journalText(text),
     });
   }
 

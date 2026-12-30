@@ -64,7 +64,13 @@ export function SearchPanel({ config }: { config: MissionConfig }) {
                 data-key={`${item.kind}:${item.timeId}:${String(matchStart)}`}
                 key={hitIndex}
                 onClick={() => {
-                  seek(timeIdToSeconds(item.timeId), item.kind === "photo" ? item.who : undefined);
+                  seek(
+                    timeIdToSeconds(item.timeId),
+                    item.kind === "photo" ? item.who : undefined,
+                    item.commentaryIndex,
+                  );
+                  if (item.kind === "transcript")
+                    useMissionStore.getState().setTextTab("transcript");
                   setSearchVisible(false);
                 }}
               >

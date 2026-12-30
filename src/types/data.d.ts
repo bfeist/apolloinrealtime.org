@@ -28,6 +28,9 @@ interface CommentaryEntry {
   readonly source: string;
   /** Speaker or other label, e.g. `"CDR"` or empty. Empty in A13. */
   readonly speaker: string;
+  /** Optional journal attribution and inline links. Search uses plain text. */
+  readonly sourceUrl?: string;
+  readonly parts?: readonly { text: string; href?: string }[];
   /** Commentary words/text content. */
   readonly text: string;
 }

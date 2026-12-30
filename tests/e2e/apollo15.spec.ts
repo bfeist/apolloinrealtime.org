@@ -63,15 +63,60 @@ for (const [width, height] of [
   [768, 1024],
   [390, 844],
 ] as const) {
+  test("Apollo 15 journal commentary at " + String(width) + "px", async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/15/?t=000:00:00");
+    await page.locator("#commentaryTab").click();
+    const panel = page.locator("#commentaryWrapper");
+    const current = panel.locator('[aria-current="time"]');
+    await expect(current).toBeInViewport();
+    await expect(current.getByRole("link", { name: "Flight Plan page 3-1" })).toHaveAttribute(
+      "href",
+      /fplan\/3-001.gif$/,
+    );
+    await expect(current.getByRole("link", { name: "(AFJ)" })).toHaveAttribute(
+      "href",
+      /01launch_to_earth_orbit.html#0000000$/,
+    );
+    const second = panel.locator('tr[data-timeid="0000000"]').nth(1);
+    await page
+      .context()
+      .route("https://apollojournals.org/**", (route) => route.fulfill({ body: "Journal" }));
+    const popup = page.waitForEvent("popup");
+    await second.getByRole("link", { name: "(AFJ)" }).click();
+    await (await popup).close();
+    await expect(current).toContainText("Flight Plan page 3-1.");
+    await page.locator("#transcriptTab").click();
+    await page.locator("#searchBtn").click();
+    await page.locator("#searchInputField").fill("nature of the simulation");
+    await page.locator("#searchResultsTable tr").filter({ hasText: "104:39:24" }).click();
+    await expect(page.locator("#commentaryTab")).toHaveAttribute("aria-selected", "true");
+    await expect(current).toContainText("nature of the simulation");
+    await expect(current.getByRole("link", { name: "(ALSJ)" })).toHaveAttribute(
+      "href",
+      /a15.landing.html#1043924$/,
+    );
+    await expect(current).toBeInViewport();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("104:39:24");
+    expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await panel.getByRole("button", { name: "Seek to 104:42:48" }).first().click();
+    await expect(page.locator("#missionElapsedTime")).toHaveValue("104:42:48");
+    await expect(current).toContainText("rumble when we landed");
+  });
+
   test(`Apollo 15 audio and milestones at ${String(width)}px`, async ({ page }) => {
     const missing: string[] = [];
     page.on("request", (request) => {
       if (
-        /youtube|\/15\/indexes\/(?!TOCData|crewStatusData|missionStagesData|photoData|sgAudio|utteranceData)/i.test(
+        /youtube|\/15\/indexes\/(?!TOCData|crewStatusData|missionStagesData|photoData|sgAudio|utteranceData|commentaryData|telemetryData|orbitData|geoData|geoCompendiumData|paperData|geoSampleMetadata)/i.test(
           request.url(),
         )
       )
         missing.push(request.url());
+    });
+    page.on("response", (response) => {
+      if (response.url().includes("/15/indexes/") && response.status() >= 400)
+        missing.push(response.url());
     });
     await page.setViewportSize({ width, height });
     await page.goto("/15/?t=000:00:00&ch=8");
@@ -80,7 +125,7 @@ for (const [width, height] of [
     await expect(page.locator("#uttid0000001")).toContainText("And the clock is running.");
     await page.locator("#tocTab").click();
     await expect(page.locator("#photoTab")).toBeVisible();
-    await expect(page.locator("#commentaryTab")).toHaveCount(0);
+    await expect(page.locator("#commentaryTab")).toBeVisible();
     await expect(page.getByTestId("mocr-timeline")).toBeVisible();
     await expect(page.locator("#historicalTime")).toHaveText("13:34:00 UTC");
     const milestones = page.locator("#tocWrapper");

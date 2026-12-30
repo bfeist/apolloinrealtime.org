@@ -17,6 +17,7 @@ export interface SearchItem {
   /** Legacy speaker-type CSS class (always `utt_pao` for non-transcript). */
   uttType: UtteranceTypeClass;
   kind: SearchKind;
+  commentaryIndex?: number;
 }
 
 /** Inputs for {@link buildSearchIndex}. */
@@ -50,7 +51,7 @@ export function buildSearchIndex(
     }
   }
   if (sources.commentary) {
-    for (const c of sources.commentary.entries) {
+    for (const [commentaryIndex, c] of sources.commentary.entries.entries()) {
       out.push({
         timeId: c.timeId,
         timeStr: c.timeStr,
@@ -58,6 +59,7 @@ export function buildSearchIndex(
         words: c.text,
         uttType: "utt_pao",
         kind: "commentary",
+        commentaryIndex,
       });
     }
   }

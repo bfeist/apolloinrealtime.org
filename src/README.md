@@ -17,7 +17,9 @@ their existing URLs.
 
 The registry in [missions/index.ts](missions/index.ts) supplies both the
 Vite HTML entries and client routes. Apollo 15 starts on Mission Control and
-Transcript. Commentary is disabled. The dashboard uses the PAO distance and velocity
+Transcript. The Commentary tab follows the Flight and Lunar Surface Journals.
+Journal links open separately. Search uses the visible wording and selects the
+matching passage even when several notes share a timestamp. The dashboard uses the PAO distance and velocity
 index, switching to a Moon reference at 063:55:20 and back to Earth at
 238:14:54. Between lunar orbit insertion and trans-Earth injection it shows
 Endeavour’s revolution number from `orbitData.csv`, including during the surface stay. During gaps
@@ -31,7 +33,7 @@ Apollo 17 keeps its separate supporting image sizes.
 The mission patch is the
 [NASA insignia](https://commons.wikimedia.org/wiki/File:Apollo_15-insignia.png).
 
-Apollo 15 uses the shared Transcript, Mission Milestones and search components.
+Apollo 15 uses the shared Transcript, Mission Milestones, Commentary and search components.
 The main transcript comes from the reconciled AFJ, ALSJ, technical air-to-ground
 and Public Affairs sources. The processing exporter applies editorial decisions
 and uses matched audio onsets where available. Other rows retain source times,
