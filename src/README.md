@@ -45,8 +45,12 @@ GET independently of the visible panel. Its default programme uses the half-open
 edits in `public/15/indexes/sgAudio.json`, including scheduled CAPCOM intervals. Selecting
 a channel or following a valid channel link switches listening mode. Returning
 to the programme preserves the console selection. Only the active audio element
-plays while the other cues the next cut. The MOCR panel still drives its own
-audio for Apollo 11 and 13.
+plays while the other cues the next cut. Explicit seeks and recording changes
+cue immediately. To avoid repeated interruptions on devices with delayed
+audio output, both Apollo 15 listening modes correct drift only when it
+exceeds 750 ms for one second of uninterrupted playback. Automatic corrections
+are at least five seconds apart within the same playback interval. The MOCR
+panel still drives its own audio for Apollo 11 and 13.
 
 Setting `hostedVideo` to true selects [HostedVideo](components/video/HostedVideo.tsx)
 in place of the YouTube player. The [manifest adapter](data/videoClips.ts)

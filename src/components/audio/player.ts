@@ -9,6 +9,10 @@ interface Transport {
 
 export type AudioStatus = "" | "Loading audio…" | "Audio unavailable" | "Playback blocked";
 
+const driftToleranceSeconds = 0.75;
+const sustainedDriftSeconds = 1;
+const correctionCooldownSeconds = 5;
+
 function release(audio: HTMLAudioElement) {
   audio.pause();
   audio.removeAttribute("data-testid");
@@ -27,6 +31,7 @@ export class ProgrammePlayer {
   private playRequest = 0;
   private failed = false;
   private driftSince: number | null = null;
+  private lastCorrection = -Infinity;
   private boundary: number | undefined;
 
   constructor(
@@ -48,6 +53,7 @@ export class ProgrammePlayer {
     window.clearTimeout(this.boundary);
     this.boundary = undefined;
     this.driftSince = null;
+    this.lastCorrection = -Infinity;
   }
 
   destroy() {
@@ -110,7 +116,8 @@ export class ProgrammePlayer {
       };
       audio.onloadedmetadata = audio.oncanplay = this.tick;
       audio.onwaiting = () => {
-        if (audio.readyState < 3) this.status("Loading audio…");
+        this.driftSince = null;
+        if (audio.readyState < audio.HAVE_FUTURE_DATA) this.status("Loading audio…");
       };
       if (!cued || Math.abs(audio.currentTime - target) > 0.05) audio.currentTime = target;
     }
@@ -123,6 +130,7 @@ export class ProgrammePlayer {
       this.boundary = undefined;
     }
     if (!audio.readyState) {
+      this.driftSince = null;
       this.status("Loading audio…");
       return;
     }
@@ -130,15 +138,22 @@ export class ProgrammePlayer {
       fail();
       return;
     }
+    const ready = audio.readyState >= audio.HAVE_FUTURE_DATA;
+    if (ready) this.status("");
+    // A seek can itself delay audio output. Give the device time to settle
+    // before treating a persistent offset as a reason to seek again.
     const drift = Math.abs(audio.currentTime - target);
-    if (!audio.seeking && drift > 0.25) {
+    if (ready && !audio.seeking && !audio.paused && drift > driftToleranceSeconds) {
       this.driftSince ??= seconds;
-      if (audio.paused || seconds - this.driftSince >= 0.25) {
+      if (
+        seconds - this.driftSince >= sustainedDriftSeconds &&
+        seconds - this.lastCorrection >= correctionCooldownSeconds
+      ) {
         audio.currentTime = target;
+        this.lastCorrection = seconds;
         this.driftSince = null;
       }
     } else this.driftSince = null;
-    if (audio.readyState >= 3) this.status("");
     if (!playing) return;
     if (audio.paused) {
       const request = ++this.playRequest;
