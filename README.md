@@ -171,9 +171,12 @@ space-to-ground sound.
 
 ## DreamHost deployment
 
-GitHub Actions checks and builds each branch push. A push to `main` publishes
-`.local/dist/` to [production](https://apolloinrealtime.org/). Other branches
-share the development site.
+GitHub Actions runs checks on every branch push. Only pushes to
+`codex/apollo-15` automatically build and deploy to development.
+
+For a manual deployment, open **Actions → Deploy AiRT2 to DreamHost → Run workflow**.
+Select `main` for [production](https://apolloinrealtime.org/) or any other
+branch for development. The workflow runs checks before building and publishing.
 
 Set the repository Actions variables `DREAMHOST_HOST`, `DREAMHOST_USER`,
 `DREAMHOST_PATH_DEV` and `DREAMHOST_PATH_PROD`, plus the `DREAMHOST_PRIVATE_KEY`
